@@ -3,6 +3,7 @@ module github.com/carnyx/carnyx
 go 1.26.0
 
 require (
+	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/collector/pdata v1.72.0
 )
@@ -15,4 +16,5 @@ require (
 	go.opentelemetry.io/collector/featuregate v1.72.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+	golang.org/x/text v0.42.0 // indirect
 )

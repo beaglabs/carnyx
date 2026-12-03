@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://carnyx.dev/spec/event.schema.json",
+  "title": "Carnyx rf.* contract v0.1 canonical log record",
+  "type": "object",
+  "required": [
+    "event_name",
+    "time_unix_nano",
+    "severity_number",
+    "attributes",
+    "body"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "time_unix_nano": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "severity_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+    },
+    "body": {},
+    "attributes": {
+      "type": "object",
+      "required": [
+        "rf.contract.version",
+        "rf.source.format",
+        "rf.source.id"
+      ],
+      "properties": {
+        "rf.contract.version": {
+          "const": "0.1"
+        },
+        "rf.source.format": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "rf.source.format_version": {
+          "type": "string"
+        },
+        "rf.source.id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rf.artifact.id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rf.locator.kind": {
+          "enum": [
+            "sample_range",
+            "packet_index",
+            "byte_range",
+            "dataset_path",
+            "record_id",
+            "time_range"
+          ]
+        }
+      },
+      "dependentRequired": {
+        "rf.locator.kind": [
+          "rf.artifact.id"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rf.locator.kind": {
+                "const": "sample_range"
+              }
+            },
+            "required": [
+              "rf.locator.kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "rf.locator.sample_start"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rf.locator.kind": {
+                "const": "packet_index"
+              }
+            },
+            "required": [
+              "rf.locator.kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "rf.locator.packet_index"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rf.locator.kind": {
+                "const": "byte_range"
+              }
+            },
+            "required": [
+              "rf.locator.kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "rf.locator.byte_start"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rf.locator.kind": {
+                "const": "dataset_path"
+              }
+            },
+            "required": [
+              "rf.locator.kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "rf.locator.dataset_path"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rf.locator.kind": {
+                "const": "record_id"
+              }
+            },
+            "required": [
+              "rf.locator.kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "rf.locator.record_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rf.locator.kind": {
+                "const": "time_range"
+              }
+            },
+            "required": [
+              "rf.locator.kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "rf.locator.start_unix_nano"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
