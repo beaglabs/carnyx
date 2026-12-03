@@ -17,7 +17,7 @@ Expected output (paths shortened):
 
 ```
 Events received:
-  sigmf.capture            4
+  sigmf.capture            7
   sigmf.recording          1
   vita49.context_change    4
   vita49.stream_summary    17
@@ -31,6 +31,9 @@ Retunes, and the samples each one points to:
 
 Each retune happens 5 s × 1 MS/s = 5,000,000 samples after the previous one. The
 `sigmf.capture` events for the same recording carry the same sample offsets.
+There are 7 of them: each capture is reported when it starts, then once
+more with its final `sample_count` when the next capture closes it. The capture
+still being recorded at the end has no count.
 
 Set `DEMO_SECONDS=30` to run longer. To send the events to a real backend,
 add an `otlp` or `otlphttp` exporter to `collector.yaml`. Both are built into
