@@ -1,6 +1,5 @@
-# The OpenTelemetry Collector needs Go >= 1.26.
-GOTOOLCHAIN ?= go1.26.0
-export GOTOOLCHAIN
+# The OpenTelemetry Collector needs Go >= 1.26; go.mod declares it, so an older
+# go command fetches a suitable toolchain automatically.
 OCB_VERSION := v0.166.0
 
 .PHONY: test vet dist sim smoke demo bench vectors
