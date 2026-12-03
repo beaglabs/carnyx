@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package vita49receiver
 
@@ -14,8 +14,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/collector/pdata/plog"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/formats/vita49"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/formats/vita49"
 )
 
 var t0 = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)

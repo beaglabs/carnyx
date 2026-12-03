@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package vita49receiver
 
@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/formats/sigmf"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/formats/sigmf"
 )
 
 // ArtifactConfig tells the receiver that a recording of each stream is

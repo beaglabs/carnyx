@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Command rfbench measures source-to-backend latency and loss of VITA 49
 // context-change events through a running Carnyx Collector. It streams
@@ -21,8 +21,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carnyx/carnyx/bench"
-	"github.com/carnyx/carnyx/internal/sim"
+	"github.com/beaglabs/carnyx/bench"
+	"github.com/beaglabs/carnyx/internal/sim"
 )
 
 func main() {

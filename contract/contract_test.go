@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package contract
 
@@ -49,7 +49,7 @@ func TestValidate(t *testing.T) {
 }
 
 func TestNewLogs(t *testing.T) {
-	ld, err := NewLogs("sigmfreceiver", "0.1.0", "github.com/carnyx/carnyx/receiver/sigmfreceiver", []Event{validEvent()})
+	ld, err := NewLogs("sigmfreceiver", "0.1.0", "github.com/beaglabs/carnyx/receiver/sigmfreceiver", []Event{validEvent()})
 	require.NoError(t, err)
 	require.Equal(t, 1, ld.LogRecordCount())
 
@@ -59,7 +59,7 @@ func TestNewLogs(t *testing.T) {
 	v, _ = rl.Resource().Attributes().Get(ResAdapterVersion)
 	assert.Equal(t, "0.1.0", v.Str())
 	sl := rl.ScopeLogs().At(0)
-	assert.Equal(t, "github.com/carnyx/carnyx/receiver/sigmfreceiver", sl.Scope().Name())
+	assert.Equal(t, "github.com/beaglabs/carnyx/receiver/sigmfreceiver", sl.Scope().Name())
 
 	lr := sl.LogRecords().At(0)
 	assert.Equal(t, "sigmf.capture", lr.EventName())

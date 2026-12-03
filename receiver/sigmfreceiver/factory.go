@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Package sigmfreceiver is an OpenTelemetry Collector receiver that watches
 // SigMF metadata files and emits rf.* contract events for recordings,
@@ -17,7 +17,7 @@ import (
 const (
 	adapterName    = "sigmfreceiver"
 	adapterVersion = "0.1.0"
-	scopeName      = "github.com/carnyx/carnyx/receiver/sigmfreceiver"
+	scopeName      = "github.com/beaglabs/carnyx/receiver/sigmfreceiver"
 )
 
 var componentType = component.MustNewType("sigmf")

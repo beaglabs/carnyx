@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 //go:build ignore
 
@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carnyx/carnyx/formats/vita49"
+	"github.com/beaglabs/carnyx/formats/vita49"
 )
 
 var t0 = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)

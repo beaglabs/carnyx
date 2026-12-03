@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Command vita49sim streams a simulated VITA 49 radio over UDP and can record
 // the same samples as SigMF. See internal/sim.
@@ -16,7 +16,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/carnyx/carnyx/internal/sim"
+	"github.com/beaglabs/carnyx/internal/sim"
 )
 
 func main() {

@@ -12,9 +12,9 @@
 
 ## Global Constraints
 
-- Module path `github.com/carnyx/carnyx` (placeholder until a remote exists). `go.mod`: `go 1.26.0`.
+- Module path `github.com/beaglabs/carnyx` (placeholder until a remote exists). `go.mod`: `go 1.26.0`.
 - Collector requires Go ≥ 1.26. On this machine run every Go command with `GOTOOLCHAIN=go1.26.0` (the cached go1.26.11 toolchain is incomplete).
-- License Apache-2.0. Every `.go` file starts with `// Copyright The Carnyx Authors` / `// SPDX-License-Identifier: Apache-2.0`.
+- License MIT (originally planned as Apache-2.0). Every `.go` file starts with `// Copyright The Carnyx Authors` / `// SPDX-License-Identifier: MIT`.
 - Contract version string is exactly `0.1`.
 - Shared attributes use only `rf.contract.*`, `rf.source.*`, `rf.artifact.*`, `rf.locator.*`; resource attributes `rf.adapter.name`, `rf.adapter.version`, plus `service.name` left to the user. Format detail lives in the body only.
 - Event names are `<format>.<event>`: `vita49.context_change`, `vita49.stream_summary`, `vita49.decode_error`, `sigmf.recording`, `sigmf.capture`, `sigmf.annotation`.
@@ -72,7 +72,7 @@
   ```
   Locator required fields: `sample_range` → `sample_start`; `packet_index` → `packet_index`; `byte_range` → `byte_start`; `dataset_path` → `dataset_path`; `record_id` → `record_id`; `time_range` → `start_unix_nano`.
 
-- [ ] **Step 1:** `GOTOOLCHAIN=go1.26.0 go mod init github.com/carnyx/carnyx && go mod edit -go=1.26.0`; add LICENSE and the `.gitignore` entries.
+- [ ] **Step 1:** `GOTOOLCHAIN=go1.26.0 go mod init github.com/beaglabs/carnyx && go mod edit -go=1.26.0`; add LICENSE and the `.gitignore` entries.
 - [ ] **Step 2: Write failing tests** in `contract/contract_test.go`:
   - `TestValidate`: table — missing Name/Format/SourceID → error; Name not prefixed by `Format+"."` → error; `Locator` without `ArtifactID` → error; `Locator{Kind: SampleRange}` without `sample_start` → error; unknown kind → error; valid event → nil.
   - `TestNewLogs`: one event `{Name:"sigmf.capture", Format:"sigmf", FormatVersion:"1.2.0", SourceID:"/r/a.sigmf-meta", SourceTime: time.Unix(10,5), ObservedTime: time.Unix(20,0), Body:{"core:frequency":1e9}, ArtifactID:"/r/a.sigmf-data", Locator:{SampleRange, {"sample_start":int64(0),"sample_count":int64(100)}}}` → assert resource attrs `rf.adapter.name`/`version`, scope name, `EventName()=="sigmf.capture"`, `Timestamp()==10_000_000_005`, `ObservedTimestamp()==20e9`, `SeverityNumber()==plog.SeverityNumberInfo`, attrs `rf.contract.version=="0.1"`, `rf.source.format_version=="1.2.0"`, `rf.locator.kind=="sample_range"`, `rf.locator.sample_count==100`, body map `core:frequency==1e9`.
@@ -282,7 +282,7 @@
   - `TestIdleStreamEvicted`: 10 000 streams, Tick after timeout → internal map empty.
   - `TestSigMFLocator`: temp meta with datetime `2026-01-01T00:00:00Z`, rate 1e6; context at +2.5 s → `sample_start == 2_500_000`, `rf.artifact.id` ends `.sigmf-data`.
   - `TestTimeRangeLocator`; `TestNoSourceTimeNoLocator`.
-- [ ] **Step 2: Golden vectors** — `vectors_test.go` calls `vectortest.Run(t, "../../testdata/vectors/vita49", gen)`; gen reads `input.bin` as length-prefixed datagrams (uint32 BE length + bytes), and `meta.json` `{"start_unix_nano":…, "step_ns":…, "ticks_after":[…]}` for synthetic `now` values; runs mapper; `NewLogs("vita49receiver","test","github.com/carnyx/carnyx/receiver/vita49receiver", events)`. Cases: `context-retune`, `data-gap-wrap`, `malformed`, `no-stream-id`. Write a `//go:build ignore` `testdata/vectors/vita49/gen.go` that builds the `input.bin` files with `vita49.Encode`, plus `context-retune` inputs including the hand vector from Task 3.
+- [ ] **Step 2: Golden vectors** — `vectors_test.go` calls `vectortest.Run(t, "../../testdata/vectors/vita49", gen)`; gen reads `input.bin` as length-prefixed datagrams (uint32 BE length + bytes), and `meta.json` `{"start_unix_nano":…, "step_ns":…, "ticks_after":[…]}` for synthetic `now` values; runs mapper; `NewLogs("vita49receiver","test","github.com/beaglabs/carnyx/receiver/vita49receiver", events)`. Cases: `context-retune`, `data-gap-wrap`, `malformed`, `no-stream-id`. Write a `//go:build ignore` `testdata/vectors/vita49/gen.go` that builds the `input.bin` files with `vita49.Encode`, plus `context-retune` inputs including the hand vector from Task 3.
 - [ ] **Step 3:** Run `go test ./receiver/vita49receiver/` → FAIL.
 - [ ] **Step 4:** Implement; generate vectors with `go run testdata/vectors/vita49/gen.go` then `go test ./receiver/vita49receiver/ -update`; **read every `expected.json` by eye** against the rules above before committing.
 - [ ] **Step 5:** Run tests → PASS.
@@ -390,7 +390,7 @@
 
 **Interfaces:**
 - Consumes: Tasks 8, 9 `NewFactory`; Task 10 binary.
-- `builder-config.yaml`: `dist: {name: carnyx-otelcol, description: "Carnyx OpenTelemetry Collector", output_path: ./dist}`; receivers: `github.com/carnyx/carnyx v0.0.0` with `import: github.com/carnyx/carnyx/receiver/vita49receiver` and `.../sigmfreceiver`, `otlpreceiver`, contrib `syslogreceiver`; processors `batchprocessor`; exporters `debugexporter`, `otlpexporter`, `otlphttpexporter`; extensions contrib `filestorage`; all collector modules at v0.166.0 / contrib v0.166.0; `replaces: [github.com/carnyx/carnyx => ../]`.
+- `builder-config.yaml`: `dist: {name: carnyx-otelcol, description: "Carnyx OpenTelemetry Collector", output_path: ./dist}`; receivers: `github.com/beaglabs/carnyx v0.0.0` with `import: github.com/beaglabs/carnyx/receiver/vita49receiver` and `.../sigmfreceiver`, `otlpreceiver`, contrib `syslogreceiver`; processors `batchprocessor`; exporters `debugexporter`, `otlpexporter`, `otlphttpexporter`; extensions contrib `filestorage`; all collector modules at v0.166.0 / contrib v0.166.0; `replaces: [github.com/beaglabs/carnyx => ../]`.
 - `Makefile` targets: `test` (`go test -race ./...`), `dist` (`go run go.opentelemetry.io/collector/cmd/builder@v0.166.0 --config distribution/builder-config.yaml`), `sim`, `demo` (`docker compose -f demo/docker-compose.yaml up --build`), `smoke`, `bench`. All set `GOTOOLCHAIN ?= go1.26.0`.
 - Demo compose: `lgtm` (`grafana/otel-lgtm`, ports 3000, 4317, 4318), `collector` (built from `distribution/Dockerfile`, config `demo/collector.yaml`: vita49 on `:4991/udp` with `artifact.sigmf_meta: /recordings/{stream_id}.sigmf-meta`, sigmf watching `/recordings/*.sigmf-meta`, batch → otlp to `lgtm:4317` + debug), `sim` (same image stage, `-target collector:4991 -record /recordings`), shared volume `recordings`.
 - `demo/README.md`: `make demo`, open Grafana → Explore → Loki, query `{service_name="carnyx-demo"} | rf_source_format="vita49"`, find a `vita49.context_change`, read `rf.locator.sample_start`, then extract that range with a 6-line Python snippet using `numpy.fromfile(..., dtype=np.int16, offset=sample_start*4)`.

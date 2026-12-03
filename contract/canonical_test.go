@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package contract_test
 
@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/contract/vectortest"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/contract/vectortest"
 )
 
 func sampleLogs(t *testing.T) []byte {

@@ -74,7 +74,7 @@ and this repo is now this project.
   SigMF 1.x core namespace.
 - `rf.*` is not an OpenTelemetry-registered semantic convention namespace. The
   spec says so and marks the contract as experimental until v1.0.
-- Go 1.25. License: Apache-2.0, matching OpenTelemetry *(my call)*.
+- Go 1.25. License: MIT, as set on the GitHub repo.
 
 ## Approaches considered
 
@@ -224,11 +224,11 @@ EWIRDB/CED (needs a real export spec).
 ## My calls (correct any)
 
 - Project name stays **Carnyx**.
-- Apache-2.0 license.
+- MIT license (the GitHub repo's choice; Apache-2.0 was the first proposal).
 - Single Go module at the repo root.
 - VITA 49 data packets are summarized, never emitted per-packet.
 - Go module path is `github.com/<org>/carnyx`; the builder fills in `<org>` when
-  a remote exists (placeholder `github.com/carnyx/carnyx` until then).
+  a remote exists (placeholder `github.com/beaglabs/carnyx` until then).
 
 ## Left to the builder
 

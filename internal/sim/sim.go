@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Package sim simulates a radio that streams VITA 49 over UDP: data packets
 // carrying a ci16 tone, periodic context packets, and retunes across a list
@@ -16,7 +16,7 @@ import (
 	"net"
 	"time"
 
-	"github.com/carnyx/carnyx/formats/vita49"
+	"github.com/beaglabs/carnyx/formats/vita49"
 )
 
 // Options configures a run.

@@ -1,4 +1,4 @@
-module github.com/carnyx/carnyx
+module github.com/beaglabs/carnyx
 
 go 1.26.0
 

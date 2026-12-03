@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Package sigmf parses SigMF 1.x metadata (.sigmf-meta). It has no
 // OpenTelemetry dependencies. Unknown namespaces are kept as-is.

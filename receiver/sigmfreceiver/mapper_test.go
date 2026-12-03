@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package sigmfreceiver
 
@@ -11,8 +11,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/formats/sigmf"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/formats/sigmf"
 )
 
 var now = time.Date(2026, 1, 1, 0, 1, 0, 0, time.UTC)

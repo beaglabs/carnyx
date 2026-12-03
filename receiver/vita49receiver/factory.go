@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Package vita49receiver is an OpenTelemetry Collector receiver that listens
 // for VITA 49 packets over UDP and emits rf.* contract events: context
@@ -17,7 +17,7 @@ import (
 const (
 	adapterName    = "vita49receiver"
 	adapterVersion = "0.1.0"
-	scopeName      = "github.com/carnyx/carnyx/receiver/vita49receiver"
+	scopeName      = "github.com/beaglabs/carnyx/receiver/vita49receiver"
 )
 
 var componentType = component.MustNewType("vita49")

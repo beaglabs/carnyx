@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package vita49receiver
 
@@ -16,7 +16,7 @@ import (
 	"go.opentelemetry.io/collector/receiver"
 	"go.uber.org/zap"
 
-	"github.com/carnyx/carnyx/contract"
+	"github.com/beaglabs/carnyx/contract"
 )
 
 const maxDatagram = 64 << 10

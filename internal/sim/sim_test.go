@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package sim
 
@@ -15,8 +15,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/carnyx/carnyx/formats/sigmf"
-	"github.com/carnyx/carnyx/formats/vita49"
+	"github.com/beaglabs/carnyx/formats/sigmf"
+	"github.com/beaglabs/carnyx/formats/vita49"
 )
 
 type capture struct {

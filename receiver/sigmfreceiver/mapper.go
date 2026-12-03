@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package sigmfreceiver
 
@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/formats/sigmf"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/formats/sigmf"
 )
 
 const formatName = "sigmf"

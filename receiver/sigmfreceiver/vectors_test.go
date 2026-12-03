@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package sigmfreceiver
 
@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/collector/pdata/plog"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/contract/vectortest"
-	"github.com/carnyx/carnyx/formats/sigmf"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/contract/vectortest"
+	"github.com/beaglabs/carnyx/formats/sigmf"
 )
 
 // Each case is mapped as /recordings/<case>.sigmf-meta observed at `now`
@@ -26,7 +26,7 @@ func TestVectors(t *testing.T) {
 		m, err := sigmf.Parse(f)
 		require.NoError(t, err)
 		evs, _ := mapMeta("/recordings/"+filepath.Base(dir)+".sigmf-meta", m, nil, now)
-		ld, err := contract.NewLogs("sigmfreceiver", "test", "github.com/carnyx/carnyx/receiver/sigmfreceiver", evs)
+		ld, err := contract.NewLogs("sigmfreceiver", "test", "github.com/beaglabs/carnyx/receiver/sigmfreceiver", evs)
 		require.NoError(t, err)
 		return ld
 	})

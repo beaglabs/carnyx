@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Package vectortest runs golden test vectors against an adapter and checks
 // each record against spec/event.schema.json.
@@ -19,7 +19,7 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"go.opentelemetry.io/collector/pdata/plog"
 
-	"github.com/carnyx/carnyx/contract"
+	"github.com/beaglabs/carnyx/contract"
 )
 
 var update = flag.Bool("update", false, "rewrite golden expected.json files")

@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Package contract implements the Carnyx rf.* adapter contract: it turns
 // format-neutral Event values into OTLP logs.

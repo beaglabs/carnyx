@@ -6,10 +6,10 @@ dist:
   output_path: ./dist
 
 receivers:
-  - gomod: github.com/carnyx/carnyx v0.0.0
-    import: github.com/carnyx/carnyx/receiver/vita49receiver
-  - gomod: github.com/carnyx/carnyx v0.0.0
-    import: github.com/carnyx/carnyx/receiver/sigmfreceiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/vita49receiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/sigmfreceiver
   - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.166.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/syslogreceiver v0.166.0
 
@@ -27,4 +27,4 @@ extensions:
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage v0.166.0
 
 replaces:
-  - github.com/carnyx/carnyx => ../
+  - github.com/beaglabs/carnyx => ../

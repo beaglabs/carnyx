@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package sigmfreceiver
 
@@ -17,8 +17,8 @@ import (
 	"go.opentelemetry.io/collector/receiver"
 	"go.uber.org/zap"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/formats/sigmf"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/formats/sigmf"
 )
 
 type fileState struct {

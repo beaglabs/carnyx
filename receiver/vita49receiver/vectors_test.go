@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 package vita49receiver
 
@@ -15,8 +15,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/collector/pdata/plog"
 
-	"github.com/carnyx/carnyx/contract"
-	"github.com/carnyx/carnyx/contract/vectortest"
+	"github.com/beaglabs/carnyx/contract"
+	"github.com/beaglabs/carnyx/contract/vectortest"
 )
 
 type vectorMeta struct {
@@ -51,7 +51,7 @@ func TestVectors(t *testing.T) {
 				events = append(events, m.Tick(now)...)
 			}
 		}
-		ld, err := contract.NewLogs("vita49receiver", "test", "github.com/carnyx/carnyx/receiver/vita49receiver", events)
+		ld, err := contract.NewLogs("vita49receiver", "test", "github.com/beaglabs/carnyx/receiver/vita49receiver", events)
 		require.NoError(t, err)
 		return ld
 	})

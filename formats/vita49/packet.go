@@ -1,5 +1,5 @@
 // Copyright The Carnyx Authors
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 // Package vita49 decodes VITA 49.0 / 49.2 packets. It has no OpenTelemetry
 // dependencies. Only publicly documented structure is decoded: the header,
