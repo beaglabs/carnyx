@@ -21,7 +21,7 @@ import (
 var t0 = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 
 func testConfig() mapperConfig {
-	return mapperConfig{SummaryInterval: time.Second, StreamTimeout: time.Minute, DecodeErrorLimit: 10}
+	return mapperConfig{SummaryInterval: time.Second, StreamTimeout: time.Minute, DecodeErrorLimit: 10, MaxStreams: 20000}
 }
 
 func ctxDatagram(t *testing.T, sid uint32, at time.Time, change bool, fields map[string]any) []byte {
@@ -352,4 +352,27 @@ func TestExtensionContextNotDecodedAsCIF0(t *testing.T) {
 	s := summaries(m.Tick(t0.Add(time.Second)))
 	require.Len(t, s, 1)
 	assert.EqualValues(t, 1, s[0].Body["context_packets"])
+}
+
+func TestStreamsCappedAtMaxStreams(t *testing.T) {
+	cfg := testConfig()
+	cfg.MaxStreams = 5
+	m := newMapper(cfg)
+	var changes int
+	for i := range 1000 {
+		changes += len(m.Datagram(ctxDatagram(t, uint32(i), t0, false, tuneA), "s", t0))
+	}
+	assert.Len(t, m.streams, 5)
+	assert.Equal(t, 5, changes, "untracked streams produce no context changes")
+
+	s := summaries(m.Tick(t0.Add(time.Second)))
+	require.Len(t, s, 6, "5 tracked streams plus one overflow summary")
+	over := s[5]
+	assert.Equal(t, "overflow", over.SourceID)
+	assert.EqualValues(t, 995, over.Body["packets"])
+	assert.EqualValues(t, 995, over.Body["untracked_packets"])
+	assert.NoError(t, over.Validate())
+
+	// The overflow counter resets each interval.
+	assert.Len(t, summaries(m.Tick(t0.Add(2*time.Second))), 0)
 }

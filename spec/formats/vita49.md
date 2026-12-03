@@ -73,6 +73,11 @@ payloads are never emitted.
 | `first_timestamp_unix_nano`, `last_timestamp_unix_nano` | int | Packet times, when available |
 | `dropped_events` | int | Events this adapter failed to deliver since the last summary (only when > 0) |
 
+The adapter tracks at most `max_streams` streams at once (default 10 000).
+Packets from streams beyond that are not decoded. Instead, one summary per
+interval has `rf.source.id` = `overflow` and body `packets`, `bytes` and
+`untracked_packets`.
+
 ### `vita49.decode_error` (severity WARN)
 
 | Body field | Type | Meaning |

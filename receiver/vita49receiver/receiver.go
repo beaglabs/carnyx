@@ -118,6 +118,7 @@ func (r *udpReceiver) process(ctx context.Context, ch <-chan datagram) {
 		SummaryInterval:  r.cfg.SummaryInterval,
 		StreamTimeout:    r.cfg.StreamTimeout,
 		DecodeErrorLimit: r.cfg.DecodeErrorLimit,
+		MaxStreams:       r.cfg.MaxStreams,
 		Artifact:         r.cfg.Artifact,
 	})
 	t := time.NewTicker(r.cfg.SummaryInterval)

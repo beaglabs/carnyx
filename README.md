@@ -59,6 +59,7 @@ receivers:
     read_buffer_bytes: 4194304
     summary_interval: 1s            # one stream_summary per stream per interval
     stream_timeout: 60s             # forget idle streams
+    max_streams: 10000              # beyond this, packets are only counted (rf.source.id "overflow")
     decode_error_limit: 10          # decode_error events per interval; the rest are counted
     artifact:                       # optional: a recording of each stream is retained
       sigmf_meta: /recordings/{stream_id}.sigmf-meta   # gives sample_range locators

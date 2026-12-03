@@ -19,6 +19,7 @@ func TestDefaultConfig(t *testing.T) {
 	assert.Equal(t, time.Second, c.SummaryInterval)
 	assert.Equal(t, time.Minute, c.StreamTimeout)
 	assert.Equal(t, 10, c.DecodeErrorLimit)
+	assert.Equal(t, 10000, c.MaxStreams)
 	assert.NoError(t, c.Validate())
 }
 

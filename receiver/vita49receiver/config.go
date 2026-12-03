@@ -29,6 +29,9 @@ type Config struct {
 	StreamTimeout time.Duration `mapstructure:"stream_timeout"`
 	// DecodeErrorLimit caps decode_error events per summary interval.
 	DecodeErrorLimit int `mapstructure:"decode_error_limit"`
+	// MaxStreams caps how many streams are tracked at once. Packets from
+	// further streams are counted in one "overflow" summary per interval.
+	MaxStreams int `mapstructure:"max_streams"`
 	// Artifact describes retained recordings of the streams.
 	Artifact ArtifactConfig `mapstructure:"artifact"`
 }
@@ -40,6 +43,7 @@ func createDefaultConfig() component.Config {
 		SummaryInterval:  time.Second,
 		StreamTimeout:    time.Minute,
 		DecodeErrorLimit: 10,
+		MaxStreams:       10000,
 	}
 }
 
@@ -65,6 +69,9 @@ func (c *Config) Validate() error {
 	}
 	if c.StreamTimeout <= 0 {
 		errs = append(errs, errors.New("stream_timeout must be positive"))
+	}
+	if c.MaxStreams <= 0 {
+		errs = append(errs, errors.New("max_streams must be positive"))
 	}
 	if c.DecodeErrorLimit < 0 {
 		errs = append(errs, errors.New("decode_error_limit must not be negative"))

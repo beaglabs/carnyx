@@ -18,12 +18,14 @@ import (
 const (
 	formatName   = "vita49"
 	unidentified = "unidentified"
+	overflowID   = "overflow"
 )
 
 type mapperConfig struct {
 	SummaryInterval  time.Duration
 	StreamTimeout    time.Duration
 	DecodeErrorLimit int // per Tick period
+	MaxStreams       int // streams tracked at once; packets of further streams are only counted
 	Artifact         ArtifactConfig
 }
 
@@ -54,6 +56,9 @@ type mapper struct {
 	errors     int
 	suppressed int
 	dropped    int64
+
+	// Packets from streams beyond MaxStreams, since the last Tick.
+	overflowPackets, overflowBytes int64
 }
 
 func newMapper(cfg mapperConfig) *mapper {
@@ -94,6 +99,11 @@ func (m *mapper) packet(out []contract.Event, p vita49.Packet, size int, from st
 	key, id := streamKey(p, from)
 	s := m.streams[key]
 	if s == nil {
+		if len(m.streams) >= m.cfg.MaxStreams {
+			m.overflowPackets++
+			m.overflowBytes += int64(size)
+			return out
+		}
 		s = &streamState{id: id}
 		m.streams[key] = s
 	}
@@ -227,6 +237,18 @@ func (m *mapper) Tick(now time.Time) []contract.Event {
 		if now.Sub(s.lastSeen) > m.cfg.StreamTimeout {
 			delete(m.streams, k)
 		}
+	}
+	if m.overflowPackets > 0 {
+		out = append(out, contract.Event{
+			Name: "vita49.stream_summary", Format: formatName, SourceID: overflowID, ObservedTime: now,
+			Body: map[string]any{
+				"stream_id":         overflowID,
+				"packets":           m.overflowPackets,
+				"bytes":             m.overflowBytes,
+				"untracked_packets": m.overflowPackets,
+			},
+		})
+		m.overflowPackets, m.overflowBytes = 0, 0
 	}
 	if m.suppressed > 0 {
 		out = append(out, contract.Event{
