@@ -38,9 +38,13 @@ func (k *keyer) key(kind string, raw json.RawMessage) string {
 }
 
 // mapMeta returns the events for elements of m not in seen, in the order
-// recording, captures, annotations, plus the seen set for m. dataSize is the
-// size of the dataset file in bytes, or < 0 if it is absent.
-func mapMeta(metaPath string, m *sigmf.Meta, dataSize int64, seen seenSet, now time.Time) ([]contract.Event, seenSet) {
+// recording, captures, annotations, plus the seen set for m.
+//
+// A capture's length is known only once the next capture starts; the dataset
+// size is not used because a live recorder is still appending to it. So the
+// last capture is emitted without sample_count, and emitted once more, with
+// its final count, when a following capture closes it.
+func mapMeta(metaPath string, m *sigmf.Meta, seen seenSet, now time.Time) ([]contract.Event, seenSet) {
 	next := seenSet{}
 	k := keyer{n: map[string]int{}}
 	var out []contract.Event
@@ -67,16 +71,20 @@ func mapMeta(metaPath string, m *sigmf.Meta, dataSize int64, seen seenSet, now t
 		out = append(out, e)
 	}
 
-	total := totalSamples(m, dataSize)
 	for i, c := range m.Captures {
-		if !fresh(k.key("capture", m.Raw.Captures[i])) {
+		n, closed := m.CaptureCount(i, -1)
+		state := "open"
+		if closed {
+			state = fmt.Sprintf("count=%d", n)
+		}
+		if !fresh(k.key("capture", m.Raw.Captures[i]) + "|" + state) {
 			continue
 		}
 		start, _ := sigmf.Int(c, "core:sample_start")
 		e := base("sigmf.capture", c)
 		e.SourceTime, _ = m.TimeAt(start)
 		fields := map[string]any{"sample_start": start}
-		if n, ok := m.CaptureCount(i, total); ok {
+		if closed {
 			fields["sample_count"] = n
 		}
 		e.ArtifactID = dataPath
@@ -100,21 +108,4 @@ func mapMeta(metaPath string, m *sigmf.Meta, dataSize int64, seen seenSet, now t
 		out = append(out, e)
 	}
 	return out, next
-}
-
-// totalSamples is the number of samples in the dataset, or -1 if unknown.
-func totalSamples(m *sigmf.Meta, dataSize int64) int64 {
-	if dataSize < 0 {
-		return -1
-	}
-	dt, _ := m.Global["core:datatype"].(string)
-	d, err := sigmf.ParseDatatype(dt)
-	if err != nil {
-		return -1
-	}
-	ch, ok := sigmf.Int(m.Global, "core:num_channels")
-	if !ok || ch < 1 {
-		ch = 1
-	}
-	return dataSize / int64(d.BytesPerSample(int(ch)))
 }

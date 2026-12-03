@@ -40,7 +40,7 @@ func names(evs []contract.Event) []string {
 }
 
 func TestFirstPassEmitsAll(t *testing.T) {
-	evs, next := mapMeta(metaPath, meta(t, ""), -1, nil, now)
+	evs, next := mapMeta(metaPath, meta(t, ""), nil, now)
 	assert.Equal(t, []string{"sigmf.recording", "sigmf.capture", "sigmf.capture", "sigmf.annotation"}, names(evs))
 	assert.Len(t, next, 4)
 	for _, e := range evs {
@@ -75,23 +75,23 @@ func TestFirstPassEmitsAll(t *testing.T) {
 }
 
 func TestSecondPassEmitsNothing(t *testing.T) {
-	_, seen := mapMeta(metaPath, meta(t, ""), -1, nil, now)
-	evs, next := mapMeta(metaPath, meta(t, ""), -1, seen, now)
+	_, seen := mapMeta(metaPath, meta(t, ""), nil, now)
+	evs, next := mapMeta(metaPath, meta(t, ""), seen, now)
 	assert.Empty(t, evs)
 	assert.Equal(t, seen, next)
 }
 
 func TestWhitespaceChangeEmitsNothing(t *testing.T) {
-	_, seen := mapMeta(metaPath, meta(t, ""), -1, nil, now)
+	_, seen := mapMeta(metaPath, meta(t, ""), nil, now)
 	m, err := sigmf.Parse(strings.NewReader(strings.ReplaceAll(strings.Replace(base, "%s", "", 1), ",", " , ")))
 	require.NoError(t, err)
-	evs, _ := mapMeta(metaPath, m, -1, seen, now)
+	evs, _ := mapMeta(metaPath, m, seen, now)
 	assert.Empty(t, evs)
 }
 
 func TestAppendedAnnotationOnly(t *testing.T) {
-	_, seen := mapMeta(metaPath, meta(t, ""), -1, nil, now)
-	evs, _ := mapMeta(metaPath, meta(t, `,{"core:sample_start":1500,"core:label":"later"}`), -1, seen, now)
+	_, seen := mapMeta(metaPath, meta(t, ""), nil, now)
+	evs, _ := mapMeta(metaPath, meta(t, `,{"core:sample_start":1500,"core:label":"later"}`), seen, now)
 	require.Equal(t, []string{"sigmf.annotation"}, names(evs))
 	assert.Equal(t, "later", evs[0].Body["core:label"])
 	_, hasCount := evs[0].Locator.Fields["sample_count"]
@@ -99,64 +99,66 @@ func TestAppendedAnnotationOnly(t *testing.T) {
 }
 
 func TestInsertedAnnotationDoesNotReemitOthers(t *testing.T) {
-	_, seen := mapMeta(metaPath, meta(t, `,{"core:sample_start":1500}`), -1, nil, now)
+	_, seen := mapMeta(metaPath, meta(t, `,{"core:sample_start":1500}`), nil, now)
 	m, err := sigmf.Parse(strings.NewReader(`{"global":{"core:datatype":"ci16_le","core:sample_rate":1000,"core:version":"1.2.0"},
 "captures":[{"core:sample_start":0,"core:frequency":2.4e9,"core:datetime":"2026-01-01T00:00:00Z"},
             {"core:sample_start":1000,"core:frequency":2.45e9,"core:datetime":"2026-01-01T00:00:01Z"}],
 "annotations":[{"core:sample_start":10},{"core:sample_start":100,"core:sample_count":50,"core:label":"burst"},{"core:sample_start":1500}]}`))
 	require.NoError(t, err)
-	evs, _ := mapMeta(metaPath, m, -1, seen, now)
+	evs, _ := mapMeta(metaPath, m, seen, now)
 	require.Len(t, evs, 1)
 	assert.EqualValues(t, 10, evs[0].Locator.Fields["sample_start"])
 }
 
 func TestDuplicateAnnotationsBothEmitted(t *testing.T) {
-	evs, _ := mapMeta(metaPath, meta(t, `,{"core:sample_start":100,"core:sample_count":50,"core:label":"burst"}`), -1, nil, now)
+	evs, _ := mapMeta(metaPath, meta(t, `,{"core:sample_start":100,"core:sample_count":50,"core:label":"burst"}`), nil, now)
 	assert.Equal(t, []string{"sigmf.recording", "sigmf.capture", "sigmf.capture", "sigmf.annotation", "sigmf.annotation"}, names(evs))
 }
 
 func TestAnnotationEdited(t *testing.T) {
-	_, seen := mapMeta(metaPath, meta(t, ""), -1, nil, now)
+	_, seen := mapMeta(metaPath, meta(t, ""), nil, now)
 	m, err := sigmf.Parse(strings.NewReader(strings.Replace(strings.Replace(base, "%s", "", 1), `"burst"`, `"burst-2"`, 1)))
 	require.NoError(t, err)
-	evs, next := mapMeta(metaPath, m, -1, seen, now)
+	evs, next := mapMeta(metaPath, m, seen, now)
 	require.Equal(t, []string{"sigmf.annotation"}, names(evs))
 	assert.Equal(t, "burst-2", evs[0].Body["core:label"])
 	assert.Len(t, next, 4, "the old annotation's key is dropped")
 }
 
 func TestRemovedAnnotationIgnored(t *testing.T) {
-	_, seen := mapMeta(metaPath, meta(t, `,{"core:sample_start":1500}`), -1, nil, now)
-	evs, next := mapMeta(metaPath, meta(t, ""), -1, seen, now)
+	_, seen := mapMeta(metaPath, meta(t, `,{"core:sample_start":1500}`), nil, now)
+	evs, next := mapMeta(metaPath, meta(t, ""), seen, now)
 	assert.Empty(t, evs)
 	assert.Len(t, next, 4)
 }
 
-func TestCaptureCountFromDataSize(t *testing.T) {
-	// ci16_le, 1 channel = 4 bytes per sample; 2500 samples in the file.
-	evs, _ := mapMeta(metaPath, meta(t, ""), 10000, nil, now)
-	assert.EqualValues(t, 1500, evs[2].Locator.Fields["sample_count"])
-}
-
-func TestCaptureCountUsesChannels(t *testing.T) {
-	m, err := sigmf.Parse(strings.NewReader(`{"global":{"core:datatype":"ci16_le","core:num_channels":2},"captures":[{"core:sample_start":0}],"annotations":[]}`))
+func TestLastCaptureCountedOnceClosed(t *testing.T) {
+	// A live recorder: the last capture's length is unknown until the next
+	// capture starts. It is emitted without sample_count, then once more
+	// with its final count when the next capture closes it.
+	_, seen := mapMeta(metaPath, meta(t, ""), nil, now)
+	m, err := sigmf.Parse(strings.NewReader(`{"global":{"core:datatype":"ci16_le","core:sample_rate":1000,"core:version":"1.2.0"},
+"captures":[{"core:sample_start":0,"core:frequency":2.4e9,"core:datetime":"2026-01-01T00:00:00Z"},
+            {"core:sample_start":1000,"core:frequency":2.45e9,"core:datetime":"2026-01-01T00:00:01Z"},
+            {"core:sample_start":3000,"core:frequency":2.48e9,"core:datetime":"2026-01-01T00:00:03Z"}],
+"annotations":[{"core:sample_start":100,"core:sample_count":50,"core:label":"burst"}]}`))
 	require.NoError(t, err)
-	evs, _ := mapMeta(metaPath, m, 800, nil, now)
-	assert.EqualValues(t, 100, evs[1].Locator.Fields["sample_count"])
-}
-
-func TestBadDatatypeLeavesCountUnknown(t *testing.T) {
-	m, err := sigmf.Parse(strings.NewReader(`{"global":{"core:datatype":"weird"},"captures":[{"core:sample_start":0}],"annotations":[]}`))
-	require.NoError(t, err)
-	evs, _ := mapMeta(metaPath, m, 800, nil, now)
+	evs, seen := mapMeta(metaPath, m, seen, now)
+	require.Equal(t, []string{"sigmf.capture", "sigmf.capture"}, names(evs))
+	assert.EqualValues(t, 1000, evs[0].Locator.Fields["sample_start"])
+	assert.EqualValues(t, 2000, evs[0].Locator.Fields["sample_count"])
+	assert.EqualValues(t, 3000, evs[1].Locator.Fields["sample_start"])
 	_, has := evs[1].Locator.Fields["sample_count"]
 	assert.False(t, has)
+
+	again, _ := mapMeta(metaPath, m, seen, now)
+	assert.Empty(t, again)
 }
 
 func TestNoDatetimeNoTimestamp(t *testing.T) {
 	m, err := sigmf.Parse(strings.NewReader(`{"global":{"core:datatype":"ci16_le"},"captures":[{"core:sample_start":0}],"annotations":[{"core:sample_start":5}]}`))
 	require.NoError(t, err)
-	evs, _ := mapMeta(metaPath, m, -1, nil, now)
+	evs, _ := mapMeta(metaPath, m, nil, now)
 	for _, e := range evs {
 		assert.True(t, e.SourceTime.IsZero(), e.Name)
 	}

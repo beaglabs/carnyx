@@ -146,11 +146,7 @@ func (r *sigmfReceiver) check(ctx context.Context, path string, seedOnly bool) {
 		r.set.Logger.Debug("unreadable metadata, will retry", zap.String("file", path), zap.Error(err))
 		return
 	}
-	dataSize := int64(-1)
-	if ds, err := os.Stat(m.DataPath(path)); err == nil && !ds.IsDir() {
-		dataSize = ds.Size()
-	}
-	events, next := mapMeta(path, m, dataSize, fs.seen, time.Now())
+	events, next := mapMeta(path, m, fs.seen, time.Now())
 	if !seedOnly && len(events) > 0 {
 		ld, err := contract.NewLogs(adapterName, adapterVersion, scopeName, events)
 		if err != nil {

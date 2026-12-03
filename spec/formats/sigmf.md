@@ -22,7 +22,8 @@ capture start needs no sample rate. Otherwise there is no source time, and
 ## Events
 
 Events are emitted in the order recording, captures (file order), annotations
-(file order). A watcher emits each element once. Elements are matched by
+(file order). A watcher emits each element once (captures: once while open,
+once when closed). Elements are matched by
 content (SHA-256 of compacted JSON, plus an occurrence count for identical
 elements). An edited element is emitted again, removed elements are
 forgotten, and inserting one element does not re-emit the others.
@@ -37,10 +38,11 @@ when available. No locator.
 Body: the capture object. `Timestamp`: the time at `core:sample_start`.
 Locator `sample_range`:
 - `sample_start` = `core:sample_start`
-- `sample_count` = the next capture's start − this start. For the last capture it
-  is the number of samples in the dataset (file size ÷ bytes per sample ×
-  `core:num_channels`, default 1) − start. It is omitted when the dataset is
-  absent or `core:datatype` is not recognized.
+- `sample_count` = the next capture's start − this start. The last capture has no
+  `sample_count`, because a live recorder is still writing it. When a following
+  capture appears, the closed capture is emitted **once more** with its final
+  `sample_count`. Consumers should treat the later event for the same capture
+  (`rf.source.id` and `rf.locator.sample_start`) as authoritative.
 
 ### `sigmf.annotation`
 
@@ -51,5 +53,4 @@ Locator `sample_range` with `sample_start` = `core:sample_start` and
 ## Golden vectors
 
 `testdata/vectors/sigmf/<case>/input.sigmf-meta` is mapped as
-`/recordings/<case>.sigmf-meta` with nothing seen before. `data_size`, when
-present, holds the dataset size in bytes; otherwise the dataset is absent.
+`/recordings/<case>.sigmf-meta` with nothing seen before.

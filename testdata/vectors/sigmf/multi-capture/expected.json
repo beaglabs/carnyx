@@ -65,7 +65,6 @@
       "rf.artifact.id": "/recordings/multi-capture.sigmf-data",
       "rf.contract.version": "0.1",
       "rf.locator.kind": "sample_range",
-      "rf.locator.sample_count": 500000,
       "rf.locator.sample_start": 2000000,
       "rf.source.format": "sigmf",
       "rf.source.format_version": "1.2.0",
