@@ -53,7 +53,7 @@ func allFixedFields() map[string]any {
 		"gain_stage2_db":                   -3.5,
 		"over_range_count":                 int64(4),
 		"sample_rate_hz":                   25e6,
-		"timestamp_adjustment_ps":          int64(-42),
+		"timestamp_adjustment_fs":          int64(-42),
 		"timestamp_calibration_time":       int64(1767225600),
 		"temperature_c":                    36.5,
 		"device_oui":                       int64(0xFFFFFA),

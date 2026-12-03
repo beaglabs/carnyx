@@ -50,7 +50,7 @@ Context fields (CIF0). Frequencies are 64-bit two's-complement with 20 fractiona
 | 23 | `gain_stage1_db`, `gain_stage2_db` | double, dB |
 | 22 | `over_range_count` | int |
 | 21 | `sample_rate_hz` | double, Hz |
-| 20 | `timestamp_adjustment_ps` | int, ps |
+| 20 | `timestamp_adjustment_fs` | int, fs |
 | 19 | `timestamp_calibration_time` | int, s |
 | 18 | `temperature_c` | double, °C |
 | 17 | `device_oui`, `device_code` | int |

@@ -116,10 +116,10 @@ var cif0Fields = []cifField{
 		}},
 	wordField(22, "over_range_count"),
 	freqField(21, "sample_rate_hz", false),
-	{bit: 20, words: 2, names: []string{"timestamp_adjustment_ps"},
-		decode: func(w []uint32, m map[string]any) { m["timestamp_adjustment_ps"] = int64(u64(w)) },
+	{bit: 20, words: 2, names: []string{"timestamp_adjustment_fs"},
+		decode: func(w []uint32, m map[string]any) { m["timestamp_adjustment_fs"] = int64(u64(w)) },
 		encode: func(m map[string]any) ([]uint32, error) {
-			v, err := num(m, "timestamp_adjustment_ps")
+			v, err := num(m, "timestamp_adjustment_fs")
 			return split64(uint64(int64(v))), err
 		}},
 	wordField(19, "timestamp_calibration_time"),
