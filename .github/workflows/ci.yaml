@@ -10,7 +10,18 @@ jobs:
     env:
       GOTOOLCHAIN: local
     steps:
-      - uses: actions/checkout@v4
+      # This repo uses SHA-256 object IDs, which actions/checkout can't fetch
+      # (it always creates a SHA-1 repo). Plain git detects the format itself.
+      - name: Check out
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" clone --no-checkout --filter=blob:none "$REPO_URL" .
+          git -c http.extraheader="$auth" fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          git rev-parse --show-object-format
       - uses: actions/setup-go@v5
         with:
           go-version: "1.26.x"
