@@ -1,50 +1,138 @@
+<div align="center">
+
 # Carnyx
 
-**OpenTelemetry Collector receivers for RF, spectrum and EW data.**
+**See your radios in the same place you see everything else.**
 
-Carnyx turns specialized radio data into OpenTelemetry logs (OTLP). The events
-and metadata become searchable in the observability backend you already run.
-Full-rate samples stay in their native formats, and every event points back to
-the exact data behind it.
+Carnyx is a set of OpenTelemetry Collector receivers that turn VITA 49 streams
+and SigMF recordings into OTLP logs. Retunes, captures and annotations land in
+the observability backend you already run, and every event points to the exact
+samples behind it.
 
-| Receiver | Source | Events |
-|---|---|---|
-| `vita49` | VITA 49.0 / 49.2 packets over UDP | `vita49.context_change`, `vita49.stream_summary`, `vita49.decode_error` |
-| `sigmf` | SigMF recordings (`.sigmf-meta`) in watched directories | `sigmf.recording`, `sigmf.capture`, `sigmf.annotation` |
+[![CI](https://github.com/beaglabs/carnyx/actions/workflows/ci.yaml/badge.svg)](https://github.com/beaglabs/carnyx/actions/workflows/ci.yaml)
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
+![Contract: rf.* v0.1](https://img.shields.io/badge/contract-rf.*%20v0.1-blue)
+![Go 1.26+](https://img.shields.io/badge/go-1.26%2B-00ADD8)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-> Status: alpha. The `rf.*` contract is v0.1 and experimental.
+[Try the demo](#try-it-in-two-minutes) · [What an event looks like](#what-an-event-looks-like) · [Configuration](#configuration) · [The contract](#the-rf-contract) · [Benchmark](#benchmark)
 
-## The contract
+</div>
 
-Every event follows the [`rf.*` adapter contract](spec/contract.md), so all
-sources query the same way:
+---
 
-| Where | What |
-|---|---|
-| `EventName` | `<format>.<event>`, e.g. `vita49.context_change` |
-| `Timestamp` | The source's own time (left unset when the source has none) |
-| `ObservedTimestamp` | When the receiver saw it |
-| `rf.contract.version` | `0.1` |
-| `rf.source.format` / `rf.source.format_version` | `vita49` / `49.0`, `sigmf` / `1.2.0`, … |
-| `rf.source.id` | Stream ID, recording path, … |
-| `rf.artifact.id` + `rf.locator.*` | The retained original data and where in it: `sample_range`, `time_range`, `packet_index`, `byte_range`, `dataset_path`, `record_id` |
-| Body | Format-specific decoded fields ([vita49](spec/formats/vita49.md), [sigmf](spec/formats/sigmf.md)) |
+## Why Carnyx
 
-## Quick start
+Your SDRs speak VITA 49. Your recordings are SigMF. Your dashboards, alerts and
+search run on OpenTelemetry. Today those don't meet: when a receiver retunes or
+drops packets at 03:14, nothing in your logging stack knows.
 
-Requires Go 1.26 or later.
+Carnyx closes that gap without moving your I/Q data anywhere:
 
-```sh
-make dist                                    # builds ./dist/carnyx-otelcol with ocb
-./dist/carnyx-otelcol --config distribution/config.yaml
-make sim ARGS="-record ./recordings"         # in another terminal
+- **Events go to your backend, not the samples.** Retunes, stream health and
+  recording metadata become OTLP logs. Full-rate samples stay in their native
+  files, where they belong.
+- **Every event leads back to the data.** A locator such as
+  `sample_start: 5000000` tells you exactly where in the recording to look.
+- **No code for the basic case.** It's a Collector distribution: edit YAML and
+  run it. Batching, retries and every OTLP exporter come built in.
+- **One query shape for every format.** All receivers share the
+  [`rf.*` contract](spec/contract.md), so `rf.source.id = "0x0000002a"` works the
+  same whether the event came from a live stream or a file.
+- **Line-rate safe.** VITA 49 data packets are counted into one summary per stream
+  per second, never logged one by one.
+
+## How it works
+
+```mermaid
+flowchart LR
+    R["SDR / radio<br/>VITA 49 over UDP"] --> V["vita49 receiver"]
+    F["Recorder<br/>.sigmf-meta + .sigmf-data"] --> S["sigmf receiver"]
+    subgraph C["carnyx-otelcol (OpenTelemetry Collector)"]
+        V --> P["batch / resource"]
+        S --> P
+    end
+    P --> B["Your backend<br/>OTLP, file, debug…"]
+    B -. "rf.artifact.id + rf.locator.*" .-> F
 ```
 
-Or run the whole thing end to end, with no containers: `make demo` ([demo/](demo/README.md)).
+| Receiver | Reads | Emits |
+|---|---|---|
+| `vita49` | VITA 49.0 / 49.2 packets over UDP (unicast or multicast) | `vita49.context_change` · `vita49.stream_summary` · `vita49.decode_error` |
+| `sigmf` | SigMF 1.x recordings in watched directories, including ones still being written | `sigmf.recording` · `sigmf.capture` · `sigmf.annotation` |
 
-The distribution includes the Carnyx receivers plus `otlp` and `syslog`
-receivers, the `batch` and `resource` processors, the `debug`, `otlp`,
-`otlphttp` and `file` exporters, and the `file_storage` extension.
+## Try it in two minutes
+
+You need Go 1.26+ and Python 3. Docker isn't needed.
+
+```sh
+git clone https://github.com/beaglabs/carnyx && cd carnyx
+make demo
+```
+
+The demo builds the Collector, starts a simulated radio that retunes every
+5 seconds while recording itself to SigMF, and collects the events. Then it
+follows each retune event back into the recording. Real output:
+
+```text
+Events received:
+  sigmf.capture            7
+  sigmf.recording          1
+  vita49.context_change    4
+  vita49.stream_summary    17
+
+Retunes, and the samples each one points to:
+  stream 0x0000002a  2.400 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 0: first I/Q (8000+0j), RMS 8000
+  stream 0x0000002a  2.450 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 5000000: first I/Q (8000+0j), RMS 8000
+  stream 0x0000002a  2.480 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 10000000: first I/Q (8000+0j), RMS 8000
+  stream 0x0000002a  2.400 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 15000000: first I/Q (8000+0j), RMS 8000
+```
+
+See [`demo/README.md`](demo/README.md) for the walkthrough and how to point it at
+your own backend.
+
+### Run it yourself
+
+```sh
+make dist                                               # builds ./dist/carnyx-otelcol
+./dist/carnyx-otelcol --config distribution/config.yaml
+make sim ARGS="-record ./recordings"                    # in a second terminal
+```
+
+The distribution also includes the `otlp` and `syslog` receivers, the `batch`
+and `resource` processors, the `debug`, `otlp`, `otlphttp` and `file`
+exporters, and the `file_storage` extension.
+
+## What an event looks like
+
+Each event is one OTLP log record. Here is a real retune from the demo, shortened:
+
+```yaml
+eventName:   vita49.context_change
+timestamp:   2026-12-03T02:07:59.706420Z      # the radio's own VITA 49 time
+severity:    INFO
+
+attributes:                                   # rf.*: the same keys for every format
+  rf.contract.version:      "0.1"
+  rf.source.format:         vita49
+  rf.source.format_version: "49.0"
+  rf.source.id:             0x0000002a        # stream ID
+  rf.artifact.id:           recordings/0x0000002a.sigmf-data
+  rf.locator.kind:          sample_range
+  rf.locator.sample_start:  5000000           # where this moment is in the file
+
+body:                                         # the format's own detail
+  changed: [rf_reference_frequency_hz]
+  fields:
+    rf_reference_frequency_hz: 2450000000
+    bandwidth_hz:              800000
+    sample_rate_hz:            1000000
+    reference_level_dbm:       -20
+```
+
+**Attributes are for searching. The body holds the detail. The locator tells you where the data is.**
+SigMF events keep SigMF's own key names (`core:label`, `core:freq_lower_edge`, …)
+in the body, so nothing gets renamed under you.
 
 ## Configuration
 
@@ -66,9 +154,11 @@ receivers:
       id: s3://bucket/{stream_id}.bin                  # alone: time_range locators
 ```
 
-Context changes are emitted when a stream's context fields change (or its
-change indicator is set). Data packets are never emitted one by one; they are
-counted in periodic summaries, with gaps detected from packet counts.
+| Event | When |
+|---|---|
+| `vita49.context_change` | A stream's context fields change, or the radio sets its change indicator. Carries the new values and the list of what changed. |
+| `vita49.stream_summary` | Once per stream per interval: packets, bytes, packet-count gaps (drops), first and last timestamps. |
+| `vita49.decode_error` | A packet that can't be decoded. WARN, rate-limited, with a count of suppressed errors. |
 
 ### `sigmf`
 
@@ -81,17 +171,42 @@ receivers:
     storage: file_storage    # optional: remember what was emitted across restarts
 ```
 
-Recording, capture and annotation events are emitted once each. A live recorder
-that appends annotations or captures produces events only for the new ones.
+Each recording, capture and annotation is emitted once. A live recorder that
+appends annotations or captures produces events only for the new ones. A capture
+that is still being written is sent first without a length, then once more with
+its final `sample_count` when the next capture begins.
 
-## Implementing the contract elsewhere
+## The `rf.*` contract
 
-The contract is meant to be implemented in other languages and for other
-formats. [`spec/`](spec/) defines it, [`spec/registry.md`](spec/registry.md)
-lists formats and explains how to register one, and
-[`testdata/vectors/`](testdata/vectors/) holds golden test vectors in a
-canonical JSON form described in [`spec/contract.md`](spec/contract.md#8-canonical-form-and-test-vectors).
-An implementation conforms when it reproduces every `expected.json`.
+The contract is what keeps every receiver, current and future, queryable the
+same way. It's small on purpose:
+
+| Field | Rule |
+|---|---|
+| `EventName` | `<format>.<event>`, e.g. `vita49.context_change` |
+| `Timestamp` | The source's own time; left unset when the source has none |
+| `ObservedTimestamp` | When the receiver saw it |
+| `rf.contract.version` | `0.1` |
+| `rf.source.format` / `rf.source.format_version` | `vita49` / `49.0`, `sigmf` / `1.2.0`, … |
+| `rf.source.id` | Stream ID, recording path, … |
+| `rf.artifact.id` + `rf.locator.*` | The retained original data and where in it: `sample_range`, `time_range`, `packet_index`, `byte_range`, `dataset_path`, `record_id` |
+| Body | Format-specific fields ([vita49](spec/formats/vita49.md), [sigmf](spec/formats/sigmf.md)) |
+
+Resource attributes `rf.adapter.name` and `rf.adapter.version` identify the receiver.
+
+> `rf.*` is not an OpenTelemetry-registered semantic convention. The contract is
+> experimental until v1.0.
+
+### Build your own adapter
+
+The contract is written so anyone can implement it, in any language and for any
+format: HDF5, PCAP, PDW, SSRF, STIX and more all have a locator kind waiting.
+
+- [`spec/contract.md`](spec/contract.md) defines the rules.
+- [`spec/registry.md`](spec/registry.md) lists formats and explains how to claim one.
+- [`testdata/vectors/`](testdata/vectors/) holds golden test vectors in a
+  [canonical JSON form](spec/contract.md#8-canonical-form-and-test-vectors).
+  An implementation conforms when it reproduces every `expected.json`.
 
 ## Benchmark
 
@@ -119,14 +234,32 @@ What these numbers mean:
   hardware before claiming real-time behavior.
 <!-- bench:end -->
 
+Run it on your own hardware with `make bench` ([details](bench/README.md)).
+
+## Project layout
+
+```text
+spec/                      the rf.* contract, format registry, JSON Schema
+testdata/vectors/          golden vectors any implementation can check against
+contract/                  Go helpers that build contract-conformant log records
+formats/vita49, sigmf/     pure decoders, no OpenTelemetry dependencies
+receiver/                  the vita49 and sigmf Collector receivers
+distribution/              ocb build config and a sample Collector config
+cmd/vita49sim/             a simulated radio that can record itself to SigMF
+demo/, bench/              the end-to-end demo and the latency benchmark
+```
+
 ## Development
 
 ```sh
 make test      # unit + golden vector tests, with -race
 make smoke     # after make dist: runs the Collector + simulator and checks the events
-make vectors   # regenerate golden vectors after an intended change (review the diff!)
+make vectors   # regenerate golden vectors after an intended change (review the diff)
 ```
+
+Issues and pull requests are welcome. New format adapters should add golden
+vectors and a page under [`spec/formats/`](spec/formats/).
 
 ## License
 
-Apache-2.0
+[MIT](LICENSE) © Beag Labs
