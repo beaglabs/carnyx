@@ -1,3 +1,55 @@
 # Format: `sigmf`
 
-To be completed with the mapper (see Task 7 of the implementation plan).
+SigMF 1.x recordings: a `.sigmf-meta` JSON file describing a `.sigmf-data`
+sample file. `.sigmf` tar archives are not covered.
+
+- `rf.source.id`: the path of the `.sigmf-meta` file.
+- `rf.source.format_version`: global `core:version`.
+- `rf.artifact.id`: the dataset path: `core:dataset` resolved in the metadata
+  file's directory when set, otherwise the metadata path with `.sigmf-meta`
+  replaced by `.sigmf-data`.
+- Validation is lenient: unknown namespaces and fields pass through into the
+  body unchanged. Integers stay integers.
+
+## Time
+
+The time of sample *n* comes from the **governing capture**: the last capture
+whose `core:sample_start` ≤ *n*. If that capture has `core:datetime`, the time is
+`core:datetime + (n − core:sample_start) / core:sample_rate`. A sample at the
+capture start needs no sample rate. Otherwise there is no source time, and
+`Timestamp` is left unset.
+
+## Events
+
+Events are emitted in the order recording, captures (file order), annotations
+(file order). A watcher emits each element once. Elements are matched by
+content (SHA-256 of compacted JSON, plus an occurrence count for identical
+elements). An edited element is emitted again, removed elements are
+forgotten, and inserting one element does not re-emit the others.
+
+### `sigmf.recording`
+
+Body: the `global` object. `Timestamp`: the time of the first capture's start,
+when available. No locator.
+
+### `sigmf.capture`
+
+Body: the capture object. `Timestamp`: the time at `core:sample_start`.
+Locator `sample_range`:
+- `sample_start` = `core:sample_start`
+- `sample_count` = the next capture's start − this start. For the last capture it
+  is the number of samples in the dataset (file size ÷ bytes per sample ×
+  `core:num_channels`, default 1) − start. It is omitted when the dataset is
+  absent or `core:datatype` is not recognized.
+
+### `sigmf.annotation`
+
+Body: the annotation object. `Timestamp`: the time at `core:sample_start`.
+Locator `sample_range` with `sample_start` = `core:sample_start` and
+`sample_count` = `core:sample_count` when present.
+
+## Golden vectors
+
+`testdata/vectors/sigmf/<case>/input.sigmf-meta` is mapped as
+`/recordings/<case>.sigmf-meta` with nothing seen before. `data_size`, when
+present, holds the dataset size in bytes; otherwise the dataset is absent.

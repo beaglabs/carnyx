@@ -1,0 +1,11 @@
+{
+  "global": {"core:datatype": "cf32_le", "core:sample_rate": 2000000, "core:version": "1.2.0"},
+  "captures": [
+    {"core:sample_start": 0, "core:frequency": 915000000, "core:datetime": "2026-01-01T12:00:00.000Z"}
+  ],
+  "annotations": [
+    {"core:sample_start": 200000, "core:sample_count": 4000, "core:freq_lower_edge": 914900000, "core:freq_upper_edge": 915100000, "core:label": "lora", "core:generator": "detector-1"},
+    {"core:sample_start": 1000000, "core:sample_count": 2000, "core:comment": "unknown burst"},
+    {"core:sample_start": 1500000, "core:uuid": "6a2f3c0e-0000-4000-8000-000000000001"}
+  ]
+}

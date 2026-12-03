@@ -1,0 +1,15 @@
+{
+  "global": {
+    "core:datatype": "ci16_le",
+    "core:sample_rate": 1000000,
+    "core:version": "1.2.0",
+    "core:recorder": "vita49sim",
+    "core:description": "retune every second"
+  },
+  "captures": [
+    {"core:sample_start": 0, "core:frequency": 2400000000, "core:datetime": "2026-01-01T00:00:00Z"},
+    {"core:sample_start": 1000000, "core:frequency": 2450000000, "core:datetime": "2026-01-01T00:00:01Z"},
+    {"core:sample_start": 2000000, "core:frequency": 2480000000, "core:datetime": "2026-01-01T00:00:02Z"}
+  ],
+  "annotations": []
+}

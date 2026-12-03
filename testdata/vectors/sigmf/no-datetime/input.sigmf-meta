@@ -1,0 +1,5 @@
+{
+  "global": {"core:datatype": "ri8", "core:version": "1.0.0"},
+  "captures": [{"core:sample_start": 0, "core:frequency": 100000000}],
+  "annotations": [{"core:sample_start": 10, "core:sample_count": 5, "core:label": "spike"}]
+}

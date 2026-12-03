@@ -1,0 +1,80 @@
+[
+  {
+    "event_name": "sigmf.recording",
+    "time_unix_nano": 1767225600000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/multi-capture.sigmf-meta"
+    },
+    "body": {
+      "core:datatype": "ci16_le",
+      "core:description": "retune every second",
+      "core:recorder": "vita49sim",
+      "core:sample_rate": 1000000,
+      "core:version": "1.2.0"
+    }
+  },
+  {
+    "event_name": "sigmf.capture",
+    "time_unix_nano": 1767225600000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/multi-capture.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_count": 1000000,
+      "rf.locator.sample_start": 0,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/multi-capture.sigmf-meta"
+    },
+    "body": {
+      "core:datetime": "2026-01-01T00:00:00Z",
+      "core:frequency": 2400000000,
+      "core:sample_start": 0
+    }
+  },
+  {
+    "event_name": "sigmf.capture",
+    "time_unix_nano": 1767225601000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/multi-capture.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_count": 1000000,
+      "rf.locator.sample_start": 1000000,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/multi-capture.sigmf-meta"
+    },
+    "body": {
+      "core:datetime": "2026-01-01T00:00:01Z",
+      "core:frequency": 2450000000,
+      "core:sample_start": 1000000
+    }
+  },
+  {
+    "event_name": "sigmf.capture",
+    "time_unix_nano": 1767225602000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/multi-capture.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_count": 500000,
+      "rf.locator.sample_start": 2000000,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/multi-capture.sigmf-meta"
+    },
+    "body": {
+      "core:datetime": "2026-01-01T00:00:02Z",
+      "core:frequency": 2480000000,
+      "core:sample_start": 2000000
+    }
+  }
+]

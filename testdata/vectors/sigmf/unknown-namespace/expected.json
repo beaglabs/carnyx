@@ -1,0 +1,52 @@
+[
+  {
+    "event_name": "sigmf.recording",
+    "time_unix_nano": 1772323200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/unknown-namespace.sigmf-meta"
+    },
+    "body": {
+      "acme:site": {
+        "elevation_m": 120,
+        "name": "roof"
+      },
+      "antenna:gain": 2.5,
+      "core:datatype": "cu8",
+      "core:extensions": [
+        {
+          "name": "antenna",
+          "optional": true,
+          "version": "1.0.0"
+        }
+      ],
+      "core:sample_rate": 2400000,
+      "core:version": "1.2.0"
+    }
+  },
+  {
+    "event_name": "sigmf.capture",
+    "time_unix_nano": 1772323200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/unknown-namespace.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_start": 0,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/unknown-namespace.sigmf-meta"
+    },
+    "body": {
+      "acme:pointing": [
+        12.5,
+        45
+      ],
+      "core:datetime": "2026-03-01T00:00:00Z",
+      "core:sample_start": 0
+    }
+  }
+]

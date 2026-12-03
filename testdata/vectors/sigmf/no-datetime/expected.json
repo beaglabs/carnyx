@@ -1,0 +1,55 @@
+[
+  {
+    "event_name": "sigmf.recording",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.0.0",
+      "rf.source.id": "/recordings/no-datetime.sigmf-meta"
+    },
+    "body": {
+      "core:datatype": "ri8",
+      "core:version": "1.0.0"
+    }
+  },
+  {
+    "event_name": "sigmf.capture",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/no-datetime.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_start": 0,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.0.0",
+      "rf.source.id": "/recordings/no-datetime.sigmf-meta"
+    },
+    "body": {
+      "core:frequency": 100000000,
+      "core:sample_start": 0
+    }
+  },
+  {
+    "event_name": "sigmf.annotation",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/no-datetime.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_count": 5,
+      "rf.locator.sample_start": 10,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.0.0",
+      "rf.source.id": "/recordings/no-datetime.sigmf-meta"
+    },
+    "body": {
+      "core:label": "spike",
+      "core:sample_count": 5,
+      "core:sample_start": 10
+    }
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "event_name": "sigmf.recording",
+    "time_unix_nano": 1767268800000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/annotations.sigmf-meta"
+    },
+    "body": {
+      "core:datatype": "cf32_le",
+      "core:sample_rate": 2000000,
+      "core:version": "1.2.0"
+    }
+  },
+  {
+    "event_name": "sigmf.capture",
+    "time_unix_nano": 1767268800000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/annotations.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_start": 0,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/annotations.sigmf-meta"
+    },
+    "body": {
+      "core:datetime": "2026-01-01T12:00:00.000Z",
+      "core:frequency": 915000000,
+      "core:sample_start": 0
+    }
+  },
+  {
+    "event_name": "sigmf.annotation",
+    "time_unix_nano": 1767268800100000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/annotations.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_count": 4000,
+      "rf.locator.sample_start": 200000,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/annotations.sigmf-meta"
+    },
+    "body": {
+      "core:freq_lower_edge": 914900000,
+      "core:freq_upper_edge": 915100000,
+      "core:generator": "detector-1",
+      "core:label": "lora",
+      "core:sample_count": 4000,
+      "core:sample_start": 200000
+    }
+  },
+  {
+    "event_name": "sigmf.annotation",
+    "time_unix_nano": 1767268800500000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/annotations.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_count": 2000,
+      "rf.locator.sample_start": 1000000,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/annotations.sigmf-meta"
+    },
+    "body": {
+      "core:comment": "unknown burst",
+      "core:sample_count": 2000,
+      "core:sample_start": 1000000
+    }
+  },
+  {
+    "event_name": "sigmf.annotation",
+    "time_unix_nano": 1767268800750000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/annotations.sigmf-data",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "sample_range",
+      "rf.locator.sample_start": 1500000,
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/annotations.sigmf-meta"
+    },
+    "body": {
+      "core:sample_start": 1500000,
+      "core:uuid": "6a2f3c0e-0000-4000-8000-000000000001"
+    }
+  }
+]

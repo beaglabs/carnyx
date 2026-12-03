@@ -1,0 +1,17 @@
+[
+  {
+    "event_name": "sigmf.recording",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "sigmf",
+      "rf.source.format_version": "1.2.0",
+      "rf.source.id": "/recordings/minimal.sigmf-meta"
+    },
+    "body": {
+      "core:datatype": "cf32_le",
+      "core:version": "1.2.0"
+    }
+  }
+]
