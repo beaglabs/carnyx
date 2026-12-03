@@ -26,7 +26,7 @@ change indicator (CIF0 bit 31) is set.
 |---|---|---|
 | `stream_id` | string | As `rf.source.id` |
 | `sender` | string | UDP source address |
-| `packet_type` | int | VITA 49 packet type (4 or 5) |
+| `packet_type` | int | VITA 49 packet type (always 4: extension context packets, type 5, have vendor-defined payloads and are counted in summaries but never decoded) |
 | `tsi`, `tsf` | int | Timestamp type codes |
 | `integer_timestamp` | int | Raw integer timestamp |
 | `fractional_timestamp` | int | Raw fractional timestamp |

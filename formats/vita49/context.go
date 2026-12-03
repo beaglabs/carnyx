@@ -162,10 +162,11 @@ var variableFields = []struct {
 // cifEnableBits are the CIF0 bits that enable CIF1, CIF2, CIF3 and CIF7.
 var cifEnableBits = []uint{1, 2, 3, 7}
 
-// DecodeContext decodes the CIF0 fields of a context packet.
+// DecodeContext decodes the CIF0 fields of an IF context packet. Extension
+// context packets have vendor-defined payloads and are rejected.
 func DecodeContext(p Packet) (Context, error) {
-	if !p.Header.IsContext() {
-		return Context{}, fmt.Errorf("vita49: packet type %d is not a context packet", p.Header.Type)
+	if p.Header.Type != IFContext {
+		return Context{}, fmt.Errorf("vita49: packet type %d is not an IF context packet", p.Header.Type)
 	}
 	b := p.Payload
 	if len(b) < 4 {

@@ -141,4 +141,6 @@ func TestContextShortPayload(t *testing.T) {
 func TestDecodeContextRejectsDataPacket(t *testing.T) {
 	_, err := DecodeContext(Packet{Header: Header{Type: IFData}, Payload: payload(0)})
 	assert.Error(t, err)
+	_, err = DecodeContext(Packet{Header: Header{Type: ExtContext}, Payload: payload(0)})
+	assert.Error(t, err)
 }

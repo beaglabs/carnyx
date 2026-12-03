@@ -337,3 +337,19 @@ func TestManyEventsValid(t *testing.T) {
 	_, err := contract.NewLogs("a", "b", "c", evs)
 	assert.NoError(t, err)
 }
+
+func TestExtensionContextNotDecodedAsCIF0(t *testing.T) {
+	m := newMapper(testConfig())
+	// Vendor-defined payload whose first word happens to look like CIF0
+	// with the RF reference frequency bit set.
+	b, err := vita49.Encode(vita49.Packet{
+		Header:   vita49.Header{Type: vita49.ExtContext},
+		StreamID: 0x2a, HasStreamID: true,
+		Payload: []byte{0x08, 0, 0, 0, 0xde, 0xad, 0xbe, 0xef, 0xde, 0xad, 0xbe, 0xef},
+	})
+	require.NoError(t, err)
+	assert.Empty(t, m.Datagram(b, "s", t0))
+	s := summaries(m.Tick(t0.Add(time.Second)))
+	require.Len(t, s, 1)
+	assert.EqualValues(t, 1, s[0].Body["context_packets"])
+}

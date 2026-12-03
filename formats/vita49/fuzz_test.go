@@ -13,7 +13,7 @@ func FuzzDecode(f *testing.F) {
 	f.Fuzz(func(t *testing.T, b []byte) {
 		pkts, _ := Split(b)
 		for _, p := range pkts {
-			if dp, err := Decode(p); err == nil && dp.Header.IsContext() {
+			if dp, err := Decode(p); err == nil && dp.Header.Type == IFContext {
 				_, _ = DecodeContext(dp)
 			}
 		}

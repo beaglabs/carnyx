@@ -124,7 +124,9 @@ func (m *mapper) packet(out []contract.Event, p vita49.Packet, size int, from st
 		s.lastTS = ts
 	}
 
-	if !p.Header.IsContext() {
+	// Only IF context packets use the CIF layout. Extension context payloads
+	// are vendor-defined: they are counted but never interpreted.
+	if p.Header.Type != vita49.IFContext {
 		return out
 	}
 	ctx, err := vita49.DecodeContext(p)
