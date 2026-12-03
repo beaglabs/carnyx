@@ -94,8 +94,17 @@ payloads are never emitted.
 ## Golden vectors
 
 `testdata/vectors/vita49/<case>/input.bin` is a sequence of datagrams, each
-prefixed by its length as a big-endian uint32. `meta.json` gives
-`start_unix_nano` (observed time of the first datagram), `step_ns` (added per
-datagram), `sender`, and `ticks_after` (indexes of datagrams after which the
-summary interval elapses). The adapter is configured with a 1 s summary interval and a
-60 s stream timeout.
+prefixed by its length as a big-endian uint32. `meta.json` gives:
+
+- `start_unix_nano`: observed time of datagram 0. Datagram *i* is observed at
+  `start_unix_nano + i × step_ns`.
+- `sender`: the UDP source address of every datagram.
+- `ticks_after`: indexes of datagrams after which the summary interval ends.
+  Summaries and the rate-limited error count are emitted at that point, with
+  that datagram's observed time.
+- `artifact_id` (optional): the artifact ID template (`{stream_id}` expanded).
+
+The adapter runs with a 60 s stream timeout and a limit of 10 decode errors
+per summary interval. Inputs are regenerated with
+`go run testdata/vectors/vita49/gen.go`. The `context-retune` case includes the
+hand-written packets from the decoder tests.

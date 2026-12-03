@@ -1,0 +1,64 @@
+[
+  {
+    "event_name": "vita49.context_change",
+    "time_unix_nano": 1767225600000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/0x00000040.bin",
+      "rf.contract.version": "0.1",
+      "rf.locator.kind": "time_range",
+      "rf.locator.start_unix_nano": 1767225600000000000,
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x00000040"
+    },
+    "body": {
+      "change_indicator": false,
+      "changed": [
+        "bandwidth_hz",
+        "rf_reference_frequency_hz",
+        "sample_rate_hz"
+      ],
+      "cif_extensions": false,
+      "fields": {
+        "bandwidth_hz": 800000,
+        "rf_reference_frequency_hz": 2400000000,
+        "sample_rate_hz": 1000000
+      },
+      "fractional_timestamp": 0,
+      "integer_timestamp": 1767225600,
+      "packet_type": 4,
+      "present": [],
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x00000040",
+      "tsf": 2,
+      "tsi": 1
+    }
+  },
+  {
+    "event_name": "vita49.stream_summary",
+    "time_unix_nano": 1767225600500000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.artifact.id": "/recordings/0x00000040.bin",
+      "rf.contract.version": "0.1",
+      "rf.locator.end_unix_nano": 1767225600500000000,
+      "rf.locator.kind": "time_range",
+      "rf.locator.start_unix_nano": 1767225600000000000,
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x00000040"
+    },
+    "body": {
+      "bytes": 84,
+      "context_packets": 1,
+      "data_packets": 1,
+      "first_timestamp_unix_nano": 1767225600000000000,
+      "gaps": 0,
+      "last_timestamp_unix_nano": 1767225600500000000,
+      "packets": 2,
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x00000040"
+    }
+  }
+]

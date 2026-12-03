@@ -1,0 +1,24 @@
+[
+  {
+    "event_name": "vita49.stream_summary",
+    "time_unix_nano": 1767225600001000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "bytes": 64,
+      "context_packets": 0,
+      "data_packets": 2,
+      "first_timestamp_unix_nano": 1767225600000000000,
+      "gaps": 0,
+      "last_timestamp_unix_nano": 1767225600001000000,
+      "packets": 2,
+      "sender": "192.0.2.10:4991",
+      "stream_id": "unidentified"
+    }
+  }
+]

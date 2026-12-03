@@ -1,0 +1,221 @@
+[
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 3,
+      "error": "vita49: length is not a multiple of 4 bytes",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.context_change",
+    "time_unix_nano": 1767225600000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x00000030"
+    },
+    "body": {
+      "change_indicator": false,
+      "changed": [
+        "bandwidth_hz",
+        "rf_reference_frequency_hz",
+        "sample_rate_hz"
+      ],
+      "cif_extensions": false,
+      "fields": {
+        "bandwidth_hz": 800000,
+        "rf_reference_frequency_hz": 2400000000,
+        "sample_rate_hz": 1000000
+      },
+      "fractional_timestamp": 0,
+      "integer_timestamp": 1767225600,
+      "packet_type": 4,
+      "present": [],
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x00000030",
+      "tsf": 2,
+      "tsi": 1
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 52,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 20,
+      "error": "vita49: truncated packet: packet of 36 bytes, 20 remain",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 4,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 4,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 4,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 4,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 4,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 4,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "datagram_bytes": 4,
+      "error": "vita49: packet size field does not match data: zero-length packet",
+      "sender": "192.0.2.10:4991"
+    }
+  },
+  {
+    "event_name": "vita49.stream_summary",
+    "time_unix_nano": 1767225600000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x00000030"
+    },
+    "body": {
+      "bytes": 48,
+      "context_packets": 1,
+      "data_packets": 0,
+      "first_timestamp_unix_nano": 1767225600000000000,
+      "gaps": 0,
+      "last_timestamp_unix_nano": 1767225600000000000,
+      "packets": 1,
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x00000030"
+    }
+  },
+  {
+    "event_name": "vita49.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.id": "unidentified"
+    },
+    "body": {
+      "error": "decode errors rate limited",
+      "suppressed": 3
+    }
+  }
+]

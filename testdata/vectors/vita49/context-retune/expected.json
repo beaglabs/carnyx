@@ -1,0 +1,145 @@
+[
+  {
+    "event_name": "vita49.context_change",
+    "time_unix_nano": 1767225600000000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x00000010"
+    },
+    "body": {
+      "change_indicator": false,
+      "changed": [
+        "bandwidth_hz",
+        "rf_reference_frequency_hz",
+        "sample_rate_hz"
+      ],
+      "cif_extensions": false,
+      "fields": {
+        "bandwidth_hz": 800000,
+        "rf_reference_frequency_hz": 2400000000,
+        "sample_rate_hz": 1000000
+      },
+      "fractional_timestamp": 0,
+      "integer_timestamp": 1767225600,
+      "packet_type": 4,
+      "present": [],
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x00000010",
+      "tsf": 2,
+      "tsi": 1
+    }
+  },
+  {
+    "event_name": "vita49.context_change",
+    "time_unix_nano": 1767225600200000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x00000010"
+    },
+    "body": {
+      "change_indicator": true,
+      "changed": [
+        "rf_reference_frequency_hz"
+      ],
+      "cif_extensions": false,
+      "fields": {
+        "bandwidth_hz": 800000,
+        "rf_reference_frequency_hz": 2450000000,
+        "sample_rate_hz": 1000000
+      },
+      "fractional_timestamp": 200000000000,
+      "integer_timestamp": 1767225600,
+      "packet_type": 4,
+      "present": [],
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x00000010",
+      "tsf": 2,
+      "tsi": 1
+    }
+  },
+  {
+    "event_name": "vita49.context_change",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x0000002a"
+    },
+    "body": {
+      "change_indicator": true,
+      "changed": [
+        "bandwidth_hz",
+        "reference_level_dbm",
+        "rf_reference_frequency_hz",
+        "sample_rate_hz"
+      ],
+      "cif_extensions": false,
+      "fields": {
+        "bandwidth_hz": 20000000,
+        "reference_level_dbm": -10,
+        "rf_reference_frequency_hz": 2400000000,
+        "sample_rate_hz": 25000000
+      },
+      "fractional_timestamp": 0,
+      "integer_timestamp": 0,
+      "packet_type": 4,
+      "present": [],
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x0000002a",
+      "tsf": 0,
+      "tsi": 0
+    }
+  },
+  {
+    "event_name": "vita49.stream_summary",
+    "time_unix_nano": 1767225600200000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x00000010"
+    },
+    "body": {
+      "bytes": 144,
+      "context_packets": 3,
+      "data_packets": 0,
+      "first_timestamp_unix_nano": 1767225600000000000,
+      "gaps": 0,
+      "last_timestamp_unix_nano": 1767225600200000000,
+      "packets": 3,
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x00000010"
+    }
+  },
+  {
+    "event_name": "vita49.stream_summary",
+    "time_unix_nano": 1767225600500000000,
+    "severity_number": 9,
+    "attributes": {
+      "rf.contract.version": "0.1",
+      "rf.source.format": "vita49",
+      "rf.source.format_version": "49.0",
+      "rf.source.id": "0x0000002a"
+    },
+    "body": {
+      "bytes": 76,
+      "context_packets": 1,
+      "data_packets": 1,
+      "first_timestamp_unix_nano": 1767225600500000000,
+      "gaps": 0,
+      "last_timestamp_unix_nano": 1767225600500000000,
+      "packets": 2,
+      "sender": "192.0.2.10:4991",
+      "stream_id": "0x0000002a"
+    }
+  }
+]
