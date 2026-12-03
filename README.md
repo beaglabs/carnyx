@@ -2,12 +2,13 @@
 
 # Carnyx
 
-**See your radios in the same place you see everything else.**
+**Put your signal, spectrum and EW data where the rest of your telemetry already lives.**
 
-Carnyx is a set of OpenTelemetry Collector receivers that turn VITA 49 streams
-and SigMF recordings into OTLP logs. Retunes, captures and annotations land in
-the observability backend you already run, and every event points to the exact
-samples behind it.
+Carnyx is an open set of OpenTelemetry Collector receivers for the specialized
+formats that observability stacks can't read. Each source becomes OTLP logs in
+the backend you already run, and every event points back to the exact original
+data behind it. VITA 49 streams and SigMF recordings are supported today. The
+shared contract is built for the formats that come next.
 
 [![CI](https://github.com/beaglabs/carnyx/actions/workflows/ci.yaml/badge.svg)](https://github.com/beaglabs/carnyx/actions/workflows/ci.yaml)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
@@ -23,31 +24,41 @@ samples behind it.
 
 ## Why Carnyx
 
-Your SDRs speak VITA 49. Your recordings are SigMF. Your dashboards, alerts and
-search run on OpenTelemetry. Today those don't meet: when a receiver retunes or
-drops packets at 03:14, nothing in your logging stack knows.
+Signal data lives in its own world: packet streams, recordings, HDF5 arrays,
+pulse descriptor words, spectrum assignment records, threat-intel feeds. Your
+dashboards, alerts and search run on OpenTelemetry. Today those don't meet. When
+a source changes state or starts dropping data at 03:14, nothing in your
+logging stack knows.
 
-Carnyx closes that gap without moving your I/Q data anywhere:
+Carnyx closes that gap without moving the heavy data anywhere:
 
-- **Events go to your backend, not the samples.** Retunes, stream health and
-  recording metadata become OTLP logs. Full-rate samples stay in their native
-  files, where they belong.
-- **Every event leads back to the data.** A locator such as
-  `sample_start: 5000000` tells you exactly where in the recording to look.
+- **Events go to your backend, not the payloads.** State changes, stream health
+  and metadata become OTLP logs. Samples, arrays and raw packets stay in their
+  native formats.
+- **Every event leads back to the data.** A locator tells you exactly where to
+  look: a sample range, a packet index, a byte range, an HDF5 dataset path, a
+  record ID or a time range.
 - **No code for the basic case.** It's a Collector distribution: edit YAML and
   run it. Batching, retries and every OTLP exporter come built in.
 - **One query shape for every format.** All receivers share the
-  [`rf.*` contract](spec/contract.md), so `rf.source.id = "0x0000002a"` works the
-  same whether the event came from a live stream or a file.
-- **Line-rate safe.** VITA 49 data packets are counted into one summary per stream
-  per second, never logged one by one.
+  [`rf.*` contract](spec/contract.md), so `rf.source.format`, `rf.source.id` and
+  `rf.artifact.id` mean the same thing whatever produced the event.
+- **Safe at high rates.** High-rate feeds are summarized per source per interval,
+  never logged one record at a time.
+
+### Supported today, designed for more
+
+| Status | Formats |
+|---|---|
+| Shipped | VITA 49 (live UDP), SigMF (recordings) |
+| Contract ready, adapter not built yet | HDF5, PCAP, PDW, SMADEF-XML, SSRF, JRFL, USMTF, STIX/TAXII, EWIRDB/CED |
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    R["SDR / radio<br/>VITA 49 over UDP"] --> V["vita49 receiver"]
-    F["Recorder<br/>.sigmf-meta + .sigmf-data"] --> S["sigmf receiver"]
+    R["Live source<br/>VITA 49 over UDP"] --> V["vita49 receiver"]
+    F["Recordings<br/>.sigmf-meta + .sigmf-data"] --> S["sigmf receiver"]
     subgraph C["carnyx-otelcol (OpenTelemetry Collector)"]
         V --> P["batch / resource"]
         S --> P
@@ -109,7 +120,7 @@ Each event is one OTLP log record. Here is a real retune from the demo, shortene
 
 ```yaml
 eventName:   vita49.context_change
-timestamp:   2026-12-03T02:07:59.706420Z      # the radio's own VITA 49 time
+timestamp:   2026-12-03T02:07:59.706420Z      # the source's own VITA 49 time
 severity:    INFO
 
 attributes:                                   # rf.*: the same keys for every format
@@ -156,7 +167,7 @@ receivers:
 
 | Event | When |
 |---|---|
-| `vita49.context_change` | A stream's context fields change, or the radio sets its change indicator. Carries the new values and the list of what changed. |
+| `vita49.context_change` | A stream's context fields change, or the source sets its change indicator. Carries the new values and the list of what changed. |
 | `vita49.stream_summary` | Once per stream per interval: packets, bytes, packet-count gaps (drops), first and last timestamps. |
 | `vita49.decode_error` | A packet that can't be decoded. WARN, rate-limited, with a count of suppressed errors. |
 
