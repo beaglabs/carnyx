@@ -1,4 +1,4 @@
-# Format: `sigmf`
+# Format: `sigmf` (domain `rf`)
 
 SigMF 1.x recordings: a `.sigmf-meta` JSON file describing a `.sigmf-data`
 sample file. `.sigmf` tar archives are not covered.
@@ -8,6 +8,9 @@ sample file. `.sigmf` tar archives are not covered.
 - `rf.artifact.id`: the dataset path: `core:dataset` resolved in the metadata
   file's directory when set, otherwise the metadata path with `.sigmf-meta`
   replaced by `.sigmf-data`.
+- Sensor position: global `core:geolocation` (a GeoJSON Point,
+  `[lon, lat, alt]`) is the resource's `geo.location.lon` / `.lat` /
+  `.alt_m`.
 - Validation is lenient: unknown namespaces and fields pass through into the
   body unchanged. Integers stay integers.
 

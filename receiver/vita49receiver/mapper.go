@@ -41,6 +41,9 @@ type streamState struct {
 	is49_2   bool
 	counts   [2]countState // [0] data, [1] context
 	context  map[string]any
+	// geo is the sensor position from the stream's formatted GPS, as
+	// geo.location.* resource attributes.
+	geo map[string]any
 
 	// Accumulated since the last summary.
 	packets, bytes, dataPackets, contextPackets, gaps int64
@@ -146,6 +149,9 @@ func (m *mapper) packet(out []contract.Event, p vita49.Packet, size int, from st
 	changed := diff(s.context, ctx.Fields)
 	first := s.context == nil
 	s.context = ctx.Fields
+	if g := gpsGeo(ctx.Fields); g != nil {
+		s.geo = g
+	}
 	if !first && len(changed) == 0 && !ctx.ChangeIndicator {
 		return out
 	}
@@ -202,7 +208,22 @@ func (m *mapper) event(s *streamState, name string, now time.Time) contract.Even
 	if s.is49_2 {
 		v = "49.2"
 	}
-	return contract.Event{Name: name, Format: formatName, FormatVersion: v, SourceID: s.id, ObservedTime: now}
+	return contract.Event{Name: name, Format: formatName, FormatVersion: v, SourceID: s.id, ObservedTime: now, Resource: s.geo}
+}
+
+// gpsGeo maps formatted GPS fields to the sensor's geo.location.* resource
+// attributes, or nil when the packet carries no position.
+func gpsGeo(f map[string]any) map[string]any {
+	lat, ok1 := f["gps_latitude_deg"].(float64)
+	lon, ok2 := f["gps_longitude_deg"].(float64)
+	if !ok1 || !ok2 {
+		return nil
+	}
+	g := map[string]any{"geo.location.lat": lat, "geo.location.lon": lon}
+	if alt, ok := f["gps_altitude_m"].(float64); ok {
+		g["geo.location.alt_m"] = alt
+	}
+	return g
 }
 
 func (m *mapper) decodeError(out []contract.Event, err error, from string, n int, now time.Time) []contract.Event {

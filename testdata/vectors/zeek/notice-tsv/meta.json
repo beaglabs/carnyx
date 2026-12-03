@@ -1,0 +1,8 @@
+{
+  "file_offsets": true,
+  "final_tick_ns": 1000000000,
+  "from": "/opt/zeek/logs/current/notice.log",
+  "lines": true,
+  "start_unix_nano": 1796299200000000000,
+  "step_ns": 100000000
+}

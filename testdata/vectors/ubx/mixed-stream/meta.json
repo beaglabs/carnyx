@@ -1,0 +1,7 @@
+{
+  "chunk_bytes": 37,
+  "final_tick_ns": 1000000000,
+  "from": "serial:///dev/ttyACM0",
+  "start_unix_nano": 1796299200000000000,
+  "step_ns": 10000000
+}

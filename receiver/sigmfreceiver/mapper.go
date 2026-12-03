@@ -50,10 +50,11 @@ func mapMeta(metaPath string, m *sigmf.Meta, seen seenSet, now time.Time) ([]con
 	var out []contract.Event
 	dataPath := m.DataPath(metaPath)
 
+	geo := geolocation(m.Global)
 	base := func(name string, body map[string]any) contract.Event {
 		return contract.Event{
 			Name: name, Format: formatName, FormatVersion: m.Version(), SourceID: metaPath,
-			ObservedTime: now, Body: body,
+			ObservedTime: now, Body: body, Resource: geo,
 		}
 	}
 	fresh := func(key string) bool {
@@ -108,4 +109,40 @@ func mapMeta(metaPath string, m *sigmf.Meta, seen seenSet, now time.Time) ([]con
 		out = append(out, e)
 	}
 	return out, next
+}
+
+// geolocation maps the recording's core:geolocation (a GeoJSON Point:
+// longitude, latitude, optional altitude) to the sensor's geo.location.*
+// resource attributes, or nil.
+func geolocation(global map[string]any) map[string]any {
+	g, _ := global["core:geolocation"].(map[string]any)
+	coords, _ := g["coordinates"].([]any)
+	if len(coords) < 2 {
+		return nil
+	}
+	lon, ok1 := toFloat(coords[0])
+	lat, ok2 := toFloat(coords[1])
+	if !ok1 || !ok2 {
+		return nil
+	}
+	out := map[string]any{"geo.location.lat": lat, "geo.location.lon": lon}
+	if len(coords) > 2 {
+		if alt, ok := toFloat(coords[2]); ok {
+			out["geo.location.alt_m"] = alt
+		}
+	}
+	return out
+}
+
+func toFloat(v any) (float64, bool) {
+	switch n := v.(type) {
+	case float64:
+		return n, true
+	case int64:
+		return float64(n), true
+	case json.Number:
+		f, err := n.Float64()
+		return f, err == nil
+	}
+	return 0, false
 }

@@ -4,7 +4,7 @@
     "time_unix_nano": 1767268800000000000,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "sigmf",
       "rf.source.format_version": "1.2.0",
       "rf.source.id": "/recordings/annotations.sigmf-meta"
@@ -21,7 +21,7 @@
     "severity_number": 9,
     "attributes": {
       "rf.artifact.id": "/recordings/annotations.sigmf-data",
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.locator.kind": "sample_range",
       "rf.locator.sample_start": 0,
       "rf.source.format": "sigmf",
@@ -40,7 +40,7 @@
     "severity_number": 9,
     "attributes": {
       "rf.artifact.id": "/recordings/annotations.sigmf-data",
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.locator.kind": "sample_range",
       "rf.locator.sample_count": 4000,
       "rf.locator.sample_start": 200000,
@@ -63,7 +63,7 @@
     "severity_number": 9,
     "attributes": {
       "rf.artifact.id": "/recordings/annotations.sigmf-data",
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.locator.kind": "sample_range",
       "rf.locator.sample_count": 2000,
       "rf.locator.sample_start": 1000000,
@@ -83,7 +83,7 @@
     "severity_number": 9,
     "attributes": {
       "rf.artifact.id": "/recordings/annotations.sigmf-data",
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.locator.kind": "sample_range",
       "rf.locator.sample_start": 1500000,
       "rf.source.format": "sigmf",

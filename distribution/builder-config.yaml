@@ -1,8 +1,8 @@
 # Build with: make dist  (runs the OpenTelemetry Collector Builder, ocb)
 dist:
   name: carnyx-otelcol
-  description: Carnyx OpenTelemetry Collector (VITA 49 and SigMF receivers)
-  version: 0.1.0
+  description: Carnyx OpenTelemetry Collector (RF, GNSS, AIS, ADS-B, radar, cyber and acoustic receivers)
+  version: 0.2.0
   output_path: ./dist
 
 receivers:
@@ -10,12 +10,29 @@ receivers:
     import: github.com/beaglabs/carnyx/receiver/vita49receiver
   - gomod: github.com/beaglabs/carnyx v0.0.0
     import: github.com/beaglabs/carnyx/receiver/sigmfreceiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/gnssreceiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/aisreceiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/adsbreceiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/radarreceiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/cyberreceiver
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/receiver/acousticreceiver
   - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.166.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/syslogreceiver v0.166.0
 
 processors:
   - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.166.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourceprocessor v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor v0.166.0
+  # marking.* per pipeline (action: insert, so a marking the source carried wins)
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/attributesprocessor v0.166.0
+  - gomod: github.com/beaglabs/carnyx v0.0.0
+    import: github.com/beaglabs/carnyx/processor/custodyprocessor
 
 exporters:
   - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.166.0

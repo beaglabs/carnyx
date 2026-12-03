@@ -1,0 +1,96 @@
+[
+  {
+    "event_name": "ubx.fix",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "ubx",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "alt_m": 12,
+      "course_deg": 90,
+      "dimension": "3d",
+      "lat": 36.9465999,
+      "lon": -76.3289999,
+      "pdop": 1.6,
+      "quality": "fix",
+      "reason": "first",
+      "satellites": 10,
+      "speed_kt": 8
+    }
+  },
+  {
+    "event_name": "ubx.jamming",
+    "time_unix_nano": 1796299204000000000,
+    "severity_number": 13,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.type": "GNSS jammer",
+      "gnss.contract.version": "0.2",
+      "gnss.emitter.jam_indicator": 212,
+      "gnss.source.format": "ubx",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "agc_count": 900,
+      "jam_indicator": 212,
+      "jam_state": "critical",
+      "method": "mon_rf",
+      "rf_block": 0,
+      "state": "detected"
+    }
+  },
+  {
+    "event_name": "ubx.jamming",
+    "time_unix_nano": 1796299208000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "ubx",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "agc_count": 5400,
+      "jam_indicator": 6,
+      "jam_state": "ok",
+      "method": "mon_rf",
+      "rf_block": 0,
+      "state": "cleared"
+    }
+  },
+  {
+    "event_name": "ubx.signal_summary",
+    "time_unix_nano": 1796299211000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "ubx",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.6,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 41,
+          "in_view": 4,
+          "used": 4
+        },
+        "gps": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 48,
+      "jammed": false,
+      "sentences": 0,
+      "spoofing": false
+    }
+  }
+]

@@ -1,0 +1,4 @@
+Selection	View	Channel	Begin Time (s)	End Time (s)	Low Freq (Hz)	High Freq (Hz)	Begin File	Annotation	Blade Rate (Hz)	Confidence
+1	Waveform 1	1	2.0000	6.0000			H1.wav	cargo ship	7.5	0.92
+1	Spectrogram 1	1	2.0000	6.0000	60	480	H1.wav	cargo ship	7.5	0.92
+2	Spectrogram 1	2	7.2500	7.5000	1400	5200	H1.wav	dolphin whistle		0.7

@@ -1,0 +1,741 @@
+[
+  {
+    "event_name": "sbs1.identification",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "AAL1942",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.id": "icao:a1b2c3",
+      "track.id": "icao:a1b2c3",
+      "track.source": "adsb"
+    },
+    "body": {
+      "callsign": "AAL1942",
+      "icao": "a1b2c3",
+      "transmission_type": 1
+    }
+  },
+  {
+    "event_name": "sbs1.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "AAL1942",
+      "adsb.emitter.squawk": "4521",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 9448.8,
+      "emitter.geo.location.lat": 36.8,
+      "emitter.geo.location.lon": -76.6,
+      "emitter.id": "icao:a1b2c3",
+      "track.id": "icao:a1b2c3",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 31000,
+      "icao": "a1b2c3",
+      "lat": 36.8,
+      "lon": -76.6,
+      "on_ground": false,
+      "transmission_type": 3
+    }
+  },
+  {
+    "event_name": "sbs1.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 914.4,
+      "emitter.geo.location.lat": 36.9,
+      "emitter.geo.location.lon": -76.2,
+      "emitter.id": "icao:ae01cd",
+      "track.id": "icao:ae01cd",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 3000,
+      "icao": "ae01cd",
+      "lat": 36.9,
+      "lon": -76.2,
+      "on_ground": false,
+      "transmission_type": 3
+    }
+  },
+  {
+    "event_name": "sbs1.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 457.2,
+      "emitter.geo.location.lat": 37.1,
+      "emitter.geo.location.lon": -76.4,
+      "emitter.id": "icao:a00042",
+      "track.id": "icao:a00042",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 1500,
+      "icao": "a00042",
+      "lat": 37.1,
+      "lon": -76.4,
+      "on_ground": false,
+      "transmission_type": 3
+    }
+  },
+  {
+    "event_name": "sbs1.identification",
+    "time_unix_nano": 1796299208000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "N42LT",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 457.2,
+      "emitter.geo.location.lat": 37.09692,
+      "emitter.geo.location.lon": -76.4,
+      "emitter.id": "icao:a00042",
+      "track.id": "icao:a00042",
+      "track.source": "adsb"
+    },
+    "body": {
+      "callsign": "N42LT",
+      "icao": "a00042",
+      "transmission_type": 1,
+      "vertical_rate_fpm": 0
+    }
+  },
+  {
+    "event_name": "sbs1.identification",
+    "time_unix_nano": 1796299209000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "NAVY221",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 975.4,
+      "emitter.geo.location.lat": 36.89619,
+      "emitter.geo.location.lon": -76.20568,
+      "emitter.id": "icao:ae01cd",
+      "track.id": "icao:ae01cd",
+      "track.source": "adsb"
+    },
+    "body": {
+      "callsign": "NAVY221",
+      "icao": "ae01cd",
+      "transmission_type": 1,
+      "vertical_rate_fpm": 1500
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299240000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "NAVY221",
+      "adsb.emitter.squawk": "1200",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1219.2,
+      "emitter.geo.location.lat": 36.88095,
+      "emitter.geo.location.lon": -76.22838,
+      "emitter.id": "icao:ae01cd",
+      "track.id": "icao:ae01cd",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 4000,
+      "changed": [
+        "altitude"
+      ],
+      "heading_deg": 230,
+      "icao": "ae01cd",
+      "lat": 36.88095,
+      "lon": -76.22838,
+      "on_ground": false,
+      "speed_kt": 160,
+      "transmission_type": 3,
+      "vertical_rate_fpm": 1500
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299260000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "AAL1942",
+      "adsb.emitter.squawk": "4521",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 9448.8,
+      "emitter.geo.location.lat": 36.8825,
+      "emitter.geo.location.lon": -76.49697,
+      "emitter.id": "icao:a1b2c3",
+      "track.id": "icao:a1b2c3",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 31000,
+      "changed": [
+        "refresh"
+      ],
+      "heading_deg": 45,
+      "icao": "a1b2c3",
+      "lat": 36.8825,
+      "lon": -76.49697,
+      "on_ground": false,
+      "speed_kt": 420,
+      "transmission_type": 3,
+      "vertical_rate_fpm": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299260000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "N42LT",
+      "adsb.emitter.squawk": "1200",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 457.2,
+      "emitter.geo.location.lat": 37.07361,
+      "emitter.geo.location.lon": -76.4,
+      "emitter.id": "icao:a00042",
+      "track.id": "icao:a00042",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 1500,
+      "changed": [
+        "refresh"
+      ],
+      "heading_deg": 180,
+      "icao": "a00042",
+      "lat": 37.07361,
+      "lon": -76.4,
+      "on_ground": false,
+      "speed_kt": 95,
+      "transmission_type": 3,
+      "vertical_rate_fpm": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299280000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "NAVY221",
+      "adsb.emitter.squawk": "1200",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1524,
+      "emitter.geo.location.lat": 36.86191,
+      "emitter.geo.location.lon": -76.25677,
+      "emitter.id": "icao:ae01cd",
+      "track.id": "icao:ae01cd",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 5000,
+      "changed": [
+        "altitude"
+      ],
+      "heading_deg": 230,
+      "icao": "ae01cd",
+      "lat": 36.86191,
+      "lon": -76.25677,
+      "on_ground": false,
+      "speed_kt": 160,
+      "transmission_type": 3,
+      "vertical_rate_fpm": 1500
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299291000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "NAVY221",
+      "adsb.emitter.squawk": "1200",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1607.8,
+      "emitter.geo.location.lat": 36.85752,
+      "emitter.geo.location.lon": -76.26466,
+      "emitter.id": "icao:ae01cd",
+      "track.id": "icao:ae01cd",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 5275,
+      "changed": [
+        "heading"
+      ],
+      "heading_deg": 300,
+      "icao": "ae01cd",
+      "lat": 36.85752,
+      "lon": -76.26466,
+      "on_ground": false,
+      "speed_kt": 160,
+      "transmission_type": 4,
+      "vertical_rate_fpm": 1500
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 3,
+        "3": 30,
+        "4": 30,
+        "6": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 66,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299320000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "AAL1942",
+      "adsb.emitter.squawk": "4521",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 9448.8,
+      "emitter.geo.location.lat": 36.96499,
+      "emitter.geo.location.lon": -76.39395,
+      "emitter.id": "icao:a1b2c3",
+      "track.id": "icao:a1b2c3",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 31000,
+      "changed": [
+        "refresh"
+      ],
+      "heading_deg": 45,
+      "icao": "a1b2c3",
+      "lat": 36.96499,
+      "lon": -76.39395,
+      "on_ground": false,
+      "speed_kt": 420,
+      "transmission_type": 3,
+      "vertical_rate_fpm": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299320000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "N42LT",
+      "adsb.emitter.squawk": "1200",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 457.2,
+      "emitter.geo.location.lat": 37.04722,
+      "emitter.geo.location.lon": -76.4,
+      "emitter.id": "icao:a00042",
+      "track.id": "icao:a00042",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 1500,
+      "changed": [
+        "refresh"
+      ],
+      "heading_deg": 180,
+      "icao": "a00042",
+      "lat": 37.04722,
+      "lon": -76.4,
+      "on_ground": false,
+      "speed_kt": 95,
+      "transmission_type": 3,
+      "vertical_rate_fpm": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 2,
+        "3": 21,
+        "4": 21,
+        "6": 2
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 46,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.track_change",
+    "time_unix_nano": 1796299331000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "NAVY221",
+      "adsb.emitter.squawk": "1200",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1912.6,
+      "emitter.geo.location.lat": 36.87233,
+      "emitter.geo.location.lon": -76.29673,
+      "emitter.id": "icao:ae01cd",
+      "track.id": "icao:ae01cd",
+      "track.source": "adsb"
+    },
+    "body": {
+      "altitude_ft": 6275,
+      "changed": [
+        "altitude"
+      ],
+      "heading_deg": 300,
+      "icao": "ae01cd",
+      "lat": 36.87233,
+      "lon": -76.29673,
+      "on_ground": false,
+      "speed_kt": 160,
+      "transmission_type": 3,
+      "vertical_rate_fpm": 1500
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 2,
+        "3": 20,
+        "4": 20,
+        "6": 2
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 44,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 2,
+        "3": 20,
+        "4": 20,
+        "6": 2
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 44,
+      "tracks_refused": 0
+    }
+  }
+]

@@ -165,3 +165,9 @@ func TestNoDatetimeNoTimestamp(t *testing.T) {
 	_, err = contract.NewLogs("a", "b", "c", evs)
 	assert.NoError(t, err)
 }
+
+func TestGeolocationIsTheSensor(t *testing.T) {
+	g := geolocation(map[string]any{"core:geolocation": map[string]any{"type": "Point", "coordinates": []any{-77.0, 38.9, int64(12)}}})
+	assert.Equal(t, map[string]any{"geo.location.lat": 38.9, "geo.location.lon": -77.0, "geo.location.alt_m": 12.0}, g)
+	assert.Nil(t, geolocation(map[string]any{}))
+}

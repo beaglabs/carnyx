@@ -1,0 +1,41 @@
+[
+  {
+    "event_name": "zeek.conn_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "zeek",
+      "cyber.source.id": "/opt/zeek/logs/current"
+    },
+    "body": {
+      "by_conn_state": {
+        "REJ": 4,
+        "SF": 10
+      },
+      "by_log": {
+        "conn": 14
+      },
+      "by_service": {
+        "ssl": 10,
+        "unknown": 4
+      },
+      "connections": 14,
+      "decode_errors": 0,
+      "orig_bytes": 18045,
+      "resp_bytes": 92000,
+      "top_originators": [
+        {
+          "address": "10.20.4.17",
+          "bytes": 110045,
+          "flows": 10
+        },
+        {
+          "address": "10.20.9.200",
+          "bytes": 0,
+          "flows": 4
+        }
+      ]
+    }
+  }
+]

@@ -1,4 +1,4 @@
-# Format: `vita49`
+# Format: `vita49` (domain `rf`)
 
 VITA 49.0 / 49.2 (VRT) packet streams, received over UDP.
 
@@ -10,6 +10,12 @@ VITA 49.0 / 49.2 (VRT) packet streams, received over UDP.
 - `Timestamp`: the packet timestamp when TSI is UTC and TSF is none or
   real-time (picoseconds). GPS, other and sample-count/free-running timestamps
   are reported in the body but leave `Timestamp` unset.
+- Sensor position: a context packet's formatted GPS field (CIF0 bit 14)
+  is decoded into the body (`gps_latitude_deg`, `gps_longitude_deg`,
+  `gps_altitude_m`, `gps_speed_mps`, `gps_heading_deg`, `gps_track_deg`,
+  `gps_magnetic_variation_deg`, `gps_oui`, `gps_fix_integer_timestamp`) and
+  becomes the resource's `geo.location.lat` / `.lon` / `.alt_m` for the
+  stream's later events.
 
 Only publicly documented structure is decoded. Fields the decoder cannot
 verify are reported as present, never interpreted.

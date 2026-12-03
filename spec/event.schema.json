@@ -1,8 +1,2588 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://carnyx.dev/spec/event.schema.json",
-  "title": "Carnyx rf.* contract v0.1 canonical log record",
-  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attributes": {
+      "dependentRequired": {
+        "custody.signature": [
+          "custody.sha256",
+          "custody.key_id"
+        ],
+        "track.source": [
+          "track.id"
+        ]
+      },
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rf.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "rf.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "rf.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "rf.artifact.sha256": [
+              "rf.artifact.id"
+            ],
+            "rf.locator.kind": [
+              "rf.artifact.id"
+            ]
+          },
+          "properties": {
+            "rf.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "rf.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "rf.contract.version": {
+              "enum": [
+                "0.1",
+                "0.2"
+              ]
+            },
+            "rf.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "rf.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "rf.source.format_version": {
+              "type": "string"
+            },
+            "rf.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "rf.contract.version",
+            "rf.source.format",
+            "rf.source.id"
+          ],
+          "title": "rf"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "gnss.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "gnss.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "gnss.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "gnss.artifact.sha256": [
+              "gnss.artifact.id"
+            ],
+            "gnss.locator.kind": [
+              "gnss.artifact.id"
+            ]
+          },
+          "properties": {
+            "gnss.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "gnss.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "gnss.contract.version": {
+              "const": "0.2"
+            },
+            "gnss.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "gnss.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "gnss.source.format_version": {
+              "type": "string"
+            },
+            "gnss.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "gnss.contract.version",
+            "gnss.source.format",
+            "gnss.source.id"
+          ],
+          "title": "gnss"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cyber.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "cyber.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cyber.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "cyber.artifact.sha256": [
+              "cyber.artifact.id"
+            ],
+            "cyber.locator.kind": [
+              "cyber.artifact.id"
+            ]
+          },
+          "properties": {
+            "cyber.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "cyber.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "cyber.contract.version": {
+              "const": "0.2"
+            },
+            "cyber.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "cyber.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "cyber.source.format_version": {
+              "type": "string"
+            },
+            "cyber.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "cyber.contract.version",
+            "cyber.source.format",
+            "cyber.source.id"
+          ],
+          "title": "cyber"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ais.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "ais.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ais.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "ais.artifact.sha256": [
+              "ais.artifact.id"
+            ],
+            "ais.locator.kind": [
+              "ais.artifact.id"
+            ]
+          },
+          "properties": {
+            "ais.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "ais.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "ais.contract.version": {
+              "const": "0.2"
+            },
+            "ais.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "ais.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "ais.source.format_version": {
+              "type": "string"
+            },
+            "ais.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ais.contract.version",
+            "ais.source.format",
+            "ais.source.id"
+          ],
+          "title": "ais"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "adsb.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "adsb.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "adsb.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "adsb.artifact.sha256": [
+              "adsb.artifact.id"
+            ],
+            "adsb.locator.kind": [
+              "adsb.artifact.id"
+            ]
+          },
+          "properties": {
+            "adsb.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "adsb.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "adsb.contract.version": {
+              "const": "0.2"
+            },
+            "adsb.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "adsb.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "adsb.source.format_version": {
+              "type": "string"
+            },
+            "adsb.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "adsb.contract.version",
+            "adsb.source.format",
+            "adsb.source.id"
+          ],
+          "title": "adsb"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "acoustic.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "acoustic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "acoustic.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "acoustic.artifact.sha256": [
+              "acoustic.artifact.id"
+            ],
+            "acoustic.locator.kind": [
+              "acoustic.artifact.id"
+            ]
+          },
+          "properties": {
+            "acoustic.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "acoustic.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "acoustic.contract.version": {
+              "const": "0.2"
+            },
+            "acoustic.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "acoustic.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "acoustic.source.format_version": {
+              "type": "string"
+            },
+            "acoustic.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "acoustic.contract.version",
+            "acoustic.source.format",
+            "acoustic.source.id"
+          ],
+          "title": "acoustic"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "radar.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "radar.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "radar.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "radar.artifact.sha256": [
+              "radar.artifact.id"
+            ],
+            "radar.locator.kind": [
+              "radar.artifact.id"
+            ]
+          },
+          "properties": {
+            "radar.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "radar.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "radar.contract.version": {
+              "const": "0.2"
+            },
+            "radar.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "radar.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "radar.source.format_version": {
+              "type": "string"
+            },
+            "radar.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "radar.contract.version",
+            "radar.source.format",
+            "radar.source.id"
+          ],
+          "title": "radar"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "eoir.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "eoir.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eoir.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "eoir.artifact.sha256": [
+              "eoir.artifact.id"
+            ],
+            "eoir.locator.kind": [
+              "eoir.artifact.id"
+            ]
+          },
+          "properties": {
+            "eoir.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "eoir.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "eoir.contract.version": {
+              "const": "0.2"
+            },
+            "eoir.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "eoir.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "eoir.source.format_version": {
+              "type": "string"
+            },
+            "eoir.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "eoir.contract.version",
+            "eoir.source.format",
+            "eoir.source.id"
+          ],
+          "title": "eoir"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "bus.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "bus.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "bus.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "bus.artifact.sha256": [
+              "bus.artifact.id"
+            ],
+            "bus.locator.kind": [
+              "bus.artifact.id"
+            ]
+          },
+          "properties": {
+            "bus.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "bus.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "bus.contract.version": {
+              "const": "0.2"
+            },
+            "bus.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "bus.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "bus.source.format_version": {
+              "type": "string"
+            },
+            "bus.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "bus.contract.version",
+            "bus.source.format",
+            "bus.source.id"
+          ],
+          "title": "bus"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "ot.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "ot.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "ot.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "ot.artifact.sha256": [
+              "ot.artifact.id"
+            ],
+            "ot.locator.kind": [
+              "ot.artifact.id"
+            ]
+          },
+          "properties": {
+            "ot.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "ot.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "ot.contract.version": {
+              "const": "0.2"
+            },
+            "ot.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "ot.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "ot.source.format_version": {
+              "type": "string"
+            },
+            "ot.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ot.contract.version",
+            "ot.source.format",
+            "ot.source.id"
+          ],
+          "title": "ot"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "seismic.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "seismic.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "seismic.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "seismic.artifact.sha256": [
+              "seismic.artifact.id"
+            ],
+            "seismic.locator.kind": [
+              "seismic.artifact.id"
+            ]
+          },
+          "properties": {
+            "seismic.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "seismic.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "seismic.contract.version": {
+              "const": "0.2"
+            },
+            "seismic.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "seismic.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "seismic.source.format_version": {
+              "type": "string"
+            },
+            "seismic.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "seismic.contract.version",
+            "seismic.source.format",
+            "seismic.source.id"
+          ],
+          "title": "seismic"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "metoc.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "metoc.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "metoc.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "metoc.artifact.sha256": [
+              "metoc.artifact.id"
+            ],
+            "metoc.locator.kind": [
+              "metoc.artifact.id"
+            ]
+          },
+          "properties": {
+            "metoc.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "metoc.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "metoc.contract.version": {
+              "const": "0.2"
+            },
+            "metoc.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "metoc.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "metoc.source.format_version": {
+              "type": "string"
+            },
+            "metoc.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "metoc.contract.version",
+            "metoc.source.format",
+            "metoc.source.id"
+          ],
+          "title": "metoc"
+        },
+        {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "byte_range"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.byte_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "dataset_path"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.dataset_path"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "frame_range"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.frame_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "grid_cell"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.variable"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "packet_index"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.packet_index"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "record_id"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.record_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "sample_range"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.sample_start"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cbrn.locator.kind": {
+                    "const": "time_range"
+                  }
+                },
+                "required": [
+                  "cbrn.locator.kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "cbrn.locator.start_unix_nano"
+                ]
+              }
+            }
+          ],
+          "dependentRequired": {
+            "cbrn.artifact.sha256": [
+              "cbrn.artifact.id"
+            ],
+            "cbrn.locator.kind": [
+              "cbrn.artifact.id"
+            ]
+          },
+          "properties": {
+            "cbrn.artifact.id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "cbrn.artifact.sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "cbrn.contract.version": {
+              "const": "0.2"
+            },
+            "cbrn.locator.kind": {
+              "enum": [
+                "byte_range",
+                "dataset_path",
+                "frame_range",
+                "grid_cell",
+                "packet_index",
+                "record_id",
+                "sample_range",
+                "time_range"
+              ]
+            },
+            "cbrn.source.format": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "cbrn.source.format_version": {
+              "type": "string"
+            },
+            "cbrn.source.id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "cbrn.contract.version",
+            "cbrn.source.format",
+            "cbrn.source.id"
+          ],
+          "title": "cbrn"
+        }
+      ],
+      "properties": {
+        "custody.key_id": {
+          "type": "string"
+        },
+        "custody.prev_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "custody.sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "custody.signature": {
+          "type": "string"
+        },
+        "emitter.class": {
+          "enum": [
+            "vessel",
+            "aircraft",
+            "uas",
+            "vehicle",
+            "person",
+            "host",
+            "radar",
+            "comms",
+            "navigation",
+            "weather",
+            "unknown"
+          ]
+        },
+        "emitter.confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "emitter.geo.location.lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "emitter.geo.location.lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "emitter.id": {
+          "pattern": "^[a-z0-9_]+:.+$",
+          "type": "string"
+        },
+        "emitter.type": {
+          "type": "string"
+        },
+        "marking.banner": {
+          "type": "string"
+        },
+        "marking.classification": {
+          "enum": [
+            "U",
+            "CUI",
+            "C",
+            "S",
+            "TS"
+          ]
+        },
+        "marking.controls": {
+          "type": "string"
+        },
+        "marking.releasability": {
+          "type": "string"
+        },
+        "track.id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "track.source": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "body": {},
+    "event_name": {
+      "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$",
+      "type": "string"
+    },
+    "severity_number": {
+      "maximum": 24,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "time_unix_nano": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
   "required": [
     "event_name",
     "time_unix_nano",
@@ -10,168 +2590,6 @@
     "attributes",
     "body"
   ],
-  "additionalProperties": false,
-  "properties": {
-    "event_name": {
-      "type": "string",
-      "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
-    },
-    "time_unix_nano": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "severity_number": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 24
-    },
-    "body": {},
-    "attributes": {
-      "type": "object",
-      "required": [
-        "rf.contract.version",
-        "rf.source.format",
-        "rf.source.id"
-      ],
-      "properties": {
-        "rf.contract.version": {
-          "const": "0.1"
-        },
-        "rf.source.format": {
-          "type": "string",
-          "pattern": "^[a-z0-9_]+$"
-        },
-        "rf.source.format_version": {
-          "type": "string"
-        },
-        "rf.source.id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "rf.artifact.id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "rf.locator.kind": {
-          "enum": [
-            "sample_range",
-            "packet_index",
-            "byte_range",
-            "dataset_path",
-            "record_id",
-            "time_range"
-          ]
-        }
-      },
-      "dependentRequired": {
-        "rf.locator.kind": [
-          "rf.artifact.id"
-        ]
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "rf.locator.kind": {
-                "const": "sample_range"
-              }
-            },
-            "required": [
-              "rf.locator.kind"
-            ]
-          },
-          "then": {
-            "required": [
-              "rf.locator.sample_start"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "rf.locator.kind": {
-                "const": "packet_index"
-              }
-            },
-            "required": [
-              "rf.locator.kind"
-            ]
-          },
-          "then": {
-            "required": [
-              "rf.locator.packet_index"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "rf.locator.kind": {
-                "const": "byte_range"
-              }
-            },
-            "required": [
-              "rf.locator.kind"
-            ]
-          },
-          "then": {
-            "required": [
-              "rf.locator.byte_start"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "rf.locator.kind": {
-                "const": "dataset_path"
-              }
-            },
-            "required": [
-              "rf.locator.kind"
-            ]
-          },
-          "then": {
-            "required": [
-              "rf.locator.dataset_path"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "rf.locator.kind": {
-                "const": "record_id"
-              }
-            },
-            "required": [
-              "rf.locator.kind"
-            ]
-          },
-          "then": {
-            "required": [
-              "rf.locator.record_id"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "rf.locator.kind": {
-                "const": "time_range"
-              }
-            },
-            "required": [
-              "rf.locator.kind"
-            ]
-          },
-          "then": {
-            "required": [
-              "rf.locator.start_unix_nano"
-            ]
-          }
-        }
-      ]
-    }
-  }
+  "title": "Carnyx sensing contract v0.2 canonical log record",
+  "type": "object"
 }

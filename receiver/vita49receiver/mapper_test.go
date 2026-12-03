@@ -376,3 +376,9 @@ func TestStreamsCappedAtMaxStreams(t *testing.T) {
 	// The overflow counter resets each interval.
 	assert.Len(t, summaries(m.Tick(t0.Add(2*time.Second))), 0)
 }
+
+func TestGPSPutsSensorOnTheMap(t *testing.T) {
+	f := map[string]any{"gps_latitude_deg": 38.5, "gps_longitude_deg": -77.25, "gps_altitude_m": 30.0}
+	assert.Equal(t, map[string]any{"geo.location.lat": 38.5, "geo.location.lon": -77.25, "geo.location.alt_m": 30.0}, gpsGeo(f))
+	assert.Nil(t, gpsGeo(map[string]any{"sample_rate_hz": 1e6}))
+}

@@ -1,0 +1,4 @@
+#separator \x09
+#path	weird
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	name	addl	notice	peer	source
+1796299205.000000	Cw1	10.20.9.200	40000	10.20.1.5	22	inappropriate_FIN	-	F	zeek	TCP

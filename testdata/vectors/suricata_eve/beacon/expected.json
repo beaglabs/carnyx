@@ -1,0 +1,149 @@
+[
+  {
+    "event_name": "suricata_eve.alert",
+    "time_unix_nano": 1796299202000000000,
+    "severity_number": 17,
+    "attributes": {
+      "cyber.artifact.id": "/var/log/suricata/eve.json",
+      "cyber.contract.version": "0.2",
+      "cyber.emitter.ja4": "t13d1712h2_5b57614c22b0_3d5424432f57",
+      "cyber.locator.byte_count": 504,
+      "cyber.locator.byte_start": 1733,
+      "cyber.locator.kind": "byte_range",
+      "cyber.source.format": "suricata_eve",
+      "cyber.source.id": "/var/log/suricata/eve.json",
+      "destination.address": "203.0.113.50",
+      "destination.port": 443,
+      "emitter.class": "host",
+      "emitter.id": "ip:10.20.4.17",
+      "network.protocol.name": "tls",
+      "network.transport": "tcp",
+      "source.address": "10.20.4.17",
+      "source.port": 51002,
+      "tls.client.server_name": "cdn-update.example.net"
+    },
+    "body": {
+      "alert": {
+        "action": "allowed",
+        "category": "A Network Trojan was detected",
+        "gid": 1,
+        "rev": 3,
+        "severity": 1,
+        "signature": "ET MALWARE Observed Malicious SSL/TLS Certificate (beacon)",
+        "signature_id": 2033966
+      },
+      "app_proto": "tls",
+      "direction": "to_server",
+      "flow_id": 1000005,
+      "tls": {
+        "ja4": "t13d1712h2_5b57614c22b0_3d5424432f57",
+        "sni": "cdn-update.example.net"
+      }
+    }
+  },
+  {
+    "event_name": "suricata_eve.alert",
+    "time_unix_nano": 1796299207000000000,
+    "severity_number": 17,
+    "attributes": {
+      "cyber.artifact.id": "/var/log/suricata/eve.json",
+      "cyber.contract.version": "0.2",
+      "cyber.emitter.ja4": "t13d1712h2_5b57614c22b0_3d5424432f57",
+      "cyber.locator.byte_count": 504,
+      "cyber.locator.byte_start": 4740,
+      "cyber.locator.kind": "byte_range",
+      "cyber.source.format": "suricata_eve",
+      "cyber.source.id": "/var/log/suricata/eve.json",
+      "destination.address": "203.0.113.50",
+      "destination.port": 443,
+      "emitter.class": "host",
+      "emitter.id": "ip:10.20.4.17",
+      "network.protocol.name": "tls",
+      "network.transport": "tcp",
+      "source.address": "10.20.4.17",
+      "source.port": 51007,
+      "tls.client.server_name": "cdn-update.example.net"
+    },
+    "body": {
+      "alert": {
+        "action": "allowed",
+        "category": "A Network Trojan was detected",
+        "gid": 1,
+        "rev": 3,
+        "severity": 1,
+        "signature": "ET MALWARE Observed Malicious SSL/TLS Certificate (beacon)",
+        "signature_id": 2033966
+      },
+      "app_proto": "tls",
+      "direction": "to_server",
+      "flow_id": 1000012,
+      "tls": {
+        "ja4": "t13d1712h2_5b57614c22b0_3d5424432f57",
+        "sni": "cdn-update.example.net"
+      }
+    }
+  },
+  {
+    "event_name": "suricata_eve.anomaly",
+    "time_unix_nano": 1796299207000000000,
+    "severity_number": 13,
+    "attributes": {
+      "cyber.artifact.id": "/var/log/suricata/eve.json",
+      "cyber.contract.version": "0.2",
+      "cyber.locator.byte_count": 252,
+      "cyber.locator.byte_start": 5244,
+      "cyber.locator.kind": "byte_range",
+      "cyber.source.format": "suricata_eve",
+      "cyber.source.id": "/var/log/suricata/eve.json",
+      "destination.address": "10.20.1.5",
+      "destination.port": 22,
+      "emitter.class": "host",
+      "emitter.id": "ip:10.20.9.200",
+      "network.transport": "tcp",
+      "source.address": "10.20.9.200",
+      "source.port": 40000
+    },
+    "body": {
+      "anomaly": {
+        "event": "stream.pkt_invalid_timestamp",
+        "layer": "proto_detect",
+        "type": "stream"
+      }
+    }
+  },
+  {
+    "event_name": "suricata_eve.flow_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "suricata_eve",
+      "cyber.source.id": "/var/log/suricata/eve.json"
+    },
+    "body": {
+      "alerts": 2,
+      "anomalies": 1,
+      "by_app_proto": {
+        "tls": 12
+      },
+      "by_event_type": {
+        "alert": 2,
+        "anomaly": 1,
+        "dns": 3,
+        "flow": 12,
+        "tls": 2
+      },
+      "bytes_toclient": 110400,
+      "bytes_toserver": 21666,
+      "decode_errors": 0,
+      "flows": 12,
+      "top_sources": [
+        {
+          "address": "10.20.4.17",
+          "bytes": 132066,
+          "flows": 12
+        }
+      ]
+    }
+  }
+]

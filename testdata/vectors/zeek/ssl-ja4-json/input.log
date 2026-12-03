@@ -1,0 +1,5 @@
+{"established":true,"id.orig_h":"10.20.4.17","id.orig_p":51000,"id.resp_h":"203.0.113.50","id.resp_p":443,"ja4":"t13d1516h2_8daaf6152771_e5627efa2ab1","server_name":"intranet.example.mil","ts":1796299200,"uid":"S0","version":"TLSv13"}
+{"established":true,"id.orig_h":"10.20.4.17","id.orig_p":51001,"id.resp_h":"203.0.113.50","id.resp_p":443,"ja4":"t13d1516h2_8daaf6152771_e5627efa2ab1","server_name":"intranet.example.mil","ts":1796299202,"uid":"S1","version":"TLSv13"}
+{"established":true,"id.orig_h":"10.20.4.17","id.orig_p":51002,"id.resp_h":"203.0.113.50","id.resp_p":443,"ja4":"t13d1712h2_5b57614c22b0_3d5424432f57","server_name":"cdn-update.example.net","ts":1796299204,"uid":"S2","version":"TLSv13"}
+{"established":true,"id.orig_h":"10.20.4.17","id.orig_p":51003,"id.resp_h":"203.0.113.50","id.resp_p":443,"ja4":"t13d1516h2_8daaf6152771_e5627efa2ab1","server_name":"intranet.example.mil","ts":1796299206,"uid":"S3","version":"TLSv13"}
+{"established":true,"id.orig_h":"10.20.4.17","id.orig_p":51004,"id.resp_h":"203.0.113.50","id.resp_p":443,"ja4":"t13d1712h2_5b57614c22b0_3d5424432f57","server_name":"cdn-update.example.net","ts":1796299208,"uid":"S4","version":"TLSv13"}

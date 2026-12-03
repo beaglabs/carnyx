@@ -5,6 +5,7 @@ package vita49
 
 import (
 	"encoding/binary"
+	"math"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -95,14 +96,14 @@ func payload(cif0 uint32, words ...uint32) []byte {
 	return b
 }
 
-func TestContextSkipsGPS(t *testing.T) {
+func TestContextSkipsINS(t *testing.T) {
 	words := []uint32{0x000017D7, 0x84000000} // sample rate 25 MHz
 	words = append(words, make([]uint32, 11)...)
-	p := Packet{Header: Header{Type: IFContext}, Payload: payload(1<<21|1<<14, words...)}
+	p := Packet{Header: Header{Type: IFContext}, Payload: payload(1<<21|1<<13, words...)}
 	c, err := DecodeContext(p)
 	require.NoError(t, err)
 	assert.Equal(t, 25e6, c.Fields["sample_rate_hz"])
-	assert.Equal(t, []string{"formatted_gps"}, c.Present)
+	assert.Equal(t, []string{"formatted_ins"}, c.Present)
 }
 
 func TestContextSkipsEphemerisThenReadsNothingElse(t *testing.T) {
@@ -151,4 +152,30 @@ func TestTimestampAdjustmentIsFemtoseconds(t *testing.T) {
 	c, err := DecodeContext(Packet{Header: Header{Type: IFContext}, Payload: payload(1<<20, 0xFFFFFFFF, 0xFFFFFC18)})
 	require.NoError(t, err)
 	assert.Equal(t, map[string]any{"timestamp_adjustment_fs": int64(-1000)}, c.Fields)
+}
+
+func TestFormattedGPSRoundTrip(t *testing.T) {
+	in := Context{Fields: map[string]any{
+		"gps_latitude_deg": 38.8895, "gps_longitude_deg": -77.0353, "gps_altitude_m": 12.5, "gps_fix_integer_timestamp": int64(1767225600),
+	}}
+	payload, err := EncodeContextPayload(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := DecodeContext(Packet{Header: Header{Type: IFContext}, Payload: payload})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for k, want := range map[string]float64{"gps_latitude_deg": 38.8895, "gps_longitude_deg": -77.0353, "gps_altitude_m": 12.5} {
+		got, _ := c.Fields[k].(float64)
+		if math.Abs(got-want) > 1e-5 {
+			t.Errorf("%s = %v, want %v", k, got, want)
+		}
+	}
+	if _, ok := c.Fields["gps_speed_mps"]; ok {
+		t.Error("unspecified speed should be left out")
+	}
+	if c.Fields["gps_fix_integer_timestamp"] != int64(1767225600) {
+		t.Errorf("fix time = %v", c.Fields["gps_fix_integer_timestamp"])
+	}
 }

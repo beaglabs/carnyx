@@ -1,0 +1,389 @@
+[
+  {
+    "event_name": "aivdm.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.96,
+      "emitter.geo.location.lon": -76.33,
+      "emitter.id": "mmsi:366999001",
+      "track.id": "mmsi:366999001",
+      "track.source": "ais"
+    },
+    "body": {
+      "channel": "A",
+      "course_deg": 90,
+      "heading_deg": 90,
+      "lat": 36.96,
+      "lon": -76.33,
+      "message_type": 1,
+      "mmsi": 366999001,
+      "nav_status": "under_way_using_engine",
+      "speed_kt": 12
+    }
+  },
+  {
+    "event_name": "aivdm.static",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.emitter.callsign": "WDC1234",
+      "ais.emitter.name": "ATLANTIC STAR",
+      "ais.emitter.ship_type": 80,
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.96,
+      "emitter.geo.location.lon": -76.33,
+      "emitter.id": "mmsi:366999001",
+      "emitter.type": "Tanker",
+      "track.id": "mmsi:366999001",
+      "track.source": "ais"
+    },
+    "body": {
+      "beam_m": 22,
+      "callsign": "WDC1234",
+      "destination": "NORFOLK",
+      "draught_m": 9.5,
+      "imo": 9123456,
+      "length_m": 180,
+      "message_type": 5,
+      "mmsi": 366999001,
+      "name": "ATLANTIC STAR",
+      "ship_type": 80,
+      "ship_type_name": "Tanker"
+    }
+  },
+  {
+    "event_name": "aivdm.track_start",
+    "time_unix_nano": 1796299208000000000,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.979528333333334,
+      "emitter.geo.location.lon": -76.10059,
+      "emitter.id": "mmsi:538001234",
+      "track.id": "mmsi:538001234",
+      "track.source": "ais"
+    },
+    "body": {
+      "channel": "A",
+      "course_deg": 225,
+      "heading_deg": 225,
+      "lat": 36.979528333333334,
+      "lon": -76.10059,
+      "message_type": 1,
+      "mmsi": 538001234,
+      "nav_status": "under_way_using_engine",
+      "speed_kt": 18
+    }
+  },
+  {
+    "event_name": "aivdm.track_start",
+    "time_unix_nano": 1796299209000000000,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.93,
+      "emitter.geo.location.lon": -76.25031333333334,
+      "emitter.id": "mmsi:366999002",
+      "track.id": "mmsi:366999002",
+      "track.source": "ais"
+    },
+    "body": {
+      "channel": "A",
+      "course_deg": 270,
+      "heading_deg": 270,
+      "lat": 36.93,
+      "lon": -76.25031333333334,
+      "message_type": 1,
+      "mmsi": 366999002,
+      "nav_status": "under_way_using_engine",
+      "speed_kt": 6
+    }
+  },
+  {
+    "event_name": "aivdm.static",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.emitter.callsign": "V7AB3",
+      "ais.emitter.name": "MSC ADELE",
+      "ais.emitter.ship_type": 71,
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.97717166666666,
+      "emitter.geo.location.lon": -76.10354,
+      "emitter.id": "mmsi:538001234",
+      "emitter.type": "Cargo",
+      "track.id": "mmsi:538001234",
+      "track.source": "ais"
+    },
+    "body": {
+      "beam_m": 22,
+      "callsign": "V7AB3",
+      "destination": "USORF",
+      "draught_m": 9.5,
+      "imo": 9700001,
+      "length_m": 180,
+      "message_type": 5,
+      "mmsi": 538001234,
+      "name": "MSC ADELE",
+      "ship_type": 71,
+      "ship_type_name": "Cargo"
+    }
+  },
+  {
+    "event_name": "aivdm.static",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.emitter.callsign": "WDC5678",
+      "ais.emitter.name": "CAPE HENRY",
+      "ais.emitter.ship_type": 52,
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.93,
+      "emitter.geo.location.lon": -76.25170333333334,
+      "emitter.id": "mmsi:366999002",
+      "emitter.type": "Tug",
+      "track.id": "mmsi:366999002",
+      "track.source": "ais"
+    },
+    "body": {
+      "beam_m": 22,
+      "callsign": "WDC5678",
+      "destination": "LITTLE CREEK",
+      "draught_m": 9.5,
+      "length_m": 180,
+      "message_type": 5,
+      "mmsi": 366999002,
+      "name": "CAPE HENRY",
+      "ship_type": 52,
+      "ship_type_name": "Tug"
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110"
+    },
+    "body": {
+      "by_type": {
+        "1": 18,
+        "5": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 21,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110"
+    },
+    "body": {
+      "by_type": {
+        "1": 18,
+        "5": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 21,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110"
+    },
+    "body": {
+      "by_type": {
+        "1": 18,
+        "5": 3
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 21,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110"
+    },
+    "body": {
+      "by_type": {
+        "1": 12,
+        "5": 2
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 14,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "aivdm.track_change",
+    "time_unix_nano": 1796299450000000000,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.emitter.callsign": "WDC1234",
+      "ais.emitter.name": "ATLANTIC STAR",
+      "ais.emitter.ship_type": 80,
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.959606666666666,
+      "emitter.geo.location.lon": -76.31282166666666,
+      "emitter.id": "mmsi:366999001",
+      "emitter.type": "Tanker",
+      "track.id": "mmsi:366999001",
+      "track.source": "ais"
+    },
+    "body": {
+      "changed": [
+        "heading"
+      ],
+      "channel": "A",
+      "course_deg": 135,
+      "heading_deg": 135,
+      "lat": 36.959606666666666,
+      "lon": -76.31282166666666,
+      "message_type": 1,
+      "mmsi": 366999001,
+      "nav_status": "under_way_using_engine",
+      "speed_kt": 12
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110"
+    },
+    "body": {
+      "by_type": {
+        "1": 12,
+        "5": 2
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 14,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "aivdm.track_change",
+    "time_unix_nano": 1796299509000000000,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.emitter.callsign": "WDC5678",
+      "ais.emitter.name": "CAPE HENRY",
+      "ais.emitter.ship_type": 52,
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 36.93,
+      "emitter.geo.location.lon": -76.26073833333334,
+      "emitter.id": "mmsi:366999002",
+      "emitter.type": "Tug",
+      "track.id": "mmsi:366999002",
+      "track.source": "ais"
+    },
+    "body": {
+      "changed": [
+        "refresh"
+      ],
+      "channel": "A",
+      "course_deg": 270,
+      "heading_deg": 270,
+      "lat": 36.93,
+      "lon": -76.26073833333334,
+      "message_type": 1,
+      "mmsi": 366999002,
+      "nav_status": "under_way_using_engine",
+      "speed_kt": 6
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110"
+    },
+    "body": {
+      "by_type": {
+        "1": 12,
+        "5": 2
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 14,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "tcp://ais-1:10110"
+    },
+    "body": {
+      "by_type": {
+        "1": 12,
+        "5": 2
+      },
+      "decode_errors": 0,
+      "live_tracks": 3,
+      "messages": 14,
+      "tracks_refused": 0
+    }
+  }
+]

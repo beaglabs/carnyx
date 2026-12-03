@@ -1,0 +1,92 @@
+[
+  {
+    "event_name": "zeek.notice",
+    "time_unix_nano": 1796299203000000000,
+    "severity_number": 13,
+    "attributes": {
+      "cyber.artifact.id": "/opt/zeek/logs/current/notice.log",
+      "cyber.contract.version": "0.2",
+      "cyber.locator.byte_count": 178,
+      "cyber.locator.byte_start": 310,
+      "cyber.locator.kind": "byte_range",
+      "cyber.source.format": "zeek",
+      "cyber.source.id": "/opt/zeek/logs/current",
+      "destination.address": "10.20.1.5",
+      "emitter.class": "host",
+      "emitter.id": "ip:10.20.9.200",
+      "source.address": "10.20.9.200"
+    },
+    "body": {
+      "actions": "Notice::ACTION_LOG",
+      "dst": "10.20.1.5",
+      "log": "notice",
+      "msg": "10.20.9.200 scanned at least 15 unique ports of host 10.20.1.5 in 0m2s",
+      "note": "Scan::Port_Scan",
+      "src": "10.20.9.200",
+      "sub": "local",
+      "suppress_for": "3600.000000",
+      "ts": 1796299203
+    }
+  },
+  {
+    "event_name": "zeek.notice",
+    "time_unix_nano": 1796299209000000000,
+    "severity_number": 13,
+    "attributes": {
+      "cyber.artifact.id": "/opt/zeek/logs/current/notice.log",
+      "cyber.contract.version": "0.2",
+      "cyber.locator.byte_count": 239,
+      "cyber.locator.byte_start": 488,
+      "cyber.locator.kind": "byte_range",
+      "cyber.source.format": "zeek",
+      "cyber.source.id": "/opt/zeek/logs/current",
+      "destination.address": "203.0.113.50",
+      "destination.port": 443,
+      "emitter.class": "host",
+      "emitter.id": "ip:10.20.4.17",
+      "network.transport": "tcp",
+      "source.address": "10.20.4.17",
+      "source.port": 51007
+    },
+    "body": {
+      "actions": "Notice::ACTION_LOG",
+      "dst": "203.0.113.50",
+      "id.orig_h": "10.20.4.17",
+      "id.orig_p": "51007",
+      "id.resp_h": "203.0.113.50",
+      "id.resp_p": "443",
+      "log": "notice",
+      "msg": "SSL certificate validation failed with (self signed certificate)",
+      "note": "SSL::Invalid_Server_Cert",
+      "p": "443",
+      "proto": "tcp",
+      "src": "10.20.4.17",
+      "sub": "CN=cdn-update.example.net",
+      "suppress_for": "86400.000000",
+      "ts": 1796299209,
+      "uid": "CHx9a1"
+    }
+  },
+  {
+    "event_name": "zeek.conn_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "zeek",
+      "cyber.source.id": "/opt/zeek/logs/current"
+    },
+    "body": {
+      "by_conn_state": {},
+      "by_log": {
+        "notice": 2
+      },
+      "by_service": {},
+      "connections": 0,
+      "decode_errors": 0,
+      "orig_bytes": 0,
+      "resp_bytes": 0,
+      "top_originators": []
+    }
+  }
+]

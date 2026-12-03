@@ -4,7 +4,7 @@
     "time_unix_nano": 1767225600001000000,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "vita49",
       "rf.source.format_version": "49.0",
       "rf.source.id": "unidentified"

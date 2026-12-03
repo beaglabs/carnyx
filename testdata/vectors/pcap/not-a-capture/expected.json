@@ -1,0 +1,15 @@
+[
+  {
+    "event_name": "pcap.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "pcap",
+      "cyber.source.id": "../../testdata/vectors/pcap/not-a-capture"
+    },
+    "body": {
+      "error": "../../testdata/vectors/pcap/not-a-capture/input.pcap: pcap: unknown file magic 0x74686973"
+    }
+  }
+]

@@ -12,6 +12,16 @@ receivers:
     poll_interval: 1s
 
 processors:
+  # host.* and os.type from this machine, so every event says where it came from.
+  resourcedetection:
+    detectors: [env, system]
+    timeout: 2s
+    override: false
+    system:
+      hostname_sources: [os]
+      resource_attributes:
+        host.id:
+          enabled: true
   resource:
     attributes:
       - key: service.name
@@ -30,5 +40,5 @@ service:
   pipelines:
     logs:
       receivers: [vita49, sigmf]
-      processors: [resource, batch]
+      processors: [resourcedetection, resource, batch]
       exporters: [file, debug]

@@ -1,0 +1,1174 @@
+[
+  {
+    "event_name": "asterix.status",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "message_type": "north_marker",
+      "operational": true,
+      "overload": false,
+      "reason": "first",
+      "rotation_s": 4.797,
+      "sac": 12,
+      "sic": 4
+    }
+  },
+  {
+    "event_name": "asterix.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 9448.8,
+      "emitter.geo.location.lat": 36.79999887943268,
+      "emitter.geo.location.lon": -76.60000026226044,
+      "emitter.id": "icao:a1b2c3",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "AAL1942",
+      "radar.emitter.mode_3a": "4521",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk100",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 31000,
+      "callsign": "AAL1942",
+      "category": 62,
+      "climb_fpm": 0,
+      "coasting": false,
+      "heading_deg": 45,
+      "lat": 36.79999887943268,
+      "lon": -76.60000026226044,
+      "mode_3a": "4521",
+      "mode_s": "a1b2c3",
+      "monosensor": false,
+      "speed_kt": 419.9,
+      "track_number": 100
+    }
+  },
+  {
+    "event_name": "asterix.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 914.4,
+      "emitter.geo.location.lat": 36.90000236034393,
+      "emitter.geo.location.lon": -76.2000024318695,
+      "emitter.id": "icao:ae01cd",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "NAVY221",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk101",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 3000,
+      "callsign": "NAVY221",
+      "category": 62,
+      "climb_fpm": 1500,
+      "coasting": false,
+      "heading_deg": 229.9,
+      "lat": 36.90000236034393,
+      "lon": -76.2000024318695,
+      "mode_3a": "1200",
+      "mode_s": "ae01cd",
+      "monosensor": false,
+      "speed_kt": 160,
+      "track_number": 101
+    }
+  },
+  {
+    "event_name": "asterix.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 457.2,
+      "emitter.geo.location.lat": 37.09999859333038,
+      "emitter.geo.location.lon": -76.39999866485596,
+      "emitter.id": "icao:a00042",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "N42LT",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk102",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 1500,
+      "callsign": "N42LT",
+      "category": 62,
+      "climb_fpm": 0,
+      "coasting": false,
+      "heading_deg": 180,
+      "lat": 37.09999859333038,
+      "lon": -76.39999866485596,
+      "mode_3a": "1200",
+      "mode_s": "a00042",
+      "monosensor": false,
+      "speed_kt": 94.8,
+      "track_number": 102
+    }
+  },
+  {
+    "event_name": "asterix.track_start",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.geo.location.alt_m": 121.9,
+      "emitter.geo.location.lat": 36.9700026512146,
+      "emitter.geo.location.lon": -76.30999982357025,
+      "emitter.id": "asterix:sac12sic100:trk900",
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk900",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 400,
+      "category": 62,
+      "coasting": false,
+      "heading_deg": 159.8,
+      "lat": 36.9700026512146,
+      "lon": -76.30999982357025,
+      "monosensor": true,
+      "speed_kt": 35.2,
+      "track_number": 900
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 10,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 10,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 10,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 10,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299238398437500,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1219.2,
+      "emitter.geo.location.lat": 36.881715059280396,
+      "emitter.geo.location.lon": -76.22724831104279,
+      "emitter.id": "icao:ae01cd",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "NAVY221",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk101",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 4000,
+      "callsign": "NAVY221",
+      "category": 62,
+      "changed": [
+        "altitude"
+      ],
+      "climb_fpm": 1500,
+      "coasting": false,
+      "heading_deg": 229.9,
+      "lat": 36.881715059280396,
+      "lon": -76.22724831104279,
+      "mode_3a": "1200",
+      "mode_s": "ae01cd",
+      "monosensor": false,
+      "speed_kt": 160,
+      "track_number": 101
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299243203125000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.geo.location.alt_m": 121.9,
+      "emitter.geo.location.lat": 36.96373164653778,
+      "emitter.geo.location.lon": -76.30783259868622,
+      "emitter.id": "asterix:sac12sic100:trk900",
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk900",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 400,
+      "category": 62,
+      "changed": [
+        "heading"
+      ],
+      "coasting": false,
+      "heading_deg": 249.8,
+      "lat": 36.96373164653778,
+      "lon": -76.30783259868622,
+      "monosensor": true,
+      "speed_kt": 35.2,
+      "track_number": 900
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 10,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 10,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.status",
+    "time_unix_nano": 1796299262398437500,
+    "severity_number": 13,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.type": "Radar jammer",
+      "radar.contract.version": "0.2",
+      "radar.emitter.bearing_deg": 118.13,
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "message_type": "jamming_strobe",
+      "reason": "jamming_strobe",
+      "sac": 12,
+      "sector_deg": 118.13,
+      "sic": 4
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299262398437500,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 9448.8,
+      "emitter.geo.location.lat": 36.88579738140106,
+      "emitter.geo.location.lon": -76.49285137653351,
+      "emitter.id": "icao:a1b2c3",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "AAL1942",
+      "radar.emitter.mode_3a": "4521",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk100",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 31000,
+      "callsign": "AAL1942",
+      "category": 62,
+      "changed": [
+        "refresh"
+      ],
+      "climb_fpm": 0,
+      "coasting": false,
+      "heading_deg": 45,
+      "lat": 36.88579738140106,
+      "lon": -76.49285137653351,
+      "mode_3a": "4521",
+      "mode_s": "a1b2c3",
+      "monosensor": false,
+      "speed_kt": 419.9,
+      "track_number": 100
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299262398437500,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 457.2,
+      "emitter.geo.location.lat": 37.07255423069,
+      "emitter.geo.location.lon": -76.39999866485596,
+      "emitter.id": "icao:a00042",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "N42LT",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk102",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 1500,
+      "callsign": "N42LT",
+      "category": 62,
+      "changed": [
+        "refresh"
+      ],
+      "climb_fpm": 0,
+      "coasting": false,
+      "heading_deg": 180,
+      "lat": 37.07255423069,
+      "lon": -76.39999866485596,
+      "mode_3a": "1200",
+      "mode_s": "a00042",
+      "monosensor": false,
+      "speed_kt": 94.8,
+      "track_number": 102
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 11,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.status",
+    "time_unix_nano": 1796299267203125000,
+    "severity_number": 13,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.type": "Radar jammer",
+      "radar.contract.version": "0.2",
+      "radar.emitter.bearing_deg": 118.13,
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "message_type": "jamming_strobe",
+      "reason": "jamming_strobe",
+      "sac": 12,
+      "sector_deg": 118.13,
+      "sic": 4
+    }
+  },
+  {
+    "event_name": "asterix.status",
+    "time_unix_nano": 1796299272000000000,
+    "severity_number": 13,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.type": "Radar jammer",
+      "radar.contract.version": "0.2",
+      "radar.emitter.bearing_deg": 118.13,
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "message_type": "jamming_strobe",
+      "reason": "jamming_strobe",
+      "sac": 12,
+      "sector_deg": 118.13,
+      "sic": 4
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 12,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299281601562500,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1524,
+      "emitter.geo.location.lat": 36.8611478805542,
+      "emitter.geo.location.lon": -76.25790059566498,
+      "emitter.id": "icao:ae01cd",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "NAVY221",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk101",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 5000,
+      "callsign": "NAVY221",
+      "category": 62,
+      "changed": [
+        "altitude"
+      ],
+      "climb_fpm": 1500,
+      "coasting": false,
+      "heading_deg": 229.9,
+      "lat": 36.8611478805542,
+      "lon": -76.25790059566498,
+      "mode_3a": "1200",
+      "mode_s": "ae01cd",
+      "monosensor": false,
+      "speed_kt": 160,
+      "track_number": 101
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 4,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 2,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 8,
+      "records": 10,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299291203125000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1615.4,
+      "emitter.geo.location.lat": 36.85759127140045,
+      "emitter.geo.location.lon": -76.26482605934143,
+      "emitter.id": "icao:ae01cd",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "NAVY221",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk101",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 5300,
+      "callsign": "NAVY221",
+      "category": 62,
+      "changed": [
+        "heading"
+      ],
+      "climb_fpm": 1500,
+      "coasting": false,
+      "heading_deg": 300.1,
+      "lat": 36.85759127140045,
+      "lon": -76.26482605934143,
+      "mode_3a": "1200",
+      "mode_s": "ae01cd",
+      "monosensor": false,
+      "speed_kt": 160,
+      "track_number": 101
+    }
+  },
+  {
+    "event_name": "asterix.track_end",
+    "time_unix_nano": 1796299291203125000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.geo.location.alt_m": 121.9,
+      "emitter.geo.location.lat": 36.9613391160965,
+      "emitter.geo.location.lon": -76.31606698036194,
+      "emitter.id": "asterix:sac12sic100:trk900",
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk900",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 400,
+      "duration_s": 86.3984375,
+      "first_seen_unix_nano": 1796299200000000000,
+      "heading_deg": 249.8,
+      "last_seen_unix_nano": 1796299286398437500,
+      "lat": 36.9613391160965,
+      "lon": -76.31606698036194,
+      "reason": "track_service_end",
+      "speed_kt": 35.2,
+      "updates": 19
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 3,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "psr": 1,
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 7,
+      "records": 9,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 3,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 6,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 6,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 3,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 6,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 6,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 3,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 6,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "roll_call_psr": 6
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 3,
+      "north_markers": 2,
+      "plots": 6,
+      "records": 8,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299324796875000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 9448.8,
+      "emitter.geo.location.lat": 36.971590518951416,
+      "emitter.geo.location.lon": -76.38570785522461,
+      "emitter.id": "icao:a1b2c3",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "AAL1942",
+      "radar.emitter.mode_3a": "4521",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk100",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 31000,
+      "callsign": "AAL1942",
+      "category": 62,
+      "changed": [
+        "refresh"
+      ],
+      "climb_fpm": 0,
+      "coasting": false,
+      "heading_deg": 45,
+      "lat": 36.971590518951416,
+      "lon": -76.38570785522461,
+      "mode_3a": "4521",
+      "mode_s": "a1b2c3",
+      "monosensor": false,
+      "speed_kt": 419.9,
+      "track_number": 100
+    }
+  },
+  {
+    "event_name": "asterix.track_end",
+    "time_unix_nano": 1796299324796875000,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 457.2,
+      "emitter.geo.location.lat": 37.04722344875336,
+      "emitter.geo.location.lon": -76.39999866485596,
+      "emitter.id": "icao:a00042",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "N42LT",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk102",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 1500,
+      "callsign": "N42LT",
+      "duration_s": 120,
+      "first_seen_unix_nano": 1796299200000000000,
+      "heading_deg": 180,
+      "last_seen_unix_nano": 1796299320000000000,
+      "lat": 37.04722344875336,
+      "lon": -76.39999866485596,
+      "mode_3a": "1200",
+      "mode_s": "a00042",
+      "reason": "track_service_end",
+      "speed_kt": 94.8,
+      "updates": 26
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 2,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 5,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "roll_call_psr": 4
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 2,
+      "north_markers": 2,
+      "plots": 4,
+      "records": 6,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.track_change",
+    "time_unix_nano": 1796299334398437500,
+    "severity_number": 9,
+    "attributes": {
+      "emitter.class": "aircraft",
+      "emitter.geo.location.alt_m": 1950.7,
+      "emitter.geo.location.lat": 36.8735933303833,
+      "emitter.geo.location.lon": -76.29945874214172,
+      "emitter.id": "icao:ae01cd",
+      "radar.contract.version": "0.2",
+      "radar.emitter.callsign": "NAVY221",
+      "radar.emitter.mode_3a": "1200",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100",
+      "track.id": "asterix:sac12sic100:trk101",
+      "track.source": "asterix:sac12sic100"
+    },
+    "body": {
+      "altitude_ft": 6400,
+      "callsign": "NAVY221",
+      "category": 62,
+      "changed": [
+        "altitude"
+      ],
+      "climb_fpm": 1500,
+      "coasting": false,
+      "heading_deg": 300.1,
+      "lat": 36.8735933303833,
+      "lon": -76.29945874214172,
+      "mode_3a": "1200",
+      "mode_s": "ae01cd",
+      "monosensor": false,
+      "speed_kt": 160,
+      "track_number": 101
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic100"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 2,
+      "mode_s_addresses": 0,
+      "north_markers": 0,
+      "plots": 0,
+      "records": 4,
+      "tracks_refused": 0
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {
+        "roll_call_psr": 4
+      },
+      "live_tracks": 0,
+      "mode_s_addresses": 2,
+      "north_markers": 2,
+      "plots": 4,
+      "records": 6,
+      "tracks_refused": 0
+    }
+  }
+]

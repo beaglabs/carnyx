@@ -1,0 +1,48 @@
+[
+  {
+    "event_name": "pcap.capture",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "cyber.artifact.id": "../../testdata/vectors/pcap/idle-close/input.pcap",
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "pcap",
+      "cyber.source.format_version": "2.4",
+      "cyber.source.id": "../../testdata/vectors/pcap/idle-close"
+    },
+    "body": {
+      "file_format": "pcap",
+      "link_type": "ethernet",
+      "snap_length": 65535,
+      "state": "open"
+    }
+  },
+  {
+    "event_name": "pcap.capture",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "cyber.artifact.id": "../../testdata/vectors/pcap/idle-close/input.pcap",
+      "cyber.artifact.sha256": "0a3d25ae68ce221df4612b1791e31086bc33de94b84e2199179b7f7814d24a6e",
+      "cyber.contract.version": "0.2",
+      "cyber.locator.kind": "packet_index",
+      "cyber.locator.packet_count": 25,
+      "cyber.locator.packet_index": 0,
+      "cyber.source.format": "pcap",
+      "cyber.source.format_version": "2.4",
+      "cyber.source.id": "../../testdata/vectors/pcap/idle-close"
+    },
+    "body": {
+      "bytes": 1500,
+      "file_bytes": 1924,
+      "file_format": "pcap",
+      "first_packet_unix_nano": 1796299200000000000,
+      "last_packet_unix_nano": 1796299200240000000,
+      "link_type": "ethernet",
+      "packets": 25,
+      "reason": "idle",
+      "snap_length": 65535,
+      "state": "closed"
+    }
+  }
+]

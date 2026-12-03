@@ -16,16 +16,36 @@ receivers:
     poll_interval: 1s
 
 processors:
+  # Stamp where events come from onto every event: host.name, host.id, os.type
+  # from this machine, and cloud.* when it runs on AWS, Azure or GCP. Detectors
+  # that don't apply (no cloud metadata service) are skipped; values a source
+  # already set are kept.
+  resourcedetection:
+    detectors: [env, system, ec2, azure, gcp]
+    timeout: 2s
+    override: false
+    system:
+      hostname_sources: [os]
+      resource_attributes:
+        host.id:
+          enabled: true
   batch:
     timeout: 1s
 
 exporters:
   debug:
     verbosity: detailed
+  # Send to Papyrus, where each source becomes a machine identity its agents can
+  # read. Make an API key in Papyrus (Settings, API keys), then uncomment this
+  # and add otlphttp/papyrus to the pipeline's exporters.
+  # otlphttp/papyrus:
+  #   endpoint: https://papyrus.example.mil
+  #   headers:
+  #     Authorization: Bearer ${env:PAPYRUS_API_KEY}
 
 service:
   pipelines:
     logs:
       receivers: [vita49, sigmf]
-      processors: [batch]
+      processors: [resourcedetection, batch]
       exporters: [debug]

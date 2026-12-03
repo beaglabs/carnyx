@@ -1,0 +1,742 @@
+[
+  {
+    "event_name": "nmea0183.fix",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "alt_m": 12,
+      "course_deg": 90,
+      "hdop": 0.9,
+      "lat": 36.9466,
+      "lon": -76.329,
+      "quality": "fix",
+      "reason": "first",
+      "satellites": 10,
+      "speed_kt": 8
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.4,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 40.5,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 47,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299201000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.5,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 44,
+          "cn0_mean_dbhz": 40.8,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299202000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.6,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 41,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299203000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.4,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 40.5,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 47,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299204000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.5,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 44,
+          "cn0_mean_dbhz": 40.8,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299205000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.6,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 41,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.jamming",
+    "time_unix_nano": 1796299206000000000,
+    "severity_number": 13,
+    "attributes": {
+      "emitter.class": "unknown",
+      "emitter.type": "GNSS jammer",
+      "gnss.contract.version": "0.2",
+      "gnss.emitter.cn0_drop_db": 13.7,
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_baseline_dbhz": 41.5,
+      "cn0_mean_dbhz": 27.8,
+      "method": "cn0_drop",
+      "state": "detected"
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299206000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 27.8,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 29,
+          "cn0_mean_dbhz": 29,
+          "in_view": 1,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 30,
+          "cn0_mean_dbhz": 27.3,
+          "in_view": 3,
+          "used": 3
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299207000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 26.5,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 27,
+          "cn0_mean_dbhz": 26,
+          "in_view": 2,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 28,
+          "cn0_mean_dbhz": 26.8,
+          "in_view": 4,
+          "used": 4
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299208000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 27.2,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 28,
+          "cn0_mean_dbhz": 27,
+          "in_view": 2,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 29,
+          "cn0_mean_dbhz": 27.3,
+          "in_view": 3,
+          "used": 3
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299209000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 27.8,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 29,
+          "cn0_mean_dbhz": 29,
+          "in_view": 1,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 30,
+          "cn0_mean_dbhz": 27.3,
+          "in_view": 3,
+          "used": 3
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299210000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 26.5,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 27,
+          "cn0_mean_dbhz": 26,
+          "in_view": 2,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 28,
+          "cn0_mean_dbhz": 26.8,
+          "in_view": 4,
+          "used": 4
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299211000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 27.2,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 28,
+          "cn0_mean_dbhz": 27,
+          "in_view": 2,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 29,
+          "cn0_mean_dbhz": 27.3,
+          "in_view": 3,
+          "used": 3
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299212000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 27.8,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 29,
+          "cn0_mean_dbhz": 29,
+          "in_view": 1,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 30,
+          "cn0_mean_dbhz": 27.3,
+          "in_view": 3,
+          "used": 3
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.fix",
+    "time_unix_nano": 1796299213000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "alt_m": 12,
+      "course_deg": 90,
+      "dimension": "3d",
+      "hdop": 0.9,
+      "lat": 36.9466,
+      "lon": -76.3283983,
+      "pdop": 1.6,
+      "previous_quality": "fix",
+      "quality": "fix",
+      "reason": "moved",
+      "satellites": 6,
+      "speed_kt": 8
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299213000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 26.5,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 27,
+          "cn0_mean_dbhz": 26,
+          "in_view": 2,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 28,
+          "cn0_mean_dbhz": 26.8,
+          "in_view": 4,
+          "used": 4
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": true,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.jamming",
+    "time_unix_nano": 1796299214000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_baseline_dbhz": 41.5,
+      "cn0_mean_dbhz": 41.6,
+      "method": "cn0_drop",
+      "state": "cleared"
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299214000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.6,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 41,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299215000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.4,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 40.5,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 47,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299216000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.5,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 44,
+          "cn0_mean_dbhz": 40.8,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299217000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.6,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 41,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299218000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.4,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 46,
+          "cn0_mean_dbhz": 40.5,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 47,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  },
+  {
+    "event_name": "nmea0183.signal_summary",
+    "time_unix_nano": 1796299219000000000,
+    "severity_number": 9,
+    "attributes": {
+      "gnss.contract.version": "0.2",
+      "gnss.source.format": "nmea0183",
+      "gnss.source.id": "tcp://gnss-1:2947"
+    },
+    "body": {
+      "cn0_mean_dbhz": 41.5,
+      "constellations": {
+        "galileo": {
+          "cn0_max_dbhz": 44,
+          "cn0_mean_dbhz": 40.8,
+          "in_view": 4,
+          "used": 0
+        },
+        "gps": {
+          "cn0_max_dbhz": 45,
+          "cn0_mean_dbhz": 42,
+          "in_view": 6,
+          "used": 6
+        }
+      },
+      "decode_errors": 0,
+      "fix_quality": "fix",
+      "frames": 0,
+      "jammed": false,
+      "sentences": 6,
+      "spoofing": false
+    }
+  }
+]

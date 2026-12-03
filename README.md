@@ -2,21 +2,21 @@
 
 # Carnyx
 
-**Put your signal, spectrum and EW data where the rest of your telemetry already lives.**
+**Your sensors, in the OpenTelemetry pipeline you already run.**
 
-Carnyx is an open set of OpenTelemetry Collector receivers for the specialized
-formats that observability stacks can't read. Each source becomes OTLP logs in
-the backend you already run, and every event points back to the exact original
-data behind it. VITA 49 streams and SigMF recordings are supported today. The
-shared contract is built for the formats that come next.
+Carnyx is an OpenTelemetry Collector distribution for the data observability
+tools can't read: RF, GNSS, AIS, ADS-B, radar, network sensors and hydrophones.
+It turns each feed into OTLP logs that name what was sensed, point back to the
+exact original data, carry a classification marking and arrive signed into a
+chain of custody.
 
 [![CI](https://github.com/beaglabs/carnyx/actions/workflows/ci.yaml/badge.svg)](https://github.com/beaglabs/carnyx/actions/workflows/ci.yaml)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
-![Contract: rf.* v0.1](https://img.shields.io/badge/contract-rf.*%20v0.1-blue)
+![Contract: v0.2](https://img.shields.io/badge/contract-v0.2-blue)
 ![Go 1.26+](https://img.shields.io/badge/go-1.26%2B-00ADD8)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[Try the demo](#try-it-in-two-minutes) · [What an event looks like](#what-an-event-looks-like) · [Configuration](#configuration) · [The contract](#the-rf-contract) · [Benchmark](#benchmark)
+[Run the demo](#run-every-domain-in-45-seconds) · [What an event looks like](#what-an-event-looks-like) · [Configuration](#configuration) · [The contract](#the-contract) · [Benchmark](#benchmark)
 
 </div>
 
@@ -24,126 +24,169 @@ shared contract is built for the formats that come next.
 
 ## Why Carnyx
 
-Signal data lives in its own world: packet streams, recordings, HDF5 arrays,
-pulse descriptor words, spectrum assignment records, threat-intel feeds. Your
-dashboards, alerts and search run on OpenTelemetry. Today those don't meet. When
-a source changes state or starts dropping data at 03:14, nothing in your
-logging stack knows.
+A GNSS receiver gets jammed. A radar track squawks 7700. A hydrophone picks up
+a small boat while Zeek flags a new TLS client on the pier network. Each of
+those lives in its own format, on its own box, read by its own tool, and none
+of it reaches the dashboards, alerts and search your team already runs on
+OpenTelemetry.
 
-Carnyx closes that gap without moving the heavy data anywhere:
+Carnyx puts it there:
 
-- **Events go to your backend, not the payloads.** State changes, stream health
-  and metadata become OTLP logs. Samples, arrays and raw packets stay in their
-  native formats.
-- **Every event leads back to the data.** A locator tells you exactly where to
-  look: a sample range, a packet index, a byte range, an HDF5 dataset path, a
-  record ID or a time range.
-- **No code for the basic case.** It's a Collector distribution: edit YAML and
-  run it. Batching, retries and every OTLP exporter come built in.
-- **One query shape for every format.** All receivers share the
-  [`rf.*` contract](spec/contract.md), so `rf.source.format`, `rf.source.id` and
-  `rf.artifact.id` mean the same thing whatever produced the event.
-- **Safe at high rates.** High-rate feeds are summarized per source per interval,
-  never logged one record at a time.
+- **One pipeline for every sensor.** VITA 49, NMEA and UBX, AIVDM, BaseStation,
+  ASTERIX, Suricata, Zeek, pcap and Broadcast Wave all come out as OTLP logs
+  with the same keys. Batching, retries and every OTLP exporter come with the
+  Collector.
+- **The target, not just the sensor.** `emitter.id` names what was sensed the
+  same way in every domain: `icao:a1b2c3` is the same aircraft whether its
+  transponder or a radar saw it, `mmsi:…` the same ship, `ip:…` the same host.
+  `track.id` ties a track's events together.
+- **Every event leads back to the data.** Samples, packets and recordings stay
+  where they are. A locator says exactly where: a sample range, packet index,
+  byte range, frame range or record ID.
+- **Marked and signed.** The pipeline stamps `marking.*` on every record, and
+  the `custody` processor signs each one into an Ed25519 hash chain, so a
+  missing or altered record shows.
+- **Events, not floods.** Tracks report start, change and end. Busy feeds are
+  summarized per source per interval, never logged one position or packet at a
+  time.
+- **YAML, not code.** It's a Collector build: edit the config and run it.
 
-### Supported today, designed for more
+### What it reads
 
-| Status | Formats |
-|---|---|
-| Shipped | VITA 49 (live UDP), SigMF (recordings) |
-| Contract ready, adapter not built yet | HDF5, PCAP, PDW, SMADEF-XML, SSRF, JRFL, USMTF, STIX/TAXII, EWIRDB/CED |
-
-## How it works
-
-```mermaid
-flowchart LR
-    R["Live source<br/>VITA 49 over UDP"] --> V["vita49 receiver"]
-    F["Recordings<br/>.sigmf-meta + .sigmf-data"] --> S["sigmf receiver"]
-    subgraph C["carnyx-otelcol (OpenTelemetry Collector)"]
-        V --> P["batch / resource"]
-        S --> P
-    end
-    P --> B["Your backend<br/>OTLP, file, debug…"]
-    B -. "rf.artifact.id + rf.locator.*" .-> F
-```
-
-| Receiver | Reads | Emits |
+| Domain | Shipped | Specified, receiver not built yet |
 |---|---|---|
-| `vita49` | VITA 49.0 / 49.2 packets over UDP (unicast or multicast) | `vita49.context_change` · `vita49.stream_summary` · `vita49.decode_error` |
-| `sigmf` | SigMF 1.x recordings in watched directories, including ones still being written | `sigmf.recording` · `sigmf.capture` · `sigmf.annotation` |
+| `rf` | VITA 49 (live UDP), SigMF | HDF5, PDW, SMADEF-XML, SSRF, JRFL, USMTF, STIX, EWIRDB |
+| `gnss` | NMEA 0183, u-blox UBX (jamming, spoofing) | RINEX |
+| `ais` | AIVDM/AIVDO | |
+| `adsb` | SBS-1 BaseStation | Beast |
+| `radar` | ASTERIX CAT 034/048/062 | radar I/Q |
+| `cyber` | Suricata EVE, Zeek (TSV/JSON), pcap/pcapng | |
+| `acoustic` | Broadcast Wave, Raven selection tables | |
+| `eoir`, `bus`, `ot`, `seismic`, `metoc`, `cbrn` | | MISB 0601, NITF, IRIG 106 Ch10, SocketCAN, Modbus, DNP3, IEC 61850, miniSEED, SEG-Y, GRIB2, BUFR, NetCDF, N42.42 |
 
-## Try it in two minutes
+Thirteen domains, one [contract](spec/contract.md). See the
+[format registry](spec/registry.md).
+
+## Run every domain in 45 seconds
 
 You need Go 1.26+ and Python 3. Docker isn't needed.
 
 ```sh
 git clone https://github.com/beaglabs/carnyx && cd carnyx
-make demo
+make demo-domains
 ```
 
-The demo builds the Collector, starts a simulated radio that retunes every
-5 seconds while recording itself to SigMF, and collects the events. Then it
-follows each retune event back into the recording. Real output:
+This builds the Collector, makes a custody key, and runs `carnyxsim`: a GNSS
+mast, an AIS shore station, an ADS-B receiver, two ASTERIX radars, a network
+tap and a hydrophone, all off the Virginia capes. Every record is marked and
+signed. Real output:
 
 ```text
-Events received:
-  sigmf.capture            7
-  sigmf.recording          1
-  vita49.context_change    4
-  vita49.stream_summary    17
-
-Retunes, and the samples each one points to:
-  stream 0x0000002a  2.400 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 0: first I/Q (8000+0j), RMS 8000
-  stream 0x0000002a  2.450 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 5000000: first I/Q (8000+0j), RMS 8000
-  stream 0x0000002a  2.480 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 10000000: first I/Q (8000+0j), RMS 8000
-  stream 0x0000002a  2.400 GHz  -> demo/out/recordings/0x0000002a.sigmf-data @ sample 15000000: first I/Q (8000+0j), RMS 8000
+  acoustic  bwf.recording                1
+  acoustic  raven.detection              2
+  adsb      sbs1.identification          3
+  adsb      sbs1.track_start             3
+  ais       aivdm.track_start            3
+  cyber     pcap.capture                 5
+  cyber     zeek.notice                  2
+  cyber     zeek.ssl_new_ja4             2
+  gnss      nmea0183.fix                 4
+  gnss      ubx.signal_summary           3
+  radar     asterix.plot_summary         2
+  radar     asterix.track_start          4
+  …
+demo: 40 events, 40 signed into the custody chain
 ```
 
-See [`demo/README.md`](demo/README.md) for the walkthrough and how to point it at
-your own backend.
+The events land in `demo/out/domains.jsonl` and the public key in
+`demo/out/custody.pub`. For RF, `make demo` runs a simulated radio that retunes
+every 5 seconds and follows each retune back to the exact samples in its SigMF
+recording ([walkthrough](demo/README.md)).
 
 ### Run it yourself
 
 ```sh
-make dist                                               # builds ./dist/carnyx-otelcol
-./dist/carnyx-otelcol --config distribution/config.yaml
-make sim ARGS="-record ./recordings"                    # in a second terminal
+make dist                                                   # builds ./dist/carnyx-otelcol
+export CARNYX_DEMO_DIR=$PWD/demo/out
+go run ./cmd/carnyx-custody keygen -out $CARNYX_DEMO_DIR/custody.pem
+go run ./cmd/carnyxsim all -dir $CARNYX_DEMO_DIR/domains &  # the simulated sensors
+./dist/carnyx-otelcol --config demo/domains.yaml
 ```
 
-The distribution also includes the `otlp` and `syslog` receivers, the `batch`
-and `resource` processors, the `debug`, `otlp`, `otlphttp` and `file`
-exporters, and the `file_storage` extension.
+Swap the receivers' feeds and paths in `demo/domains.yaml` for your own
+sensors, and the `file` exporter for your backend.
+
+The build also includes the `otlp` and `syslog` receivers, the `batch`,
+`resource`, `resourcedetection` and `attributes` processors, the `debug`,
+`otlp`, `otlphttp` and `file` exporters, and the `file_storage` extension.
+With `resourcedetection` first, every event carries `host.name`, `os.type`
+and, on AWS, Azure or GCP, `cloud.*`.
+
+## How it works
+
+```mermaid
+flowchart LR
+    S["Sensors<br/>UDP, TCP, serial, files"] --> R["Carnyx receivers<br/>one per domain"]
+    subgraph C["carnyx-otelcol (OpenTelemetry Collector)"]
+        R --> M["marking"] --> B["batch"] --> K["custody<br/>sign + chain"]
+    end
+    K --> O["Your backend<br/>Papyrus, OTLP, file…"]
+    O -. "artifact.id + locator.*" .-> D["Original recordings<br/>and captures"]
+```
+
+| Receiver | Reads | Emits |
+|---|---|---|
+| `vita49` | VITA 49.0 / 49.2 packets over UDP (unicast or multicast) | `context_change` · `stream_summary` |
+| `sigmf` | SigMF 1.x recordings in watched directories, including ones still being written | `recording` · `capture` · `annotation` |
+| `gnss` | NMEA 0183 and UBX, interleaved, from TCP, UDP, serial or files | `fix` · `signal_summary` · `jamming` · `spoofing` |
+| `ais` | AIVDM sentences with TAG blocks | `track_start` · `track_change` · `track_end` · `static` · `summary` |
+| `adsb` | SBS-1 BaseStation lines (dump1090, readsb) | `track_start` · `track_change` · `track_end` · `identification` · `summary` |
+| `radar` | ASTERIX CAT 034/048/062 over UDP | `track_*` · `status` · `plot_summary` |
+| `cyber` | Suricata `eve.json`, Zeek logs, rotating pcaps | `alert` · `anomaly` · `notice` · `weird` · `ssl_new_ja4` · `capture` · summaries |
+| `acoustic` | WAV/BWF recordings and Raven selection tables | `recording` · `detection` |
+
+Stream feeds take `tcp://host:port`, `tcp-listen://addr`, `udp://addr`
+(multicast with `?iface=`), `serial:///dev/ttyUSB0` (set its speed with
+`stty`) and `file:///path/*.log`. Every receiver also emits a rate-limited
+`decode_error`.
 
 ## What an event looks like
 
-Each event is one OTLP log record. Here is a real retune from the demo, shortened:
+Each event is one OTLP log record. Here is a radar picking up an airliner in
+the domains demo, shortened:
 
 ```yaml
-eventName:   vita49.context_change
-timestamp:   2026-12-03T02:07:59.706420Z      # the source's own VITA 49 time
+eventName:   asterix.track_start
+timestamp:   2026-12-03T11:58:04.796875Z      # the radar's own time
 severity:    INFO
 
-attributes:                                   # rf.*: the same keys for every format
-  rf.contract.version:      "0.1"
-  rf.source.format:         vita49
-  rf.source.format_version: "49.0"
-  rf.source.id:             0x0000002a        # stream ID
-  rf.artifact.id:           recordings/0x0000002a.sigmf-data
-  rf.locator.kind:          sample_range
-  rf.locator.sample_start:  5000000           # where this moment is in the file
+attributes:
+  radar.contract.version:   "0.2"             # <domain>.*: the same keys in every domain
+  radar.source.format:      asterix
+  radar.source.id:          sac12sic100       # which radar
+  emitter.id:               icao:a1b2c3       # what it saw: same id ADS-B uses
+  emitter.class:            aircraft
+  emitter.geo.location.lat: 36.8066
+  emitter.geo.location.lon: -76.5918
+  radar.emitter.callsign:   AAL1942
+  track.id:                 asterix:sac12sic100:trk100
+  marking.classification:   U
+  marking.banner:           UNCLASSIFIED
+  custody.sha256:           08a21841e075b298…  # this record
+  custody.prev_sha256:      2460d1d776a8018f…  # the one before it
+  custody.signature:        5TVEbNfSfl17aJP7…  # Ed25519
+  custody.key_id:           1e409ae5719d3a6a
 
 body:                                         # the format's own detail
-  changed: [rf_reference_frequency_hz]
-  fields:
-    rf_reference_frequency_hz: 2450000000
-    bandwidth_hz:              800000
-    sample_rate_hz:            1000000
-    reference_level_dbm:       -20
+  altitude_ft: 31000
+  speed_kt:    419.9
+  heading_deg: 45
+  mode_3a:     "4521"
 ```
 
-**Attributes are for searching. The body holds the detail. The locator tells you where the data is.**
-SigMF events keep SigMF's own key names (`core:label`, `core:freq_lower_edge`, …)
-in the body, so nothing gets renamed under you.
+**Attributes are for searching. The body holds the detail. The locator, on
+events that have one, says where the original data is.** Formats keep their
+own field names in the body, so nothing gets renamed under you.
 
 ## Configuration
 
@@ -187,36 +230,131 @@ appends annotations or captures produces events only for the new ones. A capture
 that is still being written is sent first without a length, then once more with
 its final `sample_count` when the next capture begins.
 
-## The `rf.*` contract
+### `gnss`, `ais`, `adsb`, `radar`
+
+```yaml
+receivers:
+  gnss:
+    feeds: [{ endpoint: "tcp://gpsd-host:2947" }]
+    source_id: mast-1
+    record_path: /recordings/{source}.gnss   # optional: byte_range locators into a recording
+  ais:
+    feeds: [{ endpoint: "udp://0.0.0.0:10110" }]
+    tracks: { heading_deg: 15, speed_kt: 3, refresh: 5m, timeout: 10m }
+  adsb:
+    feeds: [{ endpoint: "tcp://readsb:30003" }]
+  radar:
+    feeds: [{ endpoint: "udp://239.1.1.1:8600?iface=eth1" }]
+```
+
+Ships, aircraft and radar tracks are reported as start, change (beyond the
+`tracks` thresholds, or a refresh interval), end, and a periodic summary,
+never one record per position.
+
+### `cyber` and `acoustic`
+
+```yaml
+receivers:
+  cyber:
+    suricata_eve: [/var/log/suricata/eve.json]
+    zeek: [/opt/zeek/logs/current/*.log]
+    pcap: [/captures/*.pcap]
+    sensor_id: enclave-tap-1
+  acoustic:
+    recordings: [/hydrophone/*.wav]
+    selection_tables: [/hydrophone/*.selections.txt]
+    labels: { rhib: vessel }      # label words → emitter.class
+```
+
+### Marking and custody
+
+```yaml
+processors:
+  attributes/marking:              # the operator marks the pipeline
+    actions:
+      - { key: marking.classification, value: S, action: insert }
+      - { key: marking.banner, value: "SECRET//REL TO USA, FVEY", action: insert }
+  custody:
+    key_file: /etc/carnyx/custody.pem
+```
+
+`go run ./cmd/carnyx-custody keygen -out custody.pem` makes a key and prints
+its `key_id` and public key, which Papyrus (or anyone) uses to verify
+`custody.signature`. Put `custody` last in the pipeline.
+
+### Sending to Papyrus
+
+[Papyrus](https://papyrus.beaglabs.com) takes OTLP logs at `/v1/logs`. Make an
+API key in Papyrus (Settings, API keys) and add an exporter:
+
+```yaml
+exporters:
+  otlphttp/papyrus:
+    endpoint: https://papyrus.example.mil
+    headers:
+      Authorization: Bearer ${env:PAPYRUS_API_KEY}
+
+service:
+  pipelines:
+    logs:
+      receivers: [gnss, ais, adsb, radar, cyber, acoustic]
+      processors: [resourcedetection, attributes/marking, batch, custody]
+      exporters: [otlphttp/papyrus]
+```
+
+What Papyrus does with it:
+
+- **Sensors check themselves in.** Each source becomes a machine identity the
+  first time it reports, keyed by domain, format, source ID and host. Nobody
+  registers it.
+- **So does what they see.** Every `emitter.id` becomes a machine too. When
+  ADS-B and radar both report `icao:a1b2c3`, Papyrus shows one aircraft seen by
+  two sensors, with every event from both.
+- **Markings are enforced at the door.** A record marked above the
+  deployment's level is refused and audited, never stored.
+- **Custody is verified.** Add the collector's public key on the sensor's
+  Custody tab (`carnyx-custody pubkey -key custody.pem` prints it). Each event
+  then shows Verified, Failed or a broken chain, and Papyrus countersigns every
+  delivery.
+- **Agents read it under access profiles.** `list_emitters` and `read_track`
+  answer "which vessels were near Norfolk last night" with the same
+  Allow / Request / Block rules as every other tool.
+
+## The contract
 
 The contract is what keeps every receiver, current and future, queryable the
-same way. It's small on purpose:
+same way. It's small on purpose. For an event in domain `<d>`:
 
 | Field | Rule |
 |---|---|
-| `EventName` | `<format>.<event>`, e.g. `vita49.context_change` |
+| `EventName` | `<format>.<event>`, e.g. `asterix.track_change` |
 | `Timestamp` | The source's own time; left unset when the source has none |
 | `ObservedTimestamp` | When the receiver saw it |
-| `rf.contract.version` | `0.1` |
-| `rf.source.format` / `rf.source.format_version` | `vita49` / `49.0`, `sigmf` / `1.2.0`, … |
-| `rf.source.id` | Stream ID, recording path, … |
-| `rf.artifact.id` + `rf.locator.*` | The retained original data and where in it: `sample_range`, `time_range`, `packet_index`, `byte_range`, `dataset_path`, `record_id` |
-| Body | Format-specific fields ([vita49](spec/formats/vita49.md), [sigmf](spec/formats/sigmf.md)) |
+| `<d>.contract.version` | `0.2` |
+| `<d>.source.format` / `.format_version` | `vita49` / `49.0`, `pcap` / `2.4`, … |
+| `<d>.source.id` | Stream ID, SAC/SIC, sensor name, … |
+| `<d>.artifact.id` / `.sha256` + `<d>.locator.*` | The retained original data, its hash once complete, and where in it: `sample_range`, `time_range`, `packet_index`, `byte_range`, `dataset_path`, `record_id`, `frame_range`, `grid_cell` |
+| `emitter.*`, `track.*` | What was sensed (`emitter.id` `mmsi:…`, `icao:…`, `ip:…`; `emitter.class`) and the track it belongs to |
+| `geo.location.*` | OpenTelemetry's names: where the sensor is (resource) |
+| `marking.*`, `custody.*` | Classification marking; hash chain and signature |
+| Body | Format-specific fields ([spec/formats/](spec/formats/)) |
 
-Resource attributes `rf.adapter.name` and `rf.adapter.version` identify the receiver.
+Resource attributes `<d>.adapter.name` and `<d>.adapter.version` identify the
+receiver. The domains are `rf`, `gnss`, `cyber`, `ais`, `adsb`, `acoustic`,
+`radar`, `eoir`, `bus`, `ot`, `seismic`, `metoc` and `cbrn`.
 
-> `rf.*` is not an OpenTelemetry-registered semantic convention. The contract is
-> experimental until v1.0.
+> These names are not OpenTelemetry-registered semantic conventions. The
+> contract is experimental until v1.0. v0.1 (`rf.*`) output stays valid.
 
 ### Build your own adapter
 
 The contract is written so anyone can implement it, in any language and for any
-format: HDF5, PCAP, PDW, SSRF, STIX and more all have a locator kind waiting.
+format: MISB 0601, Ch10, Modbus, miniSEED, GRIB2, N42 and more are specified and waiting.
 
 - [`spec/contract.md`](spec/contract.md) defines the rules.
 - [`spec/registry.md`](spec/registry.md) lists formats and explains how to claim one.
 - [`testdata/vectors/`](testdata/vectors/) holds golden test vectors in a
-  [canonical JSON form](spec/contract.md#8-canonical-form-and-test-vectors).
+  [canonical JSON form](spec/contract.md#9-canonical-form-custody-hash-and-test-vectors).
   An implementation conforms when it reproduces every `expected.json`.
 
 ## Benchmark
@@ -250,14 +388,16 @@ Run it on your own hardware with `make bench` ([details](bench/README.md)).
 ## Project layout
 
 ```text
-spec/                      the rf.* contract, format registry, JSON Schema
+spec/                      the contract, format registry, per-format specs, JSON Schema
 testdata/vectors/          golden vectors any implementation can check against
 contract/                  Go helpers that build contract-conformant log records
-formats/vita49, sigmf/     pure decoders, no OpenTelemetry dependencies
-receiver/                  the vita49 and sigmf Collector receivers
+formats/                   pure decoders and encoders, no OpenTelemetry dependencies
+receiver/                  the Collector receivers, one per domain (two for rf)
+processor/custodyprocessor the custody hash chain and signer
+internal/                  shared feeds, receiver loop, tracker and simulator scenarios
 distribution/              ocb build config and a sample Collector config
-cmd/vita49sim/             a simulated radio that can record itself to SigMF
-demo/, bench/              the end-to-end demo and the latency benchmark
+cmd/                       vita49sim, carnyxsim (every other domain), carnyx-custody (keys)
+demo/, bench/              the end-to-end demos and the latency benchmark
 ```
 
 ## Development
@@ -265,6 +405,7 @@ demo/, bench/              the end-to-end demo and the latency benchmark
 ```sh
 make test      # unit + golden vector tests, with -race
 make smoke     # after make dist: runs the Collector + simulator and checks the events
+make demo-domains  # every domain end to end through carnyxsim, marked and signed
 make vectors   # regenerate golden vectors after an intended change (review the diff)
 ```
 

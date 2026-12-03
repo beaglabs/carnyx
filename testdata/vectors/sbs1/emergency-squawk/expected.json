@@ -1,0 +1,78 @@
+[
+  {
+    "event_name": "sbs1.identification",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "AAL1942",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.id": "icao:a1b2c3",
+      "track.id": "icao:a1b2c3",
+      "track.source": "adsb"
+    },
+    "body": {
+      "callsign": "AAL1942",
+      "icao": "a1b2c3",
+      "transmission_type": 1
+    }
+  },
+  {
+    "event_name": "sbs1.identification",
+    "time_unix_nano": 1796299201000000000,
+    "severity_number": 13,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.emitter.callsign": "AAL1942",
+      "adsb.emitter.squawk": "7700",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003",
+      "emitter.class": "aircraft",
+      "emitter.id": "icao:a1b2c3",
+      "track.id": "icao:a1b2c3",
+      "track.source": "adsb"
+    },
+    "body": {
+      "callsign": "AAL1942",
+      "emergency": "emergency",
+      "icao": "a1b2c3",
+      "squawk": "7700",
+      "transmission_type": 6
+    }
+  },
+  {
+    "event_name": "sbs1.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "error": "sbs: not a MSG line: \"MSG,9,1,1,A1B2C3\""
+    }
+  },
+  {
+    "event_name": "sbs1.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "adsb.contract.version": "0.2",
+      "adsb.source.format": "sbs1",
+      "adsb.source.id": "tcp://adsb-1:30003"
+    },
+    "body": {
+      "by_type": {
+        "1": 1,
+        "6": 1
+      },
+      "decode_errors": 1,
+      "live_tracks": 1,
+      "messages": 2,
+      "tracks_refused": 0
+    }
+  }
+]

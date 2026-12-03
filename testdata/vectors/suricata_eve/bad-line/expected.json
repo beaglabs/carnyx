@@ -1,0 +1,49 @@
+[
+  {
+    "event_name": "suricata_eve.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "suricata_eve",
+      "cyber.source.id": "/var/log/suricata/eve.json"
+    },
+    "body": {
+      "error": "eve: unexpected EOF"
+    }
+  },
+  {
+    "event_name": "suricata_eve.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "suricata_eve",
+      "cyber.source.id": "/var/log/suricata/eve.json"
+    },
+    "body": {
+      "error": "eve: invalid character 'n' looking for beginning of object key string"
+    }
+  },
+  {
+    "event_name": "suricata_eve.flow_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "cyber.contract.version": "0.2",
+      "cyber.source.format": "suricata_eve",
+      "cyber.source.id": "/var/log/suricata/eve.json"
+    },
+    "body": {
+      "alerts": 0,
+      "anomalies": 0,
+      "by_app_proto": {},
+      "by_event_type": {},
+      "bytes_toclient": 0,
+      "bytes_toserver": 0,
+      "decode_errors": 2,
+      "flows": 0,
+      "top_sources": []
+    }
+  }
+]

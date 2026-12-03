@@ -38,6 +38,7 @@ check 'vita49.stream_summary' 'VITA 49 stream summaries'
 check 'rf.locator.kind: Str(sample_range)' 'sample_range locators'
 check 'rf.locator.sample_start: Int(200000)' 'second tune points at sample 200000 (2 s x 100 kS/s)'
 check 'sigmf.capture' 'SigMF capture events'
+check 'host.name: Str(' 'host.name stamped by resourcedetection'
 check 'sigmf.recording' 'SigMF recording event'
 if [ "$fail" -ne 0 ]; then
   echo "--- collector log (tail) ---"

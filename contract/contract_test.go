@@ -73,7 +73,7 @@ func TestNewLogs(t *testing.T) {
 		require.True(t, ok, k)
 		return v.AsRaw()
 	}
-	assert.Equal(t, "0.1", get("rf.contract.version"))
+	assert.Equal(t, "0.2", get("rf.contract.version"))
 	assert.Equal(t, "sigmf", get("rf.source.format"))
 	assert.Equal(t, "1.2.0", get("rf.source.format_version"))
 	assert.Equal(t, "/r/a.sigmf-meta", get("rf.source.id"))

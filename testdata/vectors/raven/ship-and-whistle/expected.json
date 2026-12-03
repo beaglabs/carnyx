@@ -1,0 +1,91 @@
+[
+  {
+    "event_name": "raven.detection",
+    "time_unix_nano": 1796299202000000000,
+    "severity_number": 9,
+    "attributes": {
+      "acoustic.artifact.id": "../../testdata/vectors/raven/ship-and-whistle/H1.wav",
+      "acoustic.contract.version": "0.2",
+      "acoustic.emitter.blade_rate_hz": 7.5,
+      "acoustic.locator.channel": 0,
+      "acoustic.locator.kind": "sample_range",
+      "acoustic.locator.sample_count": 32000,
+      "acoustic.locator.sample_start": 16000,
+      "acoustic.source.format": "raven",
+      "acoustic.source.id": "../../testdata/vectors/raven/ship-and-whistle",
+      "emitter.class": "vessel",
+      "emitter.confidence": 0.92,
+      "emitter.type": "cargo ship"
+    },
+    "body": {
+      "begin_s": 2,
+      "channel": 1,
+      "duration_s": 4,
+      "end_s": 6,
+      "fields": {
+        "Annotation": "cargo ship",
+        "Begin File": "H1.wav",
+        "Begin Time (s)": "2.0000",
+        "Blade Rate (Hz)": "7.5",
+        "Channel": "1",
+        "Confidence": "0.92",
+        "End Time (s)": "6.0000",
+        "High Freq (Hz)": "",
+        "Low Freq (Hz)": "",
+        "Selection": "1",
+        "View": "Waveform 1"
+      },
+      "high_hz": 480,
+      "label": "cargo ship",
+      "low_hz": 60,
+      "selection": 1,
+      "sound_file": "H1.wav",
+      "table": "H1.Table.1.selections.txt",
+      "view": "Waveform 1"
+    }
+  },
+  {
+    "event_name": "raven.detection",
+    "time_unix_nano": 1796299207250000000,
+    "severity_number": 9,
+    "attributes": {
+      "acoustic.artifact.id": "../../testdata/vectors/raven/ship-and-whistle/H1.wav",
+      "acoustic.contract.version": "0.2",
+      "acoustic.locator.channel": 1,
+      "acoustic.locator.kind": "sample_range",
+      "acoustic.locator.sample_count": 2000,
+      "acoustic.locator.sample_start": 58000,
+      "acoustic.source.format": "raven",
+      "acoustic.source.id": "../../testdata/vectors/raven/ship-and-whistle",
+      "emitter.class": "unknown",
+      "emitter.confidence": 0.7,
+      "emitter.type": "dolphin whistle"
+    },
+    "body": {
+      "begin_s": 7.25,
+      "channel": 2,
+      "duration_s": 0.25,
+      "end_s": 7.5,
+      "fields": {
+        "Annotation": "dolphin whistle",
+        "Begin File": "H1.wav",
+        "Begin Time (s)": "7.2500",
+        "Blade Rate (Hz)": "",
+        "Channel": "2",
+        "Confidence": "0.7",
+        "End Time (s)": "7.5000",
+        "High Freq (Hz)": "5200",
+        "Low Freq (Hz)": "1400",
+        "Selection": "2",
+        "View": "Spectrogram 1"
+      },
+      "high_hz": 5200,
+      "label": "dolphin whistle",
+      "low_hz": 1400,
+      "selection": 2,
+      "sound_file": "H1.wav",
+      "table": "H1.Table.1.selections.txt",
+      "view": "Spectrogram 1"
+    }
+  }
+]

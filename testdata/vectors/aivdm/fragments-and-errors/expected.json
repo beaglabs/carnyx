@@ -1,0 +1,87 @@
+[
+  {
+    "event_name": "aivdm.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "udp://10.0.0.5:5050"
+    },
+    "body": {
+      "error": "ais: fragment out of order"
+    }
+  },
+  {
+    "event_name": "aivdm.track_start",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "udp://10.0.0.5:5050",
+      "emitter.class": "vessel",
+      "emitter.geo.location.lat": 37.80211833333333,
+      "emitter.geo.location.lon": -122.34161833333333,
+      "emitter.id": "mmsi:366053209",
+      "track.id": "mmsi:366053209",
+      "track.source": "ais"
+    },
+    "body": {
+      "channel": "B",
+      "course_deg": 219.3,
+      "heading_deg": 1,
+      "lat": 37.80211833333333,
+      "lon": -122.34161833333333,
+      "message_type": 1,
+      "mmsi": 366053209,
+      "nav_status": "restricted_manoeuvrability",
+      "speed_kt": 0
+    }
+  },
+  {
+    "event_name": "aivdm.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "udp://10.0.0.5:5050"
+    },
+    "body": {
+      "error": "ais: bad payload character '~'"
+    }
+  },
+  {
+    "event_name": "aivdm.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "udp://10.0.0.5:5050"
+    },
+    "body": {
+      "error": "nmea: checksum mismatch"
+    }
+  },
+  {
+    "event_name": "aivdm.summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "ais.contract.version": "0.2",
+      "ais.source.format": "aivdm",
+      "ais.source.id": "udp://10.0.0.5:5050"
+    },
+    "body": {
+      "by_type": {
+        "1": 1
+      },
+      "decode_errors": 3,
+      "live_tracks": 1,
+      "messages": 1,
+      "tracks_refused": 0
+    }
+  }
+]

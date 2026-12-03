@@ -4,7 +4,7 @@
     "time_unix_nano": 1772323200000000000,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "sigmf",
       "rf.source.format_version": "1.2.0",
       "rf.source.id": "/recordings/unknown-namespace.sigmf-meta"
@@ -33,7 +33,7 @@
     "severity_number": 9,
     "attributes": {
       "rf.artifact.id": "/recordings/unknown-namespace.sigmf-data",
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.locator.kind": "sample_range",
       "rf.locator.sample_start": 0,
       "rf.source.format": "sigmf",

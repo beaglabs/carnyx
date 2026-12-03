@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	notice
+#open	2026-12-03-12-00-00
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	note	msg	sub	src	dst	p	actions	suppress_for
+#types	time	string	addr	port	addr	port	enum	enum	string	string	addr	addr	port	set[enum]	interval
+1796299203.000000	-	-	-	-	-	-	Scan::Port_Scan	10.20.9.200 scanned at least 15 unique ports of host 10.20.1.5 in 0m2s	local	10.20.9.200	10.20.1.5	-	Notice::ACTION_LOG	3600.000000
+1796299209.000000	CHx9a1	10.20.4.17	51007	203.0.113.50	443	tcp	SSL::Invalid_Server_Cert	SSL certificate validation failed with (self signed certificate)	CN=cdn-update.example.net	10.20.4.17	203.0.113.50	443	Notice::ACTION_LOG	86400.000000

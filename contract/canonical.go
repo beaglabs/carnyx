@@ -4,7 +4,11 @@
 package contract
 
 import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
+	"strings"
 
 	"go.opentelemetry.io/collector/pdata/plog"
 )
@@ -43,4 +47,32 @@ func Canonical(ld plog.Logs) ([]byte, error) {
 		return nil, err
 	}
 	return append(out, '\n'), nil
+}
+
+// RecordHash returns the hex SHA-256 of one record's canonical form, as the
+// custody processor signs it (contract §9): the CanonicalRecord as compact
+// JSON with sorted keys and no HTML escaping, leaving out every custody.*
+// attribute.
+func RecordHash(lr plog.LogRecord) (string, error) {
+	attrs := lr.Attributes().AsRaw()
+	for k := range attrs {
+		if strings.HasPrefix(k, "custody.") {
+			delete(attrs, k)
+		}
+	}
+	rec := CanonicalRecord{
+		EventName:      lr.EventName(),
+		TimeUnixNano:   uint64(lr.Timestamp()),
+		SeverityNumber: int32(lr.SeverityNumber()),
+		Attributes:     attrs,
+		Body:           lr.Body().AsRaw(),
+	}
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	if err := enc.Encode(rec); err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(bytes.TrimSuffix(buf.Bytes(), []byte("\n")))
+	return hex.EncodeToString(sum[:]), nil
 }

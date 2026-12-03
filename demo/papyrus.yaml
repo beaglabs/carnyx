@@ -1,0 +1,14 @@
+# Second --config for demo/domains.yaml: also send everything to Papyrus.
+#   PAPYRUS_ENDPOINT=https://papyrus.example PAPYRUS_API_KEY=… ./scripts/demo-domains.sh
+exporters:
+  otlphttp/papyrus:
+    endpoint: ${env:PAPYRUS_ENDPOINT}
+    headers:
+      Authorization: Bearer ${env:PAPYRUS_API_KEY}
+    tls:
+      insecure_skip_verify: ${env:PAPYRUS_INSECURE:-false}
+
+service:
+  pipelines:
+    logs:
+      exporters: [file, debug, otlphttp/papyrus]

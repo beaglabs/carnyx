@@ -145,7 +145,7 @@ var cif0Fields = []cifField{
 			v, err := strconv.ParseUint(s, 0, 64)
 			return split64(v), err
 		}},
-	skipField(14, 11, "formatted_gps"),
+	{bit: 14, words: 11, names: append([]string{"gps_oui", "gps_fix_integer_timestamp"}, gpsNames...), decode: decodeGPS, encode: encodeGPS},
 	skipField(13, 11, "formatted_ins"),
 	skipField(12, 13, "ecef_ephemeris"),
 	skipField(11, 13, "relative_ephemeris"),
@@ -249,4 +249,60 @@ func EncodeContextPayload(c Context) ([]byte, error) {
 		b = binary.BigEndian.AppendUint32(b, w)
 	}
 	return b, nil
+}
+
+// Formatted GPS (CIF0 bit 14): position fix fields, in the field names below.
+// Words holding 0x7FFFFFFF ("unspecified") are left out.
+var gpsNames = []string{"gps_latitude_deg", "gps_longitude_deg", "gps_altitude_m", "gps_speed_mps", "gps_heading_deg", "gps_track_deg", "gps_magnetic_variation_deg"}
+
+// gpsRadix is each name's fixed-point divisor: angles have 22 fractional
+// bits, altitude 5 and speed 16.
+var gpsRadix = []float64{1 << 22, 1 << 22, 1 << 5, 1 << 16, 1 << 22, 1 << 22, 1 << 22}
+
+const gpsUnspecified = 0x7FFFFFFF
+
+func decodeGPS(w []uint32, m map[string]any) {
+	if oui := w[0] & 0xFFFFFF; oui != 0 {
+		m["gps_oui"] = int64(oui)
+	}
+	if w[1] != 0xFFFFFFFF {
+		m["gps_fix_integer_timestamp"] = int64(w[1])
+	}
+	for i, name := range gpsNames {
+		if v := w[4+i]; v != gpsUnspecified {
+			m[name] = float64(int32(v)) / gpsRadix[i]
+		}
+	}
+}
+
+func encodeGPS(m map[string]any) ([]uint32, error) {
+	w := make([]uint32, 11)
+	w[1] = 0xFFFFFFFF
+	w[2], w[3] = 0xFFFFFFFF, 0xFFFFFFFF
+	if _, ok := m["gps_oui"]; ok {
+		oui, err := num(m, "gps_oui")
+		if err != nil {
+			return nil, err
+		}
+		w[0] = uint32(oui) & 0xFFFFFF
+	}
+	if _, ok := m["gps_fix_integer_timestamp"]; ok {
+		ts, err := num(m, "gps_fix_integer_timestamp")
+		if err != nil {
+			return nil, err
+		}
+		w[1] = uint32(ts)
+	}
+	for i, name := range gpsNames {
+		w[4+i] = gpsUnspecified
+		if _, ok := m[name]; !ok {
+			continue
+		}
+		v, err := num(m, name)
+		if err != nil {
+			return nil, err
+		}
+		w[4+i] = uint32(int32(math.Round(v * gpsRadix[i])))
+	}
+	return w, nil
 }

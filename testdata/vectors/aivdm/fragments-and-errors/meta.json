@@ -1,0 +1,7 @@
+{
+  "final_tick_ns": 1000000000,
+  "from": "udp://10.0.0.5:5050",
+  "lines": true,
+  "start_unix_nano": 1796299200000000000,
+  "step_ns": 1000000000
+}

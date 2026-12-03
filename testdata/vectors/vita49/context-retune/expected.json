@@ -4,7 +4,7 @@
     "time_unix_nano": 1767225600000000000,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "vita49",
       "rf.source.format_version": "49.0",
       "rf.source.id": "0x00000010"
@@ -37,7 +37,7 @@
     "time_unix_nano": 1767225600200000000,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "vita49",
       "rf.source.format_version": "49.0",
       "rf.source.id": "0x00000010"
@@ -68,7 +68,7 @@
     "time_unix_nano": 0,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "vita49",
       "rf.source.format_version": "49.0",
       "rf.source.id": "0x0000002a"
@@ -103,7 +103,7 @@
     "time_unix_nano": 1767225600200000000,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "vita49",
       "rf.source.format_version": "49.0",
       "rf.source.id": "0x00000010"
@@ -125,7 +125,7 @@
     "time_unix_nano": 1767225600500000000,
     "severity_number": 9,
     "attributes": {
-      "rf.contract.version": "0.1",
+      "rf.contract.version": "0.2",
       "rf.source.format": "vita49",
       "rf.source.format_version": "49.0",
       "rf.source.id": "0x0000002a"

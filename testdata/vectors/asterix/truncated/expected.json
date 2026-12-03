@@ -1,0 +1,68 @@
+[
+  {
+    "event_name": "asterix.status",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "message_type": "north_marker",
+      "operational": true,
+      "overload": false,
+      "reason": "first",
+      "rotation_s": 4.797,
+      "sac": 12,
+      "sic": 4
+    }
+  },
+  {
+    "event_name": "asterix.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "unidentified"
+    },
+    "body": {
+      "error": "asterix: truncated: block of 152 bytes at 0, datagram is 147",
+      "sender": "udp://239.1.2.3:8600"
+    }
+  },
+  {
+    "event_name": "asterix.decode_error",
+    "time_unix_nano": 0,
+    "severity_number": 13,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "unidentified"
+    },
+    "body": {
+      "error": "asterix: truncated: block header",
+      "sender": "udp://239.1.2.3:8600"
+    }
+  },
+  {
+    "event_name": "asterix.plot_summary",
+    "time_unix_nano": 0,
+    "severity_number": 9,
+    "attributes": {
+      "radar.contract.version": "0.2",
+      "radar.source.format": "asterix",
+      "radar.source.id": "sac12sic4"
+    },
+    "body": {
+      "by_type": {},
+      "live_tracks": 0,
+      "mode_s_addresses": 0,
+      "north_markers": 1,
+      "plots": 0,
+      "records": 1,
+      "tracks_refused": 0
+    }
+  }
+]

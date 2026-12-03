@@ -1,0 +1,9 @@
+{
+  "datagrams": true,
+  "from": "tcp://gnss-1:2947",
+  "start_unix_nano": 1796299200000000000,
+  "step_ns": 1000000000,
+  "ticks_after": [
+    2
+  ]
+}

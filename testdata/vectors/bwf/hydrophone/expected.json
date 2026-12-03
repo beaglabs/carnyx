@@ -1,0 +1,31 @@
+[
+  {
+    "event_name": "bwf.recording",
+    "time_unix_nano": 1796299200000000000,
+    "severity_number": 9,
+    "attributes": {
+      "acoustic.artifact.id": "../../testdata/vectors/bwf/hydrophone/H1.wav",
+      "acoustic.artifact.sha256": "4730e96c7d7cbbb3ca5e0eea4e5ab0b62855e321e04647a02d6ef3538b269dc4",
+      "acoustic.contract.version": "0.2",
+      "acoustic.locator.kind": "sample_range",
+      "acoustic.locator.sample_count": 72000,
+      "acoustic.locator.sample_start": 0,
+      "acoustic.source.format": "bwf",
+      "acoustic.source.format_version": "bwf",
+      "acoustic.source.id": "../../testdata/vectors/bwf/hydrophone"
+    },
+    "body": {
+      "bits_per_sample": 16,
+      "channels": 2,
+      "description": "Hydrophone H1, deployment 7",
+      "duration_s": 9,
+      "file": "H1.wav",
+      "file_bytes": 288832,
+      "location_name": "Thimble Shoal",
+      "originator": "Carnyx simulator",
+      "sample_format": "pcm",
+      "sample_rate": 8000,
+      "samples": 72000
+    }
+  }
+]

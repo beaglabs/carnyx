@@ -1,0 +1,7 @@
+{
+  "datagrams": true,
+  "final_tick_ns": 1000000000,
+  "from": "udp://239.1.2.3:8600",
+  "start_unix_nano": 1796299200000000000,
+  "step_ns": 1000000000
+}

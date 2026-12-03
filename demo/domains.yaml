@@ -1,0 +1,63 @@
+# Carnyx sensing-domain demo, used by scripts/demo-domains.sh. Every receiver
+# is fed by carnyxsim; every record is marked and signed into a custody chain,
+# and the OTLP logs are written as JSON lines to $CARNYX_DEMO_DIR/domains.jsonl.
+# Add demo/papyrus.yaml as a second --config to also send them to Papyrus.
+receivers:
+  gnss:
+    feeds: [{ endpoint: "tcp://127.0.0.1:2947" }]
+    source_id: gnss-mast-1
+    summary_interval: 10s
+    record_path: ${env:CARNYX_DEMO_DIR}/domains/{source}.gnss
+  ais:
+    feeds: [{ endpoint: "udp://127.0.0.1:10110" }]
+    source_id: ais-shore-1
+    summary_interval: 30s
+  adsb:
+    feeds: [{ endpoint: "tcp://127.0.0.1:30003" }]
+    source_id: adsb-1
+    summary_interval: 30s
+  radar:
+    feeds: [{ endpoint: "udp://127.0.0.1:8600" }]
+    summary_interval: 30s
+  cyber:
+    suricata_eve: [ "${env:CARNYX_DEMO_DIR}/domains/cyber/eve.json" ]
+    zeek: [ "${env:CARNYX_DEMO_DIR}/domains/cyber/zeek/*.log" ]
+    pcap: [ "${env:CARNYX_DEMO_DIR}/domains/cyber/pcap/*.pcap" ]
+    start_at: beginning
+    summary_interval: 30s
+    pcap_close_after: 30s
+  acoustic:
+    recordings: [ "${env:CARNYX_DEMO_DIR}/domains/acoustic/*.wav" ]
+    selection_tables: [ "${env:CARNYX_DEMO_DIR}/domains/acoustic/*.selections.txt" ]
+    sensor_id: hydrophone-h1
+
+processors:
+  resourcedetection:
+    detectors: [env, system]
+    timeout: 2s
+    override: false
+    system:
+      hostname_sources: [os]
+  # The operator marks the pipeline; a marking the source carried wins.
+  attributes/marking:
+    actions:
+      - { key: marking.classification, value: U, action: insert }
+      - { key: marking.banner, value: UNCLASSIFIED, action: insert }
+  # Sign every record into one hash chain (carnyx-custody keygen made the key).
+  custody:
+    key_file: ${env:CARNYX_DEMO_DIR}/custody.pem
+  batch:
+    timeout: 1s
+
+exporters:
+  file:
+    path: ${env:CARNYX_DEMO_DIR}/domains.jsonl
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    logs:
+      receivers: [gnss, ais, adsb, radar, cyber, acoustic]
+      processors: [resourcedetection, attributes/marking, batch, custody]
+      exporters: [file, debug]
