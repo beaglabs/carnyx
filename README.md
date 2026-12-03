@@ -94,10 +94,28 @@ An implementation conforms when it reproduces every `expected.json`.
 
 ## Benchmark
 
-See [bench/](bench/) and the results below.
-
 <!-- bench:start -->
-Not run yet.
+Measured with `./bench/run.sh`: the simulator sends VITA 49 to the Collector over
+loopback, and the Collector exports OTLP/HTTP back to a sink in `rfbench`.
+Latency = time the sink receives a `vita49.context_change` − the event's
+source timestamp.
+
+Run 2026-12-03T01:57:35Z on darwin/arm64, 8 CPUs; 30s per rate, 256 samples (1024 B payload) per packet, retune every 50 ms.
+
+| Data packets/s | Packets sent | Send errors | Tunes sent | Events received | Lost | p50 | p95 | p99 | max |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1000 | 30000 | 0 | 600 | 600 | 0 | 100.9 ms | 193.0 ms | 200.0 ms | 214.1 ms |
+| 10000 | 300000 | 0 | 600 | 600 | 0 | 100.7 ms | 197.8 ms | 199.1 ms | 200.7 ms |
+| 50000 | 1500000 | 0 | 600 | 600 | 0 | 81.9 ms | 180.7 ms | 181.7 ms | 183.0 ms |
+
+What these numbers mean:
+
+- **All loopback, one machine.** Real networks and backends add their own delay.
+- **Latency here is mostly the `batch` processor's 200 ms timeout.** A shorter
+  timeout lowers it at the cost of more export requests.
+- **Runs vary.** A shorter 10 s run on the same machine had p99 743 ms at
+  50 000 packets/s, still with no events lost. Run the benchmark on your own
+  hardware before claiming real-time behavior.
 <!-- bench:end -->
 
 ## Development

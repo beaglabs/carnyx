@@ -1,0 +1,24 @@
+# Collector config used by bench/run.sh: vita49 in, OTLP/HTTP out to rfbench's sink.
+receivers:
+  vita49:
+    endpoint: 127.0.0.1:4991
+    read_buffer_bytes: 16777216
+
+processors:
+  batch:
+    timeout: 200ms
+
+exporters:
+  otlphttp:
+    endpoint: http://127.0.0.1:4320
+    compression: none
+
+service:
+  telemetry:
+    logs:
+      level: warn
+  pipelines:
+    logs:
+      receivers: [vita49]
+      processors: [batch]
+      exporters: [otlphttp]
