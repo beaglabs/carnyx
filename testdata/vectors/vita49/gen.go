@@ -117,9 +117,9 @@ func main() {
 
 	m = base
 	var bad [][]byte
-	bad = append(bad, []byte{1, 2, 3})                            // unaligned
+	bad = append(bad, []byte{1, 2, 3})                                            // unaligned
 	bad = append(bad, cat(ctx(0x30, 0, t0, false, tuneA), []byte{0x40, 0, 0, 0})) // good then zero size
-	bad = append(bad, fromHex(handData)[:20])                      // truncated
+	bad = append(bad, fromHex(handData)[:20])                                     // truncated
 	for range 10 {
 		bad = append(bad, []byte{0, 0, 0, 0})
 	}

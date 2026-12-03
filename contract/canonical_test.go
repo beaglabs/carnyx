@@ -59,12 +59,12 @@ func TestCanonicalValidatesAgainstSchema(t *testing.T) {
 
 func TestSchemaRejects(t *testing.T) {
 	cases := map[string]string{
-		"missing source id": `{"event_name":"sigmf.capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"sigmf"},"body":{}}`,
-		"bad event name":    `{"event_name":"Capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"sigmf","rf.source.id":"x"},"body":{}}`,
-		"locator no artifact": `{"event_name":"sigmf.capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"sigmf","rf.source.id":"x","rf.locator.kind":"sample_range"},"body":{}}`,
+		"missing source id":          `{"event_name":"sigmf.capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"sigmf"},"body":{}}`,
+		"bad event name":             `{"event_name":"Capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"sigmf","rf.source.id":"x"},"body":{}}`,
+		"locator no artifact":        `{"event_name":"sigmf.capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"sigmf","rf.source.id":"x","rf.locator.kind":"sample_range"},"body":{}}`,
 		"sample_range without start": `{"event_name":"sigmf.capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"sigmf","rf.source.id":"x","rf.artifact.id":"d","rf.locator.kind":"sample_range"},"body":{}}`,
-		"time_range without start":  `{"event_name":"vita49.x","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"vita49","rf.source.id":"x","rf.artifact.id":"d","rf.locator.kind":"time_range"},"body":{}}`,
-		"wrong version":     `{"event_name":"sigmf.capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"9","rf.source.format":"sigmf","rf.source.id":"x"},"body":{}}`,
+		"time_range without start":   `{"event_name":"vita49.x","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"0.1","rf.source.format":"vita49","rf.source.id":"x","rf.artifact.id":"d","rf.locator.kind":"time_range"},"body":{}}`,
+		"wrong version":              `{"event_name":"sigmf.capture","time_unix_nano":0,"severity_number":9,"attributes":{"rf.contract.version":"9","rf.source.format":"sigmf","rf.source.id":"x"},"body":{}}`,
 	}
 	for name, rec := range cases {
 		t.Run(name, func(t *testing.T) {

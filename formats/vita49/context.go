@@ -40,7 +40,7 @@ type cifField struct {
 	encode func(m map[string]any) ([]uint32, error)
 }
 
-func u64(w []uint32) uint64 { return uint64(w[0])<<32 | uint64(w[1]) }
+func u64(w []uint32) uint64     { return uint64(w[0])<<32 | uint64(w[1]) }
 func split64(v uint64) []uint32 { return []uint32{uint32(v >> 32), uint32(v)} }
 
 func num(m map[string]any, k string) (float64, error) {

@@ -24,13 +24,13 @@ func TestDefaultConfig(t *testing.T) {
 
 func TestConfigValidate(t *testing.T) {
 	cases := map[string]func(c *Config){
-		"bad endpoint":       func(c *Config) { c.Endpoint = "nope" },
-		"bad multicast":      func(c *Config) { c.MulticastGroup = "10.0.0.1" },
-		"unparsable group":   func(c *Config) { c.MulticastGroup = "group" },
-		"zero summary":       func(c *Config) { c.SummaryInterval = 0 },
-		"zero timeout":       func(c *Config) { c.StreamTimeout = 0 },
-		"negative limit":     func(c *Config) { c.DecodeErrorLimit = -1 },
-		"negative buffer":    func(c *Config) { c.ReadBufferBytes = -1 },
+		"bad endpoint":        func(c *Config) { c.Endpoint = "nope" },
+		"bad multicast":       func(c *Config) { c.MulticastGroup = "10.0.0.1" },
+		"unparsable group":    func(c *Config) { c.MulticastGroup = "group" },
+		"zero summary":        func(c *Config) { c.SummaryInterval = 0 },
+		"zero timeout":        func(c *Config) { c.StreamTimeout = 0 },
+		"negative limit":      func(c *Config) { c.DecodeErrorLimit = -1 },
+		"negative buffer":     func(c *Config) { c.ReadBufferBytes = -1 },
 		"iface without group": func(c *Config) { c.MulticastIface = "eth0" },
 	}
 	for name, mutate := range cases {
