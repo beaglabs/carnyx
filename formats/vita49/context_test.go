@@ -144,3 +144,11 @@ func TestDecodeContextRejectsDataPacket(t *testing.T) {
 	_, err = DecodeContext(Packet{Header: Header{Type: ExtContext}, Payload: payload(0)})
 	assert.Error(t, err)
 }
+
+// VITA 49 defines Timestamp Adjustment (CIF0 bit 20) as a 64-bit
+// two's-complement count of femtoseconds.
+func TestTimestampAdjustmentIsFemtoseconds(t *testing.T) {
+	c, err := DecodeContext(Packet{Header: Header{Type: IFContext}, Payload: payload(1<<20, 0xFFFFFFFF, 0xFFFFFC18)})
+	require.NoError(t, err)
+	assert.Equal(t, map[string]any{"timestamp_adjustment_fs": int64(-1000)}, c.Fields)
+}
