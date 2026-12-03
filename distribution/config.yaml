@@ -1,0 +1,31 @@
+# Sample Carnyx Collector config: VITA 49 on UDP 4991 and SigMF recordings in
+# $CARNYX_RECORDINGS (default ./recordings), printed by the debug exporter.
+#
+#   ./dist/carnyx-otelcol --config distribution/config.yaml
+
+receivers:
+  vita49:
+    endpoint: 127.0.0.1:4991
+    summary_interval: 1s
+    artifact:
+      # Point context changes into the SigMF recording of each stream.
+      sigmf_meta: ${env:CARNYX_RECORDINGS:-./recordings}/{stream_id}.sigmf-meta
+  sigmf:
+    include:
+      - ${env:CARNYX_RECORDINGS:-./recordings}/*.sigmf-meta
+    poll_interval: 1s
+
+processors:
+  batch:
+    timeout: 1s
+
+exporters:
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    logs:
+      receivers: [vita49, sigmf]
+      processors: [batch]
+      exporters: [debug]

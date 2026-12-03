@@ -1,0 +1,34 @@
+# Carnyx demo config, used by scripts/demo.sh. Everything runs locally:
+# VITA 49 from the simulator on UDP 4991, its SigMF recording in
+# $CARNYX_DEMO_DIR/recordings, and the resulting OTLP logs written as JSON lines
+# to $CARNYX_DEMO_DIR/events.jsonl (and printed briefly to the console).
+receivers:
+  vita49:
+    endpoint: 127.0.0.1:4991
+    artifact:
+      sigmf_meta: ${env:CARNYX_DEMO_DIR}/recordings/{stream_id}.sigmf-meta
+  sigmf:
+    include: [ "${env:CARNYX_DEMO_DIR}/recordings/*.sigmf-meta" ]
+    poll_interval: 1s
+
+processors:
+  resource:
+    attributes:
+      - key: service.name
+        value: carnyx-demo
+        action: upsert
+  batch:
+    timeout: 1s
+
+exporters:
+  file:
+    path: ${env:CARNYX_DEMO_DIR}/events.jsonl
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    logs:
+      receivers: [vita49, sigmf]
+      processors: [resource, batch]
+      exporters: [file, debug]
