@@ -20,7 +20,7 @@ unknown items are skipped by length.
 
 ## Tracks
 
-CAT 062 system tracks are tracks: `track.id` `asterix:sac<S>sic<I>:trk<N>`
+CAT 062 system tracks are tracks: `track.id` `asterix:sac<S>sic<I>:cat062:trk<N>`
 (I062/040), `track.source` `asterix:sac<S>sic<I>`. The emitter is
 `icao:<address>` when the track carries a Mode S address (I062/380
 subfield ADR), so it matches ADS-B; otherwise `emitter.id` is the track id.
@@ -135,11 +135,74 @@ own `asterix.acas_ra` event rather than counted.
   differs from the last one reported for it, and once when RAT changes to 1
   (the RA ended). A report repeated on every scan is not re-emitted. The
   last RA per aircraft is forgotten after the track timeout.
-- The ARA and RAC bits are carried as received. Their meaning (climb,
-  descend, don't pass below…) depends on MTE, and decoding them into words is
-  left to consumers.
+- The ARA and RAC bits are carried as received in `ara_bits` and
+  `rac_bits`, and are also decoded into words (below). A consumer can always
+  check the words against the raw bits.
 - When TTI = 1, the threat is another Mode S aircraft. `threat_emitter_id`
   is `icao:<address>`, so a consumer can join it to that aircraft's track.
+
+#### Decoding the advisory
+
+Bits are numbered as in ICAO Annex 10 Volume IV §4.3.8.4.2.2, where the
+14 ARA bits are 41–54 and the 4 RAC bits are 55–58. In the MB field these
+are bits 9–22 and 23–26. The decoding below covers ACAS II (TCAS II
+versions 7.0 and 7.1). Bit 47 and bits 48–54 are reserved for ACAS III and
+are kept only in `ara_bits`. **Before this ships, the implementation must be
+checked against the Annex 10 text and against recorded RAs from a real
+feed.**
+
+**One threat, or several threats needing the same sense** (ARA bit 41 = 1,
+MTE = 0):
+
+| Bit | 0 | 1 | Field |
+|---|---|---|---|
+| 42 | upward sense | downward sense | `sense` `up` or `down` |
+| 43 | — | increased rate | `increased_rate` |
+| 44 | — | sense reversal | `reversal` |
+| 45 | — | altitude crossing | `crossing` |
+| 46 | vertical speed limit (preventive) | positive (corrective) | `advisory_type` `preventive` or `corrective` |
+
+`advisory`, from the sense and type:
+
+| | Corrective | Preventive |
+|---|---|---|
+| Up | `climb` | `limit descent` |
+| Down | `descend` | `limit climb` |
+
+The words are prefixed with `increase ` for an increased rate, `reversal: `
+for a sense reversal, and `crossing ` for an altitude crossing, in that
+order: for example `reversal: crossing climb`, `increase descend`.
+
+**Several threats needing different senses** (ARA bit 41 = 0, MTE = 1):
+`sense` is `both`, `multiple_threat` is `true`.
+
+| Bit | Meaning when 1 |
+|---|---|
+| 42 | an RA requires a correction in the upward sense |
+| 43 | an RA requires a positive climb |
+| 44 | an RA requires a correction in the downward sense |
+| 45 | an RA requires a positive descent |
+| 46 | an RA requires a crossing |
+| 47 | an RA is a sense reversal |
+
+`advisory` is `upward: <word>; downward: <word>`. For each sense the word is
+`climb` or `descend` when the positive bit (43 or 45) is set, otherwise
+`limit descent` or `limit climb` when the correction bit (42 or 44) is set.
+A sense with neither bit set is left out. `crossing` and `reversal` are set
+from bits 46 and 47.
+
+**No vertical RA** (ARA bit 41 = 0, MTE = 0): `advisory` is `none` when
+the RA has not ended. When RAT = 1, `advisory` is `clear of conflict`
+whatever the ARA bits say.
+
+**Complements** (RAC). `complements` lists the bits that are set:
+
+| Bit | Word |
+|---|---|
+| 55 | `do not pass below` |
+| 56 | `do not pass above` |
+| 57 | `do not turn left` |
+| 58 | `do not turn right` |
 
 ## Events
 
@@ -149,7 +212,7 @@ own `asterix.acas_ra` event rather than counted.
 | `asterix.track_change` | threshold or refresh | `INFO` | as `track_start`, plus `changed` |
 | `asterix.track_end` | I062/080 TSE (track service end), or no update for the timeout | `INFO` | last state, `first_seen_unix_nano`, `last_seen_unix_nano`, `duration_s`, `updates`, `reason` (`track_service_end`, `timeout`) |
 | `asterix.status` | a CAT 034 message changing the radar's state, or a jamming strobe | `WARN` for a strobe, else `INFO` | `message_type`, `sac`, `sic`, `rotation_s`, `sector_deg`, `operational`, `overload`, `reason` (`first`, `operational_change`, `overload_change`, `rotation_change`, `jamming_strobe`) |
-| `asterix.acas_ra` *(proposed)* | an aircraft's ACAS resolution advisory starts, changes or ends (I048/260) | `WARN` | `category`, `track_number`, `mode_s`, `mode_3a`, `callsign`, `ara_bits` (14-character binary string), `rac_bits` (4-character binary string), `terminated`, `multiple_threat`, `threat_type` (`none`, `mode_s`, `range_bearing_altitude`, `reserved`), `threat_emitter_id` (TTI = 1), `threat_altitude_ft`, `threat_range_nm`, `threat_bearing_deg` (TTI = 2), `mb_hex`, last known `lat`, `lon`, `altitude_ft` |
+| `asterix.acas_ra` *(proposed)* | an aircraft's ACAS resolution advisory starts, changes or ends (I048/260) | `WARN` | `category`, `track_number`, `mode_s`, `mode_3a`, `callsign`, `advisory`, `advisory_type`, `sense`, `increased_rate`, `reversal`, `crossing`, `complements`, `ara_bits` (14-character binary string), `rac_bits` (4-character binary string), `terminated`, `multiple_threat`, `threat_type` (`none`, `mode_s`, `range_bearing_altitude`, `reserved`), `threat_emitter_id` (TTI = 1), `threat_altitude_ft`, `threat_range_nm`, `threat_bearing_deg` (TTI = 2), `mb_hex`, last known `lat`, `lon`, `altitude_ft` |
 | `asterix.plot_summary` | every `summary_interval` (10 s) | `INFO` | `records`, `plots`, `by_type`, `north_markers`, `mode_s_addresses`, `live_tracks`, `tracks_refused`; *proposed:* `track_reports`, `ghost_tracks`, `acas_ra_reports` |
 | `asterix.decode_error` | a truncated block or a record without its data source (`WARN`) | `WARN` | `error`, `sender` |
 

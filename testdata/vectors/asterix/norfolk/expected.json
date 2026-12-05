@@ -33,7 +33,7 @@
       "radar.emitter.mode_3a": "4521",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk100",
+      "track.id": "asterix:sac12sic100:cat062:trk100",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -67,7 +67,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk101",
+      "track.id": "asterix:sac12sic100:cat062:trk101",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -101,7 +101,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk102",
+      "track.id": "asterix:sac12sic100:cat062:trk102",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -129,11 +129,11 @@
       "emitter.geo.location.alt_m": 121.9,
       "emitter.geo.location.lat": 36.9700026512146,
       "emitter.geo.location.lon": -76.30999982357025,
-      "emitter.id": "asterix:sac12sic100:trk900",
+      "emitter.id": "asterix:sac12sic100:cat062:trk900",
       "radar.contract.version": "0.2",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk900",
+      "track.id": "asterix:sac12sic100:cat062:trk900",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -327,7 +327,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk101",
+      "track.id": "asterix:sac12sic100:cat062:trk101",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -358,11 +358,11 @@
       "emitter.geo.location.alt_m": 121.9,
       "emitter.geo.location.lat": 36.96373164653778,
       "emitter.geo.location.lon": -76.30783259868622,
-      "emitter.id": "asterix:sac12sic100:trk900",
+      "emitter.id": "asterix:sac12sic100:cat062:trk900",
       "radar.contract.version": "0.2",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk900",
+      "track.id": "asterix:sac12sic100:cat062:trk900",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -497,7 +497,7 @@
       "radar.emitter.mode_3a": "4521",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk100",
+      "track.id": "asterix:sac12sic100:cat062:trk100",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -534,7 +534,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk102",
+      "track.id": "asterix:sac12sic100:cat062:trk102",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -693,7 +693,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk101",
+      "track.id": "asterix:sac12sic100:cat062:trk101",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -771,7 +771,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk101",
+      "track.id": "asterix:sac12sic100:cat062:trk101",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -802,11 +802,11 @@
       "emitter.geo.location.alt_m": 121.9,
       "emitter.geo.location.lat": 36.9613391160965,
       "emitter.geo.location.lon": -76.31606698036194,
-      "emitter.id": "asterix:sac12sic100:trk900",
+      "emitter.id": "asterix:sac12sic100:cat062:trk900",
       "radar.contract.version": "0.2",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk900",
+      "track.id": "asterix:sac12sic100:cat062:trk900",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -998,7 +998,7 @@
       "radar.emitter.mode_3a": "4521",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk100",
+      "track.id": "asterix:sac12sic100:cat062:trk100",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -1035,7 +1035,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk102",
+      "track.id": "asterix:sac12sic100:cat062:trk102",
       "track.source": "asterix:sac12sic100"
     },
     "body": {
@@ -1109,7 +1109,7 @@
       "radar.emitter.mode_3a": "1200",
       "radar.source.format": "asterix",
       "radar.source.id": "sac12sic100",
-      "track.id": "asterix:sac12sic100:trk101",
+      "track.id": "asterix:sac12sic100:cat062:trk101",
       "track.source": "asterix:sac12sic100"
     },
     "body": {

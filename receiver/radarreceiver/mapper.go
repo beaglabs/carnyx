@@ -209,7 +209,7 @@ func (m *mapper) status(out []contract.Event, s *source, svc asterix.Service, r 
 	return append(out, e)
 }
 
-func trackID(s *source, n uint16) string { return fmt.Sprintf("asterix:%s:trk%d", s.id, n) }
+func trackID(s *source, n uint16) string { return fmt.Sprintf("asterix:%s:cat062:trk%d", s.id, n) }
 
 func (m *mapper) systemTrack(out []contract.Event, s *source, t asterix.Track, r asterix.Record, from string, base int64, now time.Time) []contract.Event {
 	id := trackID(s, t.Number)

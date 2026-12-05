@@ -169,7 +169,7 @@ attributes:
   emitter.geo.location.lat: 36.8066
   emitter.geo.location.lon: -76.5918
   radar.emitter.callsign:   AAL1942
-  track.id:                 asterix:sac12sic100:trk100
+  track.id:                 asterix:sac12sic100:cat062:trk100
   marking.classification:   U
   marking.banner:           UNCLASSIFIED
   custody.sha256:           08a21841e075b298…  # this record

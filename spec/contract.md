@@ -129,7 +129,7 @@ aircraft, a host on a network, a propeller, a footstep.
 
 | Attribute | Type | Meaning |
 |---|---|---|
-| `emitter.id` | string | Stable within its scheme, prefixed by the scheme: `mmsi:366999000`, `icao:a1b2c3`, `ip:10.1.2.3`, `ja4:t13d…`, `asterix:sac12sic4:trk118`, `acoustic:<track>`. The same emitter seen by different sensors or domains carries the same id (a radar track with a Mode S address is `icao:…`, as in ADS-B). |
+| `emitter.id` | string | Stable within its scheme, prefixed by the scheme: `mmsi:366999000`, `icao:a1b2c3`, `ip:10.1.2.3`, `ja4:t13d…`, `asterix:sac12sic4:cat062:trk118`, `acoustic:<track>`. The same emitter seen by different sensors or domains carries the same id (a radar track with a Mode S address is `icao:…`, as in ADS-B). |
 | `emitter.class` | string | One of `vessel`, `aircraft`, `uas`, `vehicle`, `person`, `host`, `radar`, `comms`, `navigation`, `weather`, `unknown`. |
 | `emitter.type` | string | Free text, the most specific known: `Tanker`, `B738`, `TLS client`, `cargo ship`. |
 | `emitter.confidence` | double 0–1 | How sure the adapter or its source is about class and type. |
