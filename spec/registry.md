@@ -20,7 +20,7 @@ name is taken and the mapping is still to be written.
 | `adsb` | `beast` | [beast.md](formats/beast.md) | as `sbs1` | `byte_range` | spec |
 | `acoustic` | `bwf` | [bwf.md](formats/bwf.md) | `recording`, `decode_error` | `sample_range` | implemented |
 | `acoustic` | `raven` | [raven.md](formats/raven.md) | `detection`, `decode_error` | `sample_range` | implemented |
-| `radar` | `asterix` | [asterix.md](formats/asterix.md) | `track_start`, `track_change`, `track_end`, `plot_summary`, `status`, `decode_error` | `byte_range` | implemented |
+| `radar` | `asterix` | [asterix.md](formats/asterix.md) | `track_start`, `track_change`, `track_end`, `plot_summary`, `status`, `decode_error`; `acas_ra` (spec) | `byte_range` | implemented |
 | `radar` | `iq` | [radar_iq.md](formats/radar_iq.md) | `dwell`, `recording` | `sample_range`, `time_range` | spec |
 | `eoir` | `misb0601` | [misb0601.md](formats/misb0601.md) | `platform_change`, `frame_center`, `summary` | `frame_range` | spec |
 | `eoir` | `nitf` | [nitf.md](formats/nitf.md) | `image` | `record_id` | spec |

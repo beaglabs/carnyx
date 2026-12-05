@@ -34,15 +34,123 @@ Default thresholds: heading 15°, speed 25 kt, altitude 1000 ft, refresh
 CAT 048 plots are not emitted one by one; they are counted into
 `plot_summary` with the Mode S addresses seen.
 
+### CAT 048 local tracks *(proposed, not implemented)*
+
+A CAT 048 record carrying I048/161 (track number) is a report from the
+radar's own tracker, not a bare plot. Many feeds come from a single radar
+with no CAT 062 system tracker behind it. Their tracks are tracks too, and
+they use the same `track_start`, `track_change` and `track_end` events as
+CAT 062:
+
+- `track.id` `asterix:sac<S>sic<I>:cat048:trk<N>` (I048/161, 12 bits),
+  `track.source` `asterix:sac<S>sic<I>`. The `cat048` segment keeps a
+  radar's local track numbers apart from CAT 062 system track numbers when
+  one SAC/SIC sends both.
+- `emitter.id` and `emitter.class` follow the CAT 062 rules, using I048/220
+  (Mode S address), I048/070 (Mode 3/A) and I048/240 (aircraft
+  identification).
+- I048/170 (track status):
+  - CNF = 1 (tentative): the track is not started until it is confirmed,
+    unless `cat048.tentative` is `true`.
+  - GHO = 1 (ghost): the track is not started. It is counted as
+    `ghost_tracks` in `plot_summary`.
+  - TRE = 1 (end of track): `track_end` with reason `track_service_end`.
+- Position: I048/042 (calculated X/Y, radar-centred) is preferred. Without
+  it, I048/040 (measured slant range and azimuth) is used, reduced to
+  ground range with the track's altitude when one is known. Both are
+  projected onto WGS-84 from the radar's position: I034/120 from the same
+  SAC/SIC, otherwise `cat048.radars.<sacSsicI>` in the config (`lat`,
+  `lon`, `alt_m`). With no radar position the events are still emitted, with
+  no `lat`, `lon` or `emitter.geo.location.*`. Their body still carries the
+  measured and calculated fields below.
+- Speed and track angle come from I048/200.
+
+Records with I048/161 are counted as `track_reports` in `plot_summary`, and
+records without it as `plots`. Track reports are not counted as plots.
+
+### Measured, reported and calculated values *(proposed, not implemented)*
+
+One ASTERIX record can carry the same quantity more than once: a measured
+range and azimuth next to a tracker's calculated position, or a transponder's
+pressure flight level next to a 3D radar's measured height. Each one is kept
+in its own body field and never merged with the others. A consumer must
+always be able to tell which value it has.
+
+The summary fields `lat`, `lon`, `altitude_ft`, `speed_kt` and `heading_deg`
+drive the track thresholds and `emitter.geo.location.*`. Each is paired with
+a field that says where its value came from:
+
+| Field | Values |
+|---|---|
+| `position_source` | `tracker_calculated` (I048/042, I062/105), `radar_measured` (I048/040) |
+| `altitude_source` | `tracker_calculated` (I062/130, I062/135), `aircraft_reported` (I048/090, I062/136), `radar_measured` (I048/110) |
+| `velocity_source` | `tracker_calculated` (I048/200, I062/185) |
+
+`altitude_ft` is taken from the first of these that the record carries:
+
+- CAT 062: I062/130 geometric, then I062/135 barometric, then I062/136
+  flight level × 100.
+- CAT 048: I048/110 3D height, then I048/090 flight level × 100.
+
+When `altitude_source` changes between two updates, the change does not count
+as an altitude change. Geometric and barometric altitude can differ by
+hundreds of feet, and a switch between sources must not fire
+`track_change`. `changed` lists `altitude_source` instead.
+
+`heading_deg` is the track angle, meaning the direction of travel over the
+ground, as in `sbs1`. It is not the direction the aircraft's nose points.
+
+The individual values, each present only when its item is:
+
+| Category | Body field | Item | Kind |
+|---|---|---|---|
+| 048 | `measured_range_nm`, `measured_azimuth_deg` | I048/040 | radar-measured, slant |
+| 048 | `calc_x_nm`, `calc_y_nm` | I048/042 | tracker-calculated, radar-centred, Y toward north |
+| 048 | `flight_level`, `flight_level_validated`, `flight_level_garbled` | I048/090 (V, G bits) | aircraft-reported |
+| 048 | `height_3d_ft` | I048/110 | radar-measured |
+| 048 | `doppler_speed_ms`, `doppler_doubtful` | I048/120 subfield CAL | radar-measured, along the line of sight, signed as the item defines |
+| 048 | `ground_speed_kt`, `track_angle_deg` | I048/200 | tracker-calculated |
+| 048 | `track_type`, `climb_state`, `tentative`, `doubtful`, `manoeuvre` | I048/170 (RAD, CDM, CNF, DOU, MAH) | tracker status |
+| 062 | `vx_ms`, `vy_ms` | I062/185 | tracker-calculated |
+| 062 | `geo_alt_ft` | I062/130 | tracker-calculated |
+| 062 | `baro_alt_ft`, `baro_alt_qnh_corrected` | I062/135 | tracker-calculated |
+| 062 | `flight_level` | I062/136 | aircraft-reported |
+| 062 | `climb_fpm` | I062/220 | tracker-calculated |
+
+These fields appear on `track_start` and `track_change`, and on `track_end`
+as part of the last state. They are body fields, so the contract needs no
+new attributes (contract §8). Items not listed here stay in the original
+record, which the `byte_range` locator points to.
+
+### ACAS resolution advisories *(proposed, not implemented)*
+
+I048/260 carries the 56-bit Mode S MB field of BDS 3,0: the resolution
+advisory (RA) that an aircraft's collision avoidance system (ACAS/TCAS) is
+currently issuing. An RA is a safety event, so each one is reported as its
+own `asterix.acas_ra` event rather than counted.
+
+- The aircraft is identified by its Mode S address (I048/220), otherwise by
+  its track id. Its attributes are those of its track, when it has one.
+- An event is emitted when an aircraft's RA (ARA, RAC, MTE, TTI and TID)
+  differs from the last one reported for it, and once when RAT changes to 1
+  (the RA ended). A report repeated on every scan is not re-emitted. The
+  last RA per aircraft is forgotten after the track timeout.
+- The ARA and RAC bits are carried as received. Their meaning (climb,
+  descend, don't pass below…) depends on MTE, and decoding them into words is
+  left to consumers.
+- When TTI = 1, the threat is another Mode S aircraft. `threat_emitter_id`
+  is `icao:<address>`, so a consumer can join it to that aircraft's track.
+
 ## Events
 
 | Event | When | Severity | Body |
 |---|---|---|---|
-| `asterix.track_start` | a new track number | `INFO` | `track_number`, `category`, `lat`, `lon`, `altitude_ft`, `speed_kt`, `heading_deg`, `climb_fpm`, `mode_3a`, `mode_s`, `callsign`, `coasting`, `monosensor` |
+| `asterix.track_start` | a new track number | `INFO` | `track_number`, `category`, `lat`, `lon`, `altitude_ft`, `speed_kt`, `heading_deg`, `climb_fpm`, `mode_3a`, `mode_s`, `callsign`, `coasting`, `monosensor`; *proposed:* `position_source`, `altitude_source`, `velocity_source` and the measured, reported and calculated fields above |
 | `asterix.track_change` | threshold or refresh | `INFO` | as `track_start`, plus `changed` |
 | `asterix.track_end` | I062/080 TSE (track service end), or no update for the timeout | `INFO` | last state, `first_seen_unix_nano`, `last_seen_unix_nano`, `duration_s`, `updates`, `reason` (`track_service_end`, `timeout`) |
 | `asterix.status` | a CAT 034 message changing the radar's state, or a jamming strobe | `WARN` for a strobe, else `INFO` | `message_type`, `sac`, `sic`, `rotation_s`, `sector_deg`, `operational`, `overload`, `reason` (`first`, `operational_change`, `overload_change`, `rotation_change`, `jamming_strobe`) |
-| `asterix.plot_summary` | every `summary_interval` (10 s) | `INFO` | `records`, `plots`, `by_type`, `north_markers`, `mode_s_addresses`, `live_tracks`, `tracks_refused` |
+| `asterix.acas_ra` *(proposed)* | an aircraft's ACAS resolution advisory starts, changes or ends (I048/260) | `WARN` | `category`, `track_number`, `mode_s`, `mode_3a`, `callsign`, `ara_bits` (14-character binary string), `rac_bits` (4-character binary string), `terminated`, `multiple_threat`, `threat_type` (`none`, `mode_s`, `range_bearing_altitude`, `reserved`), `threat_emitter_id` (TTI = 1), `threat_altitude_ft`, `threat_range_nm`, `threat_bearing_deg` (TTI = 2), `mb_hex`, last known `lat`, `lon`, `altitude_ft` |
+| `asterix.plot_summary` | every `summary_interval` (10 s) | `INFO` | `records`, `plots`, `by_type`, `north_markers`, `mode_s_addresses`, `live_tracks`, `tracks_refused`; *proposed:* `track_reports`, `ghost_tracks`, `acas_ra_reports` |
 | `asterix.decode_error` | a truncated block or a record without its data source (`WARN`) | `WARN` | `error`, `sender` |
 
 A rotation period change of more than `rotation_change_s` (0.5 s) is a
